@@ -1,6 +1,8 @@
 ---
 deployment:
   tasks:
+    - /usr/bin/rsync -a /home2/royu4379/repositories/girondogs-production/backend/package.json /home2/royu4379/repositories/girondogs-production/backend/package-lock.json /home2/royu4379/girondogs-api/
+    - . /home2/royu4379/nodevenv/girondogs-api/24/bin/activate && cd /home2/royu4379/girondogs-api && npm ci --omit=dev
     - /usr/bin/rsync -a --delete /home2/royu4379/repositories/girondogs-production/backend/dist/ /home2/royu4379/girondogs-api/dist/
     - /usr/bin/rsync -a --delete --exclude='.well-known/' --exclude='cgi-bin/' /home2/royu4379/repositories/girondogs-production/frontend/dist/ /home2/royu4379/girondogs.fr/
     - /usr/bin/touch /home2/royu4379/girondogs-api/tmp/restart.txt
