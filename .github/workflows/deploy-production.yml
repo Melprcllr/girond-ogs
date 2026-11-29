@@ -78,6 +78,15 @@ jobs:
             '    - /usr/bin/touch /home2/royu4379/girondogs-api/tmp/restart.txt' \
             > deploy/.cpanel.yml
 
+      - name: Verify cPanel deployment file
+        run: |
+          echo "----- Generated .cpanel.yml -----"
+          cat -A deploy/.cpanel.yml
+          echo "---------------------------------"
+
+          test "$(wc -l < deploy/.cpanel.yml)" -eq 8
+          test "$(grep -c '^    - ' deploy/.cpanel.yml)" -eq 5
+
       # Publish artifacts
       - name: Publish production branch
         uses: peaceiris/actions-gh-pages@v4
