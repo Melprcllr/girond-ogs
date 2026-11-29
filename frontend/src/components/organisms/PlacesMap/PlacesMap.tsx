@@ -101,7 +101,6 @@ function MapController({
     useEffect(() => {
         const currentTownId = selectedTown?.id ?? null;
 
-        // Une nouvelle commune vient d'être sélectionnée.
         if (
             selectedTown &&
             previousTownId.current !== currentTownId
@@ -115,7 +114,10 @@ function MapController({
         // Si une fiche de lieu est ouverte, on centre sur ce lieu.
         if (selectedPlace) {
             map.setView(
-                [selectedPlace.latitude, selectedPlace.longitude],
+                [
+                    selectedPlace.location.latitude,
+                    selectedPlace.location.longitude,
+                ],
                 12,
                 { animate: true }
             );
@@ -184,7 +186,10 @@ function PlacesMap({
                     return (
                         <Marker
                             key={place.id}
-                            position={[place.latitude, place.longitude]}
+                            position={[
+                                place.location.latitude,
+                                place.location.longitude,
+                            ]}
                             icon={createPlaceIcon(isSelected)}
                             eventHandlers={{
                                 click: () => onPlaceClick(place.id),
