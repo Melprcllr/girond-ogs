@@ -23,16 +23,23 @@ function PlaceCard({
         .filter(Boolean)
         .join(" ");
 
-    const characteristics = [
-        { key: "vineyards", label: "Vignes" },
+    const environmentTypeLabels = [
+        { key: "vineyard", label: "Vignes" },
         { key: "forest", label: "Forêt" },
         { key: "beach", label: "Plage" },
+    ] as const;
+
+    const activeEnvironmentTypes = environmentTypeLabels.filter(
+        ({ key }) => place.environment.types.includes(key)
+    );
+
+    const environmentFeatureLabels = [
         { key: "shadedAreas", label: "Ombragé" },
         { key: "water", label: "Point d'eau" },
     ] as const;
 
-    const activeCharacteristics = characteristics.filter(
-        ({ key }) => place.characteristics[key]
+    const activeEnvironmentFeatures = environmentFeatureLabels.filter(
+        ({ key }) => place.environment.features[key] === true
     );
 
     const activeRisks = [
@@ -45,15 +52,17 @@ function PlaceCard({
     ] as const;
 
     const identifiedRisks = activeRisks.filter(
-        ({ key }) => place.risks[key]
+        ({ key }) => place.risks[key] === true
     );
+
+    const regulations = place.practicalInformation.regulations;
 
     return (
         <article className={classes}>
             <div className="place-card__image-container">
                 <img
                     className="place-card__image"
-                    src={place.imageUrl}
+                    src={place.images?.cover}
                     alt={`Vue du lieu ${place.name}`}
                     loading="lazy"
                 />
@@ -96,9 +105,16 @@ function PlaceCard({
                     {place.description}
                 </p>
 
-                {activeCharacteristics.length > 0 && (
+                {(activeEnvironmentTypes.length > 0 ||
+                    activeEnvironmentFeatures.length > 0) && (
                     <div className="place-card__badges">
-                        {activeCharacteristics.map(({ key, label }) => (
+                        {activeEnvironmentTypes.map(({ key, label }) => (
+                            <Badge key={key} variant="success" size="small">
+                                {label}
+                            </Badge>
+                        ))}
+
+                        {activeEnvironmentFeatures.map(({ key, label }) => (
                             <Badge key={key} variant="success" size="small">
                                 {label}
                             </Badge>
@@ -106,16 +122,16 @@ function PlaceCard({
                     </div>
                 )}
 
-                {(place.regulations.dogsOnLeash ||
-                    place.regulations.dogsProhibited) && (
+                {(regulations.dogsOnLeash === true ||
+                    regulations.dogsProhibited === true) && (
                     <div className="place-card__badges">
-                        {place.regulations.dogsOnLeash && (
+                        {regulations.dogsOnLeash === true && (
                             <Badge variant="warning" size="small">
                                 Chiens attachés
                             </Badge>
                         )}
 
-                        {place.regulations.dogsProhibited && (
+                        {regulations.dogsProhibited === true && (
                             <Badge variant="danger" size="small">
                                 Chiens interdits
                             </Badge>

@@ -5,6 +5,9 @@ import PlacesMap from "./PlacesMap";
 import type { Place } from "../../../types/Place";
 
 const mockSetView = vi.fn();
+const mockClosePopup = vi.fn();
+const mockStop = vi.fn();
+const mockFitBounds = vi.fn();
 
 vi.mock("react-leaflet", () => ({
     MapContainer: ({
@@ -21,7 +24,9 @@ vi.mock("react-leaflet", () => ({
             {children}
         </div>
     ),
+
     TileLayer: () => <div data-testid="tile-layer" />,
+
     Marker: ({
         children,
         eventHandlers,
@@ -53,11 +58,16 @@ vi.mock("react-leaflet", () => ({
             </div>
         );
     },
+
     Popup: ({ children }: { children: React.ReactNode }) => (
         <div>{children}</div>
     ),
+
     useMap: () => ({
         setView: mockSetView,
+        closePopup: mockClosePopup,
+        stop: mockStop,
+        fitBounds: mockFitBounds,
     }),
 }));
 
@@ -68,37 +78,52 @@ const mockPlaces: Place[] = [
         commune: "Lacanau",
         postalCode: "33680",
         description: "Un espace naturel autour du lac.",
-        imageUrl: "/images/places/lac-lacanau.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
+
+        images: {
+            cover: "/images/places/lac-lacanau.jpg",
+            gallery: [],
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["lake", "forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
         risks: {
             processionaryCaterpillars: true,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
 ];
 
 describe("PlacesMap", () => {
     beforeEach(() => {
         mockSetView.mockClear();
+        mockClosePopup.mockClear();
+        mockStop.mockClear();
+        mockFitBounds.mockClear();
     });
 
     it("should display the map", () => {
@@ -174,7 +199,7 @@ describe("PlacesMap", () => {
                 onPlaceClick={vi.fn()}
                 selectedPlaceId="lac-lacanau"
                 distance={5}
-            />,
+            />
         );
 
         expect(mockSetView).toHaveBeenCalledWith(
@@ -191,7 +216,7 @@ describe("PlacesMap", () => {
                 onPlaceClick={vi.fn()}
                 selectedPlaceId="lac-lacanau"
                 distance={5}
-            />,
+            />
         );
 
         const marker = screen.getByTestId("map-marker");
@@ -230,5 +255,4 @@ describe("PlacesMap", () => {
             "true",
         );
     });
-
 });

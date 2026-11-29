@@ -12,45 +12,89 @@ const mockPlace: Place = {
     commune: "Lacanau",
     postalCode: "33680",
     description: "Un joli lac entouré de nature.",
-    imageUrl: "/images/demoPlaces/lac-lacanau.jpg",
-    sources: [],
-    lastVerifiedAt: null,
-    latitude: 44.988,
-    longitude: -1.085,
-    parking: {
-        available: null,
+
+    location: {
+        latitude: 44.988,
+        longitude: -1.085,
     },
-    characteristics: {
-        vineyards: false,
-        forest: true,
-        beach: false,
-        shadedAreas: true,
-        water: true,
-        pineTrees: true,
+
+    images: {
+        cover: "/images/demoPlaces/lac-lacanau.jpg",
+        gallery: [
+            "/images/demoPlaces/lac-lacanau-2.jpg",
+        ],
     },
-    regulations: {
-        dogsOnLeash: true,
-        dogsProhibited: false,
+
+    environment: {
+        types: ["lake", "forest"],
+        features: {
+            shadedAreas: true,
+            water: true,
+            pineTrees: true,
+        },
     },
+
+    accesses: [
+        {
+            name: "Accès principal",
+            address: "Avenue de la Plage, 33680 Lacanau",
+            details: "Accès depuis la route principale.",
+            latitude: 44.988,
+            longitude: -1.085,
+            parking: {
+                name: "Parking de la plage",
+                status: "designated",
+                address: "Avenue de la Plage, 33680 Lacanau",
+                details: "Environ 10 places disponibles.",
+                latitude: 44.989,
+                longitude: -1.086,
+            },
+        },
+    ],
+
+    practicalInformation: {
+        hasOpeningHours: false,
+        regulations: {
+            dogsOnLeash: true,
+            dogsProhibited: false,
+        },
+    },
+
     risks: {
         processionaryCaterpillars: true,
         farmAnimals: false,
         cyanobacteria: false,
     },
+
+    sources: [],
+    lastVerifiedAt: null,
 };
 
-function renderPlaceBottomSheet(onClose = vi.fn()) {
+const placeWithGallery: Place = {
+    ...mockPlace,
+    images: {
+        ...mockPlace.images,
+        gallery: [
+            ...(mockPlace.images?.gallery ?? []),
+            "/images/demoPlaces/lac-lacanau-3.jpg",
+        ],
+    },
+};
+
+function renderPlaceBottomSheet(
+    place = mockPlace,
+    onClose = vi.fn()
+) {
     return render(
         <MemoryRouter>
             <PlaceBottomSheet
-                place={mockPlace}
+                place={place}
                 onClose={onClose}
             />
         </MemoryRouter>
     );
 }
 
-// Permet de vérifier les informations transmises à la navigation.
 function LocationDisplay() {
     const location = useLocation();
 
@@ -91,6 +135,10 @@ describe("PlaceBottomSheet", () => {
         ).toBeInTheDocument();
 
         expect(screen.getByText("Forêt")).toBeInTheDocument();
+        expect(screen.getByText("Lac")).toBeInTheDocument();
+        expect(screen.getByText("Ombragé")).toBeInTheDocument();
+        expect(screen.getByText("Point d'eau")).toBeInTheDocument();
+        expect(screen.getByText("Pins")).toBeInTheDocument();
     });
 
     it("passe de l'état intermédiaire à l'état déployé", () => {
@@ -116,11 +164,13 @@ describe("PlaceBottomSheet", () => {
     it("revient à l'état réduit après un troisième clic", () => {
         const { container } = renderPlaceBottomSheet();
 
-        const expandButton = () =>
-            screen.getByRole("button", { name: "Agrandir la fiche" });
+        fireEvent.click(
+            screen.getByRole("button", { name: "Agrandir la fiche" })
+        );
 
-        fireEvent.click(expandButton());
-        fireEvent.click(expandButton());
+        fireEvent.click(
+            screen.getByRole("button", { name: "Agrandir la fiche" })
+        );
 
         fireEvent.click(
             screen.getByRole("button", { name: "Réduire la fiche" })
@@ -148,7 +198,7 @@ describe("PlaceBottomSheet", () => {
     it("appelle onClose lorsque l'utilisateur ferme la fiche", () => {
         const onClose = vi.fn();
 
-        renderPlaceBottomSheet(onClose);
+        renderPlaceBottomSheet(mockPlace, onClose);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Fermer la fiche" })
@@ -157,34 +207,33 @@ describe("PlaceBottomSheet", () => {
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 
-    it("affiche les informations du parking lorsqu'il est disponible", () => {
-        const placeWithParking: Place = {
-            ...mockPlace,
-            parking: {
-                available: true,
-                address: "13 rue Jean Macé, 33320 Eysines",
-                details: "Environ 10 places disponibles.",
-            },
-        };
-
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithParking}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+    it("affiche les informations de l'accès et du parking", () => {
+        renderPlaceBottomSheet();
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
         );
 
-        expect(screen.getByText("Stationnement")).toBeInTheDocument();
-        expect(screen.getByText("Parking disponible")).toBeInTheDocument();
+        expect(
+            screen.getByRole("heading", {
+                name: "Accès et stationnements",
+            })
+        ).toBeInTheDocument();
 
         expect(
-            screen.getByText("13 rue Jean Macé, 33320 Eysines")
+            screen.queryByText("Accès principal")
+        ).not.toBeInTheDocument();
+
+        expect(
+            screen.getByText("Avenue de la Plage, 33680 Lacanau")
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText("Parking aménagé")
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText("Parking de la plage")
         ).toBeInTheDocument();
 
         expect(
@@ -192,23 +241,8 @@ describe("PlaceBottomSheet", () => {
         ).toBeInTheDocument();
     });
 
-    const placeWithGallery: Place = {
-        ...mockPlace,
-        gallery: [
-            "/images/demoPlaces/lac-lacanau-2.jpg",
-            "/images/demoPlaces/lac-lacanau-3.jpg",
-        ],
-    };
-
     it("passe à la photo suivante lors d'un swipe vers la gauche", () => {
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithGallery}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -242,14 +276,7 @@ describe("PlaceBottomSheet", () => {
     });
 
     it("revient à la photo précédente lors d'un swipe vers la droite", () => {
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithGallery}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -283,14 +310,7 @@ describe("PlaceBottomSheet", () => {
     });
 
     it("ne change pas de photo lors d'un déplacement vertical", () => {
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithGallery}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -323,24 +343,22 @@ describe("PlaceBottomSheet", () => {
         expect(screen.getByText("1 / 3")).toBeInTheDocument();
     });
 
-
     it("indique lorsqu'aucun parking aménagé n'est disponible", () => {
-        const placeWithoutParking: Place = {
+        const placeWithoutDesignatedParking: Place = {
             ...mockPlace,
-            parking: {
-                available: false,
-                details: "Stationnement possible le long de la route.",
-            },
+            accesses: [
+                {
+                    name: "Accès secondaire",
+                    address: "Rue Dilly Prolongée, 33130 Bègles",
+                    parking: {
+                        status: "not_designated",
+                        details: "Stationnement possible le long de la route.",
+                    },
+                },
+            ],
         };
 
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithoutParking}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+        renderPlaceBottomSheet(placeWithoutDesignatedParking);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -353,18 +371,51 @@ describe("PlaceBottomSheet", () => {
         expect(
             screen.getByText("Stationnement possible le long de la route.")
         ).toBeInTheDocument();
+
+        expect(
+            screen.getByText("Rue Dilly Prolongée, 33130 Bègles")
+        ).toBeInTheDocument();
     });
 
+    it("indique lorsque le statut du parking est inconnu", () => {
+        const placeWithUnknownParking: Place = {
+            ...mockPlace,
+            accesses: [
+                {
+                    parking: {
+                        status: "unknown",
+                    },
+                },
+            ],
+        };
 
-    it("n'affiche pas la section stationnement lorsque l'information est inconnue", () => {
-        renderPlaceBottomSheet();
+        renderPlaceBottomSheet(placeWithUnknownParking);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
         );
 
         expect(
-            screen.queryByText("Stationnement")
+            screen.getByText("Statut du parking inconnu")
+        ).toBeInTheDocument();
+    });
+
+    it("n'affiche pas la section accès et stationnement sans accès renseigné", () => {
+        const placeWithoutAccesses: Place = {
+            ...mockPlace,
+            accesses: [],
+        };
+
+        renderPlaceBottomSheet(placeWithoutAccesses);
+
+        fireEvent.click(
+            screen.getByRole("button", { name: "Agrandir la fiche" })
+        );
+
+        expect(
+            screen.queryByRole("heading", {
+                name: "Accès et stationnements",
+            })
         ).not.toBeInTheDocument();
     });
 
@@ -420,34 +471,32 @@ describe("PlaceBottomSheet", () => {
         );
     });
 
-
-
-    it("affiche l'adresse même lorsqu'aucun parking aménagé n'est disponible", () => {
-        const placeWithoutParking: Place = {
-            ...mockPlace,
-            parking: {
-                available: false,
-                address: "Rue Dilly Prolongée, 33130 Bègles",
-            },
-        };
-
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithoutParking}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+    it("affiche la galerie lorsque plusieurs photos sont disponibles", () => {
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
         );
 
+        fireEvent.click(
+            screen.getByRole("button", {
+                name: /Voir toutes les photos/,
+            })
+        );
+
         expect(
-            screen.getByText("Rue Dilly Prolongée, 33130 Bègles")
+            screen.getByRole("dialog", {
+                name: "Galerie photos de Lac de Lacanau",
+            })
         ).toBeInTheDocument();
+
+        expect(
+            screen.getByRole("img", {
+                name: "Lac de Lacanau - photo 1",
+            })
+        ).toHaveAttribute(
+            "src",
+            "/images/demoPlaces/lac-lacanau.jpg"
+        );
     });
-
-
 });

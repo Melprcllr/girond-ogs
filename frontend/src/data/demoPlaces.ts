@@ -15,31 +15,43 @@ export const demoPlaces: Place[] = [
         commune: "Lacanau",
         postalCode: "33680",
         description: "Un espace naturel avec forêt ombragée et point d'eau.",
-        imageUrl: "/images/demoPlaces/lac-lacanau.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
+
+        images: {
+            cover: "/images/demoPlaces/lac-lacanau.jpg",
         },
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: true,
             farmAnimals: false,
             cyanobacteria: null,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "plage-porge",
@@ -47,31 +59,43 @@ export const demoPlaces: Place[] = [
         commune: "Le Porge",
         postalCode: "33680",
         description: "Un environnement naturel entre océan et forêt.",
-        imageUrl: "/images/demoPlaces/plage-porge.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: true,
-            shadedAreas: false,
-            water: true,
-            pineTrees: null,
+
+        images: {
+            cover: "/images/demoPlaces/plage-porge.jpg",
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["forest", "beach"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: null,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "vignobles-medoc",
@@ -79,31 +103,43 @@ export const demoPlaces: Place[] = [
         commune: "Pauillac",
         postalCode: "33250",
         description: "Un paysage viticole ouvert au cœur du Médoc.",
-        imageUrl: "/images/demoPlaces/vignobles-pauillac.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
-        characteristics: {
-            vineyards: true,
-            forest: false,
-            beach: false,
-            shadedAreas: null,
-            water: false,
-            pineTrees: false,
+
+        images: {
+            cover: "/images/demoPlaces/vignobles-pauillac.jpg",
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["vineyard"],
+            features: {
+                shadedAreas: null,
+                water: false,
+                pineTrees: false,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "foret-pilat",
@@ -111,31 +147,43 @@ export const demoPlaces: Place[] = [
         commune: "La Teste-de-Buch",
         postalCode: "33260",
         description: "Un environnement forestier avec de nombreuses zones ombragées.",
-        imageUrl: "/images/demoPlaces/foret-pilat.jpeg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: false,
-            pineTrees: true,
+
+        images: {
+            cover: "/images/demoPlaces/foret-pilat.jpeg",
         },
-        regulations: {
-            dogsOnLeash: null,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: true,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "lac-hourtin",
@@ -143,31 +191,43 @@ export const demoPlaces: Place[] = [
         commune: "Hourtin",
         postalCode: "33990",
         description: "Lieu de démonstration avec un environnement naturel et des espaces boisés.",
-        imageUrl: "/images/demoPlaces/lac-hourtin.jpeg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 45.19,
-        longitude: -1.15,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 45.19,
+            longitude: -1.15,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
+
+        images: {
+            cover: "/images/demoPlaces/lac-hourtin.jpeg",
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: true,
             farmAnimals: false,
             cyanobacteria: null,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "parc-bordeaux",
@@ -175,31 +235,43 @@ export const demoPlaces: Place[] = [
         commune: "Bordeaux",
         postalCode: "33000",
         description: "Lieu de démonstration situé dans un environnement urbain et végétalisé.",
-        imageUrl: "/images/demoPlaces/parc-de-bordeaux.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.85,
-        longitude: -0.58,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.85,
+            longitude: -0.58,
         },
-        characteristics: {
-            vineyards: false,
-            forest: false,
-            beach: false,
-            shadedAreas: true,
-            water: null,
-            pineTrees: false,
+
+        images: {
+            cover: "/images/demoPlaces/parc-de-bordeaux.jpg",
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+
+        environment: {
+            types: [],
+            features: {
+                shadedAreas: true,
+                water: null,
+                pineTrees: false,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "vignobles-saint-emilion",
@@ -207,31 +279,42 @@ export const demoPlaces: Place[] = [
         commune: "Saint-Émilion",
         postalCode: "33330",
         description: "Lieu de démonstration au cœur d'un paysage viticole.",
-        imageUrl: "/images/demoPlaces/vignobles-saint-emilion.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.89,
-        longitude: -0.16,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.89,
+            longitude: -0.16,
         },
-        characteristics: {
-            vineyards: true,
-            forest: false,
-            beach: false,
-            shadedAreas: false,
-            water: false,
-            pineTrees: false,
+
+        images: {
+            cover: "/images/demoPlaces/vignobles-saint-emilion.jpg",
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["vineyard"],
+            features: {
+                shadedAreas: false,
+                water: false,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: null,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "domaine-blasimon",
@@ -239,30 +322,42 @@ export const demoPlaces: Place[] = [
         commune: "Blasimon",
         postalCode: "33540",
         description: "Lieu de démonstration avec des espaces naturels et un point d'eau.",
-        imageUrl: "/images/demoPlaces/domaine-blasimon.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.75,
-        longitude: -0.08,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.75,
+            longitude: -0.08,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: false,
+
+        images: {
+            cover: "/images/demoPlaces/domaine-blasimon.jpg",
         },
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
             cyanobacteria: true,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
 ];

@@ -60,18 +60,19 @@ describe("SeasonalAlertModal", () => {
         );
 
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
         expect(
             localStorage.getItem(
-                "girondogs-dismissed-alert-chasse-2026-09-13-2027-02-28",
+                "girondogs-dismissed-alert-chasse-2026-11",
             ),
         ).toBe("true");
     });
 
-    it("ne réaffiche pas une alerte déjà masquée", () => {
+    it("ne réaffiche pas une alerte déjà masquée pendant le mois", () => {
         vi.setSystemTime(new Date("2026-12-20T12:00:00"));
 
         localStorage.setItem(
-            "girondogs-dismissed-alert-chasse-2026-09-13-2027-02-28",
+            "girondogs-dismissed-alert-chasse-2026-12",
             "true",
         );
 

@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
+import type { TouchEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import {
     ChevronDown,
@@ -11,10 +12,21 @@ import {
     ParkingSquare,
     Images,
     Flag,
+    Navigation,
 } from "lucide-react";
 
-import type { Place } from "../../../types/Place";
+import Button from "../../atoms/Button/Button";
+import Select from "../../atoms/Select/Select";
 import Badge from "../../atoms/Badge/Badge";
+
+import {
+    getOpeningStatus,
+} from "../../../utils/OpeningHours/getOpeningStatus";
+
+import type {
+    Place,
+    PlaceEnvironmentType,
+} from "../../../types/Place";
 
 import "./PlaceBottomSheet.scss";
 
@@ -27,10 +39,7 @@ type SheetState = "collapsed" | "intermediate" | "expanded";
 
 const VERY_LARGE_SCREEN_QUERY = "(min-width: 1920px)";
 
-function PlaceBottomSheet({
-    place,
-    onClose,
-}: PlaceBottomSheetProps) {
+function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     const [sheetState, setSheetState] =
         useState<SheetState>("collapsed");
 
@@ -40,6 +49,9 @@ function PlaceBottomSheet({
     const [activePhotoIndex, setActivePhotoIndex] =
         useState<number | null>(null);
 
+    const [selectedAccessIndex, setSelectedAccessIndex] =
+        useState(0);
+
     const touchStartPosition = useRef<{
         x: number;
         y: number;
@@ -47,9 +59,11 @@ function PlaceBottomSheet({
 
     const navigate = useNavigate();
 
-    // Détection des très grands écrans.
+    const openingStatus = place.practicalInformation.hasOpeningHours
+        ? getOpeningStatus(place.practicalInformation.openingHours)
+        : null;
+
     useEffect(() => {
-        // Certains environnements de test ne disposent pas de matchMedia.
         if (typeof window.matchMedia !== "function") {
             setIsVeryLargeScreen(false);
             return;
@@ -62,7 +76,6 @@ function PlaceBottomSheet({
         };
 
         setIsVeryLargeScreen(mediaQuery.matches);
-
         mediaQuery.addEventListener("change", handleScreenChange);
 
         return () => {
@@ -70,10 +83,15 @@ function PlaceBottomSheet({
         };
     }, []);
 
-    // Main image first, followed by additional gallery images.
+    // Réinitialise la sélection lorsqu'on ouvre la fiche d'un autre lieu.
+    useEffect(() => {
+        setSelectedAccessIndex(0);
+    }, [place.id]);
+
+    // Image principale suivie des images de la galerie.
     const galleryImages = [
-        place.imageUrl,
-        ...(place.gallery ?? []),
+        place.images?.cover,
+        ...(place.images?.gallery ?? []),
     ].filter((image): image is string => Boolean(image));
 
     const showPreviousPhoto = () => {
@@ -93,7 +111,7 @@ function PlaceBottomSheet({
         );
     };
 
-    const handleTouchStart = (event: React.TouchEvent<HTMLImageElement>) => {
+    const handleTouchStart = (event: TouchEvent<HTMLImageElement>) => {
         if (event.touches.length !== 1) return;
 
         touchStartPosition.current = {
@@ -102,7 +120,7 @@ function PlaceBottomSheet({
         };
     };
 
-    const handleTouchEnd = (event: React.TouchEvent<HTMLImageElement>) => {
+    const handleTouchEnd = (event: TouchEvent<HTMLImageElement>) => {
         if (!touchStartPosition.current) return;
 
         const touch = event.changedTouches[0];
@@ -129,16 +147,39 @@ function PlaceBottomSheet({
         }
     };
 
-    const characteristics = [
-        { key: "vineyards", label: "Vignes" },
-        { key: "forest", label: "Forêt" },
-        { key: "beach", label: "Plage" },
-        { key: "shadedAreas", label: "Ombragé" },
-        { key: "water", label: "Point d'eau" },
-    ] as const;
+    const environmentLabels: Record<PlaceEnvironmentType, string> = {
+        forest: "Forêt",
+        park: "Parc",
+        lake: "Lac",
+        pond: "Étang",
+        beach: "Plage",
+        vineyard: "Vignes",
+        prairie: "Prairie",
+        natureReserve: "Réserve naturelle",
+        urban: "Urbain",
+    };
 
-    const activeCharacteristics = characteristics.filter(
-        ({ key }) => place.characteristics[key]
+    const activeEnvironmentTypes = place.environment.types.map(
+        (type) => environmentLabels[type]
+    );
+
+    const activeFeatures = [
+        {
+            key: "shadedAreas",
+            label: "Ombragé",
+        },
+        {
+            key: "water",
+            label: "Point d'eau",
+        },
+        {
+            key: "pineTrees",
+            label: "Pins",
+        },
+    ].filter(({ key }) =>
+        place.environment.features[
+            key as keyof Place["environment"]["features"]
+        ] === true
     );
 
     const identifiedRisks = [
@@ -146,16 +187,78 @@ function PlaceBottomSheet({
             key: "processionaryCaterpillars",
             label: "Chenilles processionnaires",
         },
-        { key: "farmAnimals", label: "Animaux d'élevage" },
-        { key: "cyanobacteria", label: "Cyanobactéries" },
-    ].filter(({ key }) => place.risks[key as keyof Place["risks"]]);
+        {
+            key: "farmAnimals",
+            label: "Animaux d'élevage",
+        },
+        {
+            key: "cyanobacteria",
+            label: "Cyanobactéries",
+        },
+    ].filter(({ key }) =>
+        place.risks[key as keyof Place["risks"]] === true
+    );
+
+    // Accès ou parking actuellement sélectionné.
+    const selectedAccess = place.accesses[selectedAccessIndex];
+
+    const selectedParking = selectedAccess?.parking;
+
+    // Les coordonnées du parking sont prioritaires.
+    // Si elles sont absentes, on utilise celles de l'accès associé.
+    const hasParkingCoordinates =
+        selectedParking?.latitude != null &&
+        selectedParking?.longitude != null;
+
+    const hasAccessCoordinates =
+        selectedAccess?.latitude != null &&
+        selectedAccess?.longitude != null;
+
+    const destinationCoordinates = hasParkingCoordinates
+        ? {
+            latitude: selectedParking.latitude,
+            longitude: selectedParking.longitude,
+        }
+        : hasAccessCoordinates
+            ? {
+                latitude: selectedAccess.latitude,
+                longitude: selectedAccess.longitude,
+            }
+            : null;
+
+    const getAccessLabel = (index: number) => {
+        const access = place.accesses[index];
+
+        if (access.parking?.name) {
+            return access.parking.name;
+        }
+
+        if (access.name) {
+            return access.name;
+        }
+
+        return access.parking
+            ? `Parking ${index + 1}`
+            : `Accès ${index + 1}`;
+    };
+
+    const handleDirections = () => {
+        if (!destinationCoordinates) {
+            return;
+        }
+
+        const { latitude, longitude } = destinationCoordinates;
+
+        const googleMapsUrl =
+            `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
+
+        window.open(googleMapsUrl, "_blank", "noopener,noreferrer");
+    };
 
     const handleExpand = () => {
         setSheetState((current) => {
             if (isVeryLargeScreen) {
-                return current === "expanded"
-                    ? "collapsed"
-                    : "expanded";
+                return current === "expanded" ? "collapsed" : "expanded";
             }
 
             if (current === "collapsed") return "intermediate";
@@ -210,10 +313,10 @@ function PlaceBottomSheet({
                 </div>
 
                 <div className="place-bottom-sheet__summary">
-                    {place.imageUrl && (
+                    {place.images?.cover && (
                         <img
                             className="place-bottom-sheet__thumbnail"
-                            src={place.imageUrl}
+                            src={place.images.cover}
                             alt={`Vue du lieu ${place.name}`}
                             loading="lazy"
                             decoding="async"
@@ -228,6 +331,19 @@ function PlaceBottomSheet({
                         <p className="place-bottom-sheet__location">
                             {place.commune} · {place.postalCode}
                         </p>
+
+                        {openingStatus && (
+                            <p
+                                className={`place-bottom-sheet__opening-status place-bottom-sheet__opening-status--${openingStatus.status}`}
+                                role="status"
+                            >
+                                <span
+                                    className="place-bottom-sheet__opening-indicator"
+                                    aria-hidden="true"
+                                />
+                                {openingStatus.message}
+                            </p>
+                        )}
                     </div>
                 </div>
 
@@ -250,9 +366,20 @@ function PlaceBottomSheet({
                             </button>
                         )}
 
-                        {activeCharacteristics.length > 0 && (
+                        {(activeEnvironmentTypes.length > 0 ||
+                            activeFeatures.length > 0) && (
                             <div className="place-bottom-sheet__badges">
-                                {activeCharacteristics.map(({ key, label }) => (
+                                {activeEnvironmentTypes.map((label) => (
+                                    <Badge
+                                        key={label}
+                                        variant="success"
+                                        size="small"
+                                    >
+                                        {label}
+                                    </Badge>
+                                ))}
+
+                                {activeFeatures.map(({ key, label }) => (
                                     <Badge
                                         key={key}
                                         variant="success"
@@ -264,56 +391,132 @@ function PlaceBottomSheet({
                             </div>
                         )}
 
+                        {place.accesses.length > 0 && selectedAccess && (
+                            <section
+                                className="place-bottom-sheet__parking"
+                                aria-label="Accès et stationnements"
+                            >
+                                <h3 className="place-bottom-sheet__section-title">
+                                    Accès et stationnements
+                                </h3>
 
-                        {(place.parking.available !== null ||
-                            place.parking.address ||
-                            place.parking.details) && (
-                                <section
-                                    className="place-bottom-sheet__parking"
-                                    aria-label="Stationnement"
+                                {place.accesses.length > 1 && (
+                                    <Select
+                                        label="Choisir un accès"
+                                        aria-label="Choisir un accès ou un stationnement"
+                                        options={place.accesses.map((_, index) => ({
+                                            label: getAccessLabel(index),
+                                            value: String(index),
+                                        }))}
+                                        value={String(selectedAccessIndex)}
+                                        onChange={(event) =>
+                                            setSelectedAccessIndex(
+                                                Number(event.target.value)
+                                            )
+                                        }
+                                        className="place-bottom-sheet__access-select"
+                                    />
+                                )}
+
+                                <div className="place-bottom-sheet__selected-access">
+                                    {selectedParking ? (
+                                        <>
+                                            {place.accesses.length === 1 &&
+                                                selectedParking.name && (
+                                                    <p className="place-bottom-sheet__parking-details">
+                                                        {selectedParking.name}
+                                                    </p>
+                                                )}
+
+                                            <p className="place-bottom-sheet__parking-status">
+                                                <ParkingSquare
+                                                    size={20}
+                                                    aria-hidden="true"
+                                                />
+
+                                                <span>
+                                                    {selectedParking.status === "designated"
+                                                        ? "Parking aménagé"
+                                                        : selectedParking.status === "not_designated"
+                                                            ? "Pas de parking aménagé"
+                                                            : "Statut du parking inconnu"}
+                                                </span>
+                                            </p>
+
+                                            {(selectedParking.address || selectedAccess.address) && (
+                                                <p className="place-bottom-sheet__parking-info">
+                                                    <MapPin
+                                                        size={16}
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>
+                                                        {selectedParking.address || selectedAccess.address}
+                                                    </span>
+                                                </p>
+                                            )}
+
+                                            {selectedParking.details && (
+                                                <p className="place-bottom-sheet__parking-details">
+                                                    {selectedParking.details}
+                                                </p>
+                                            )}
+                                        </>
+                                    ) : (
+                                        <>
+                                            {selectedAccess.name && (
+                                                <p className="place-bottom-sheet__parking-status">
+                                                    {selectedAccess.name}
+                                                </p>
+                                            )}
+
+                                            {selectedAccess.address && (
+                                                <p className="place-bottom-sheet__parking-info">
+                                                    <MapPin
+                                                        size={16}
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>
+                                                        {selectedAccess.address}
+                                                    </span>
+                                                </p>
+                                            )}
+
+                                            {selectedAccess.details && (
+                                                <p className="place-bottom-sheet__parking-details">
+                                                    {selectedAccess.details}
+                                                </p>
+                                            )}
+                                        </>
+                                    )}
+                                </div>
+
+                                <Button
+                                    variant="primary"
+                                    size="large"
+                                    fullWidth
+                                    className="place-bottom-sheet__directions"
+                                    leftIcon={<Navigation size={19} />}
+                                    onClick={handleDirections}
+                                    disabled={!destinationCoordinates}
                                 >
-                                    <h3 className="place-bottom-sheet__section-title">
-                                        Stationnement
-                                    </h3>
+                                    S'y rendre
+                                </Button>
 
-                                    {place.parking.available !== null && (
-                                        <div className="place-bottom-sheet__parking-status">
-                                            <ParkingSquare
-                                                size={20}
-                                                aria-hidden="true"
-                                            />
+                                {!destinationCoordinates && (
+                                    <p className="place-bottom-sheet__parking-details">
+                                        Coordonnées GPS non disponibles pour cet accès.
+                                    </p>
+                                )}
+                            </section>
+                        )}
 
-                                            <span>
-                                                {place.parking.available
-                                                    ? "Parking disponible"
-                                                    : "Pas de parking aménagé"}
-                                            </span>
-                                        </div>
-                                    )}
-
-                                    {place.parking.address && (
-                                        <p className="place-bottom-sheet__parking-info">
-                                            <MapPin size={16} aria-hidden="true" />
-                                            <span>{place.parking.address}</span>
-                                        </p>
-                                    )}
-
-                                    {place.parking.details && (
-                                        <p className="place-bottom-sheet__parking-details">
-                                            {place.parking.details}
-                                        </p>
-                                    )}
-                                </section>
-                            )}
-
-
-                        {place.regulations.dogsOnLeash && (
+                        {place.practicalInformation.regulations.dogsOnLeash === true && (
                             <Badge variant="warning" size="small">
                                 Chiens attachés
                             </Badge>
                         )}
 
-                        {place.regulations.dogsProhibited && (
+                        {place.practicalInformation.regulations.dogsProhibited === true && (
                             <Badge variant="danger" size="small">
                                 Chiens interdits
                             </Badge>
@@ -402,3 +605,4 @@ function PlaceBottomSheet({
 }
 
 export default PlaceBottomSheet;
+

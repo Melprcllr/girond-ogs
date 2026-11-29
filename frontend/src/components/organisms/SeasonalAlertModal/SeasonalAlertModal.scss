@@ -1,3 +1,4 @@
+
 .seasonal-alert-modal {
     position: fixed;
     inset: 0;
@@ -156,12 +157,19 @@
         font-weight: 700;
     }
 
+    &__remember-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 22px 0 14px;
+    }
+
     &__remember {
         display: flex;
         align-items: flex-start;
-        justify-content: center;
         gap: 10px;
-        margin: 22px 0 14px;
+        margin: 0;
         font-size: 0.9rem;
         line-height: 1.4;
         cursor: pointer;
@@ -173,6 +181,82 @@
             margin: 0;
             accent-color: #315C49;
             cursor: pointer;
+        }
+    }
+
+    // Infobulle explicative
+    &__info {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            padding: 2px;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: #647b6c;
+            cursor: pointer;
+
+            &:hover,
+            &:focus-visible {
+                color: #C46F42;
+                outline: none;
+            }
+        }
+
+        span {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #1e293b;
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            z-index: 20;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                border: 6px solid transparent;
+                border-top-color: #1e293b;
+            }
+        }
+
+        // Ordinateur : affichage au survol.
+        @media (hover: hover) and (pointer: fine) {
+            &:hover span,
+            &:focus-within span {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        // Mobile : affichage au clic.
+        &.is-open span {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
         }
     }
 
@@ -270,11 +354,30 @@
         &__confirm {
             flex: 1;
         }
+
+        &__info {
+            span {
+                left: auto;
+                right: -8px;
+                transform: none;
+                width: min(260px, calc(100vw - 48px));
+
+                &::after {
+                    left: auto;
+                    right: 12px;
+                    transform: none;
+                }
+            }
+        }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .seasonal-alert-modal__dialog {
         animation: none;
+    }
+
+    .seasonal-alert-modal__info span {
+        transition: none;
     }
 }

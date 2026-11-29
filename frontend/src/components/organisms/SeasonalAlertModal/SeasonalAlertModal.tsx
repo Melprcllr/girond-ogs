@@ -9,6 +9,7 @@ import {
     ChevronRight,
     Crosshair,
     Droplets,
+    Info,
     Sun,
     Wheat,
     X,
@@ -57,7 +58,16 @@ function isAlertActive(alert: SeasonalAlert, date: Date): boolean {
     return false;
 }
 
+// Nouvelle clé : une mémorisation par alerte et par mois.
 function getStorageKey(alert: SeasonalAlert, date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    return `${STORAGE_KEY_PREFIX}${alert.id}-${year}-${month}`;
+}
+
+// Ancienne clé : utilisée pour migrer les mémorisations existantes.
+function getLegacyStorageKey(alert: SeasonalAlert, date: Date): string {
     let period: string;
 
     if (alert.activeFrom && alert.activeUntil) {
@@ -89,6 +99,7 @@ function SeasonalAlertModal() {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isOpen, setIsOpen] = useState(false);
     const [dontRemind, setDontRemind] = useState(false);
+    const [isInfoOpen, setIsInfoOpen] = useState(false);
 
     useEffect(() => {
         const today = new Date();
@@ -97,9 +108,24 @@ function SeasonalAlertModal() {
             if (!isAlertActive(alert, today)) return false;
 
             try {
-                return localStorage.getItem(
-                    getStorageKey(alert, today),
-                ) !== "true";
+                const currentMonthKey = getStorageKey(alert, today);
+
+                // L'alerte a déjà été masquée ce mois-ci.
+                if (localStorage.getItem(currentMonthKey) === "true") {
+                    return false;
+                }
+
+                // Migration de l'ancien système de mémorisation.
+                const legacyKey = getLegacyStorageKey(alert, today);
+
+                if (localStorage.getItem(legacyKey) === "true") {
+                    localStorage.setItem(currentMonthKey, "true");
+                    localStorage.removeItem(legacyKey);
+
+                    return false;
+                }
+
+                return true;
             } catch {
                 return true;
             }
@@ -262,16 +288,44 @@ function SeasonalAlertModal() {
                     )}
                 </div>
 
-                <label className="seasonal-alert-modal__remember">
-                    <input
-                        type="checkbox"
-                        checked={dontRemind}
-                        onChange={(event) =>
-                            setDontRemind(event.target.checked)
-                        }
-                    />
-                    <span>Ne plus me rappeler cette alerte</span>
-                </label>
+                <div className="seasonal-alert-modal__remember-wrapper">
+                    <label className="seasonal-alert-modal__remember">
+                        <input
+                            type="checkbox"
+                            checked={dontRemind}
+                            onChange={(event) =>
+                                setDontRemind(event.target.checked)
+                            }
+                        />
+                        <span>Ne plus me rappeler cette alerte</span>
+                    </label>
+
+                    <div
+                        className={`seasonal-alert-modal__info ${
+                                isInfoOpen ? "is-open" : ""
+                            }`}
+                    >
+                        <button
+                            type="button"
+                            aria-label="Pourquoi cette alerte revient-elle ?"
+                            aria-expanded={isInfoOpen}
+                            aria-describedby="seasonal-alert-info-tooltip"
+                            onClick={() => setIsInfoOpen((previous) => !previous)}
+                        >
+                            <Info size={17} aria-hidden="true" />
+                        </button>
+
+                        <span
+                            id="seasonal-alert-info-tooltip"
+                            role="tooltip"
+                        >
+                            Cette alerte peut concerner un risque présent sur plusieurs
+                            mois. Elle réapparaîtra au début de chaque mois tant que
+                            sa période de vigilance est active, afin de vous aider
+                            à protéger votre chien.
+                        </span>
+                    </div>
+                </div>
 
                 <Link
                     to={`/alertes#${currentAlert.id}`}

@@ -100,7 +100,7 @@ describe("HomePage", () => {
             })
         );
 
-        expect(screen.getByText("Environnement")).toBeInTheDocument();
+        expect(screen.getByText("Préférence d'environnement")).toBeInTheDocument();
     });
 
     it("ferme un filtre lorsqu'on clique une deuxième fois sur son bouton", () => {
@@ -112,7 +112,7 @@ describe("HomePage", () => {
 
         fireEvent.click(environmentButton);
 
-        expect(screen.getByText("Environnement")).toBeInTheDocument();
+        expect(screen.getByText("Préférence d'environnement")).toBeInTheDocument();
 
         fireEvent.click(environmentButton);
 

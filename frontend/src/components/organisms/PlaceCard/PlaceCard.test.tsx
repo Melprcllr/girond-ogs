@@ -10,28 +10,34 @@ const mockPlace: Place = {
     commune: "Lacanau",
     postalCode: "33680",
     description: "Un espace naturel ombragé avec un point d'eau.",
-    imageUrl: "/images/lac-lacanau.jpg",
-    sources: [],
-    lastVerifiedAt: null,
-    latitude: 44.988,
-    longitude: -1.085,
-    
-    parking: {
-        available: null,
+
+    location: {
+        latitude: 44.988,
+        longitude: -1.085,
     },
 
-    characteristics: {
-        vineyards: false,
-        forest: true,
-        beach: false,
-        shadedAreas: true,
-        water: true,
-        pineTrees: true,
+    images: {
+        cover: "/images/lac-lacanau.jpg",
+        gallery: [],
     },
 
-    regulations: {
-        dogsOnLeash: false,
-        dogsProhibited: false,
+    environment: {
+        types: ["forest"],
+        features: {
+            shadedAreas: true,
+            water: true,
+            pineTrees: true,
+        },
+    },
+
+    accesses: [],
+
+    practicalInformation: {
+        hasOpeningHours: false,
+        regulations: {
+            dogsOnLeash: false,
+            dogsProhibited: false,
+        },
     },
 
     risks: {
@@ -39,6 +45,9 @@ const mockPlace: Place = {
         farmAnimals: false,
         cyanobacteria: false,
     },
+
+    sources: [],
+    lastVerifiedAt: null,
 };
 
 describe("PlaceCard", () => {
@@ -104,9 +113,12 @@ describe("PlaceCard", () => {
     it("displays dog restrictions only when they apply", () => {
         const placeWithRestrictions: Place = {
             ...mockPlace,
-            regulations: {
-                dogsOnLeash: true,
-                dogsProhibited: false,
+            practicalInformation: {
+                ...mockPlace.practicalInformation,
+                regulations: {
+                    dogsOnLeash: true,
+                    dogsProhibited: false,
+                },
             },
         };
 

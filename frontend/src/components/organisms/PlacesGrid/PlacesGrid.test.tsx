@@ -11,31 +11,43 @@ const mockPlaces: Place[] = [
         commune: "Lacanau",
         postalCode: "33680",
         description: "Un espace naturel avec un point d'eau.",
-        imageUrl: "/images/demoPlaces/lac-lacanau.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
+
+        images: {
+            cover: "/images/demoPlaces/lac-lacanau.jpg",
         },
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: true,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "2",
@@ -43,31 +55,43 @@ const mockPlaces: Place[] = [
         commune: "Le Porge",
         postalCode: "33680",
         description: "Une plage au cœur de la nature.",
-        imageUrl: "/images/demoPlaces/plage-porge.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.872,
-        longitude: -1.175,
-        parking: {
-            available: null,
+
+        location: {
+            latitude: 44.872,
+            longitude: -1.175,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: true,
-            shadedAreas: false,
-            water: true,
-            pineTrees: true,
+
+        images: {
+            cover: "/images/demoPlaces/plage-porge.jpg",
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+
+        environment: {
+            types: ["forest", "beach"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: true,
+            },
         },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     },
 ];
 
@@ -210,15 +234,15 @@ describe("PlacesGrid", () => {
                 selectedPlaceId="1"
             />
         );
-    
+
         const selectedPlace = container.querySelector(
             ".places-grid__item--selected"
         );
-    
+
         expect(selectedPlace).toBeInTheDocument();
         expect(selectedPlace).toHaveTextContent("Lac de Lacanau");
     });
-    
+
     it("ne sélectionne pas les autres lieux", () => {
         const { container } = render(
             <PlacesGrid
@@ -229,13 +253,13 @@ describe("PlacesGrid", () => {
                 selectedPlaceId="1"
             />
         );
-    
+
         const items = container.querySelectorAll(".places-grid__item");
-    
+
         expect(items[0]).toHaveClass("places-grid__item--selected");
         expect(items[1]).not.toHaveClass("places-grid__item--selected");
     });
-    
+
     it("n'applique aucune sélection si aucun lieu n'est sélectionné", () => {
         const { container } = render(
             <PlacesGrid
@@ -246,12 +270,11 @@ describe("PlacesGrid", () => {
                 selectedPlaceId={null}
             />
         );
-    
+
         const selectedItems = container.querySelectorAll(
             ".places-grid__item--selected"
         );
-    
+
         expect(selectedItems).toHaveLength(0);
     });
-
 });
