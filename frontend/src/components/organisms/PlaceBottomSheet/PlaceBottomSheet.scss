@@ -1,3 +1,4 @@
+
 .place-bottom-sheet {
     position: absolute;
     right: 0;
@@ -102,6 +103,40 @@
         font-size: 0.875rem;
     }
 
+    // Statut dynamique des horaires d'ouverture
+    &__opening-status {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 6px 0 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+
+        &--open {
+            color: #27834a;
+        }
+
+        &--closing-soon {
+            color: #c47b16;
+        }
+
+        &--closed {
+            color: #c44747;
+        }
+
+        &--opening-soon {
+            color: #557baf;
+        }
+    }
+
+    &__opening-indicator {
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: currentColor;
+    }
+
     &__content {
         display: flex;
         flex-direction: column;
@@ -159,6 +194,33 @@
         font-weight: 700;
     }
 
+    // Sélection de l'accès
+    &__access-select {
+        border-radius: 12px;
+        border-color: var(--color-border);
+        background-color: var(--color-surface);
+        font-weight: 500;
+
+        &:hover {
+            border-color: var(--color-primary);
+        }
+    }
+
+    &__directions {
+        margin-top: 4px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+        &:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(0);
+        }
+    }
+
     &__parking-status {
         display: flex;
         align-items: center;
@@ -166,15 +228,16 @@
         color: var(--color-text-primary);
         font-size: 0.875rem;
         font-weight: 600;
+        margin-bottom: 8px;
     }
 
     &__parking-info {
         display: flex;
         align-items: flex-start;
         gap: 8px;
-        margin: 0;
         color: var(--color-text-secondary);
         font-size: 0.8125rem;
+        margin: 8px 0;
         line-height: 1.5;
 
         svg {
@@ -183,9 +246,9 @@
     }
 
     &__parking-details {
-        margin: 0;
         color: var(--color-text-secondary);
         font-size: 0.8125rem;
+        margin: 10px 0;
         line-height: 1.5;
     }
 
@@ -301,14 +364,12 @@
         width: 420px;
         border-radius: 20px;
 
-
         &--collapsed {
             height: 144px;
             justify-content: center;
             gap: 8px;
             padding: 8px 16px 12px;
         }
-
 
         &--intermediate {
             height: 450px;
@@ -345,7 +406,6 @@
         padding: 10px 24px 48px;
         gap: 16px;
 
-
         &--collapsed {
             height: 200px;
             justify-content: center;
@@ -353,12 +413,9 @@
             padding: 12px 24px 16px;
         }
 
-
         &--intermediate {
             height: 450px;
         }
-
-
 
         &--expanded {
             .place-bottom-sheet__content {
@@ -369,8 +426,6 @@
                 box-sizing: border-box;
             }
         }
-
-
 
         &__handle-area {
             min-height: 28px;
@@ -392,6 +447,5 @@
         &__description {
             font-size: 1rem;
         }
-
     }
 }
