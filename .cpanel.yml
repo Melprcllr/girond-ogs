@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - /usr/bin/rsync -a --delete /home2/royu4379/repositories/girondogs-production/backend/dist/ /home2/royu4379/girondogs-api/dist/
+    - /usr/bin/rsync -a --delete --exclude='.well-known/' --exclude='cgi-bin/' /home2/royu4379/repositories/girondogs-production/frontend/dist/ /home2/royu4379/girondogs.fr/
+    - /usr/bin/touch /home2/royu4379/girondogs-api/tmp/restart.txt
