@@ -2363,7 +2363,7 @@ export const places: Place[] = [
             longitude: -0.651877467719123,
         },
         images: {
-            cover: "/images/places/lac-vert-de-canejan.webp",
+            cover: "/images/places/lac-vert-canejan.webp",
             gallery: [
                 "/images/places/lac-vert-canejan-gallery-01.png",
                 "/images/places/lac-vert-canejan-gallery-02.png",
