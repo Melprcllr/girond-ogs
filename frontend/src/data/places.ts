@@ -10,70 +10,121 @@ TEMPLATE TO COPY WHEN ADDING A NEW LOCATION:
     commune: "Commune",
     postalCode: "Code postal",
 
-    // Short and personalized description of the location
+    // Description of the location
     description: "Description du lieu.",
 
-    // Main image (optional)
-    imageUrl: "/images/places/nom-image.jpg",
+    // GPS COORDINATES
+    // Find the coordinates of the main location on Google Maps.
+    location: {
+        latitude: 44.75,
+        longitude: -0.65,
+    },
 
-    // GPS COORDINATES:
-    // 1. Open Google Maps and find the location.
-    // 2. Right-click on the exact spot on the map.
-    // 3. Click on the latitude and longitude coordinates displayed.
-    // 4. Copy them and paste them below.
-    latitude: 44.75,
-    longitude: -0.65,
+    // Images
+    images: {
+        cover: "/images/places/nom-image.jpg",
+        gallery: [
+            "/images/places/nom-image-gallery-01.jpg",
+            "/images/places/nom-image-gallery-02.jpg",
+        ],
+    },
 
-    // Specific features: entrances, facilities, paths, points of interest...
-    specificities: [
-        "3 pedestrian entrances",
-        "Several walking paths",
+    // ENVIRONMENT
+    environment: {
+        // Main types of environment.
+        // Possible values:
+        // forest, park, lake, pond, beach,
+        // vineyard, prairie, natureReserve, urban
+        types: ["forest", "lake"],
+
+        // Additional environmental characteristics.
+        // true = confirmed presence
+        // false = confirmed absence
+        // null = unknown
+        features: {
+            shadedAreas: true,
+            water: true,
+            pineTrees: null,
+        },
+    },
+
+    // ACCESSES AND PARKING
+    // A location can have several access points.
+    accesses: [
+        {
+            name: "Entrée principale",
+            address: "Adresse de l'accès",
+            details: "Informations sur cet accès.",
+
+            // Optional GPS coordinates for this access
+            latitude: 44.75,
+            longitude: -0.65,
+
+            // Parking information associated with this access
+            parking: {
+                // designated = aménagé
+                // not_designated = pas de parking aménagé
+                // unknown = information inconnue
+                status: "designated",
+                address: "Adresse du parking",
+                details: "Informations complémentaires.",
+            },
+        },
+        {
+            name: "Entrée secondaire",
+            address: "Adresse de la seconde entrée",
+            details: "Informations sur cette entrée.",
+
+            parking: {
+                status: "not_designated",
+                address: "Adresse ou indication du stationnement possible",
+                // Optional GPS coordinates for the parking
+                    latitude: 44.75,
+                    longitude: -0.65,
+                details: "Stationnement possible à proximité, sans parking aménagé.",
+            },
+        },
     ],
 
-    // Parking information
-    parking: {
-        available: true,
-        address: "Parking address",
-        details: "Additional parking information",
+    // PRACTICAL INFORMATION
+    practicalInformation: {
+        // Opening hours, if known
+        hasOpeningHours: true,
+
+
+
+        // Dog regulations
+        regulations: {
+            dogsOnLeash: true,
+            dogsProhibited: false,
+        },
     },
 
-    // Environmental characteristics
-    characteristics: {
-        vineyards: false,
-        forest: true,
-        beach: false,
-        shadedAreas: true,
-        water: null,
-        pineTrees: true,
-    },
-
-    // Dog regulations
-    regulations: {
-        dogsOnLeash: true,
-        dogsProhibited: false,
-    },
-
-    // Risks and points of attention
+    // POTENTIAL RISKS
     risks: {
-        processionaryCaterpillars: true,
+        // true = confirmed presence / known risk
+        // false = confirmed absence
+        // null = unknown
+        processionaryCaterpillars: null,
         farmAnimals: false,
         cyanobacteria: null,
     },
 
-    // Information sources
+    // INFORMATION SOURCES
     sources: [
         {
-            name: "Official website",
+            name: "Site officiel",
             url: "https://www.example.com",
         },
     ],
 
     // Date of the last verification
-    lastVerifiedAt: "2026-11-05",
+    lastVerifiedAt: "2026-11-27",
 },
 */
 
 // REAL PLACES CATALOGUE
+
 export const places: Place[] = [
     // Parc du Vigean, Eysines
     {
@@ -83,54 +134,109 @@ export const places: Place[] = [
         postalCode: "33320",
         description:
             "\nPetit parc arboré et paisible, composé de plusieurs chemins de promenade et de zones ombragées.\n\n",
-        imageUrl: "/images/places/parc-du-vigean.webp",
 
-        gallery: [
-            "/images/places/parc-du-vigean-gallery-01.jpg",
-            "/images/places/parc-du-vigean-gallery-02.jpg",
-            "/images/places/parc-du-vigean-gallery-03.jpg",
-            "/images/places/parc-du-vigean-gallery-04.jpg",
-            "/images/places/parc-du-vigean-gallery-05.jpg",
-            "/images/places/parc-du-vigean-gallery-06.jpg",
-        ],
-
-        latitude: 44.88759679861753,
-        longitude: -0.6306551156848857,
-
-        specificities: [
-            "3 entrées piétonnes",
-            "Plusieurs chemins de promenade",
-            "Nombreuses zones ombragées",
-        ],
-
-        parking: {
-            available: true,
-            address: "13 rue Jean Macé, 33320 Eysines",
-            details: "Le parking donne directement sur une entrée. Ce parking dispose d'environ 10 places.",
+        location: {
+            latitude: 44.88759679861753,
+            longitude: -0.6306551156848857,
         },
 
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: false,
-            pineTrees: false,
+        images: {
+            cover: "/images/places/parc-du-vigean.webp",
+
+            gallery: [
+                "/images/places/parc-du-vigean-gallery-01.jpg",
+                "/images/places/parc-du-vigean-gallery-02.jpg",
+                "/images/places/parc-du-vigean-gallery-03.jpg",
+                "/images/places/parc-du-vigean-gallery-04.jpg",
+                "/images/places/parc-du-vigean-gallery-05.jpg",
+                "/images/places/parc-du-vigean-gallery-06.jpg",
+            ],
         },
 
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+        environment: {
+            types: ["park", "forest", "prairie"],
+
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Entrée principale",
+                address: "13 rue Jean Macé, 33320 Eysines",
+                details: "Entrée principale avec tourniquet à vélos",
+
+                parking: {
+                    name: "Parking principal",
+                    status: "designated",
+                    address: "13 rue Jean Macé, 33320 Eysines",
+                    latitude: 44.887705904020095,
+                    longitude: -0.6310003915988,
+                    details: "Le parking donne directement sur une entrée. Ce parking dispose d'environ 10 places.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: true,
+
+            openingHours: {
+                periods: [
+                    {
+                        name: "Toute l'année",
+                        startDate: "01-01",
+                        endDate: "12-31",
+
+                        days: {
+                            monday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            thursday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            friday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            saturday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            sunday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                        },
+                    },
+                ],
+            },
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
 
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: false,
+            cyanobacteria: null,
         },
 
-        sources: [],
-        lastVerifiedAt: "2026-11-05",
+        sources: [
+            {
+                name: "Page google",
+                url: "https://www.google.com/search?sca_esv=a114e211dd5cf2fa&sxsrf=AKL5yDg9mq33yS1Lag5XYVVMJauVWzD8vA:1795779681698&q=Parc+du+Vigean&si=AE1YtOpq69kQPYJq7TIn_jext5SiMwQcb6Hqfr7QepP6tJJpj-UOgSkFfFoj0G5FfdredOZ1p8uLjMoc8rbIcaY4qzbSvVeLwprZjn6U6oJQgx_dzNvLA4aR9fJv5YG048uJ9M-ty5uI&sa=X&ved=2ahUKEwj30JbQiKiYAxX6QVcBHbGPKiUQ_coHegQIGxAB&biw=1470&bih=716&dpr=2",
+            },
+        ],
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Domaine du Pinsan, Eysines
@@ -141,64 +247,156 @@ export const places: Place[] = [
         postalCode: "33320",
         description:
             "50 hectares d'espace naturel en plein cœur d'Eysines, dont 22 hectares de boisements. Le domaine offre de nombreux sentiers pédestres traversant les espaces boisés, des pelouses, des aires de pique-nique et des espaces de loisirs.\n\nEntre promenade à l'ombre des arbres et activités sportives, c'est un lieu agréable pour profiter d'un grand espace de verdure en ville. \n\n⚠️ Depuis le 22 janvier 2026, un arrêté municipal de la Ville d’Eysines impose de tenir les chiens en laisse sur l'ensemble du Domaine du Pinsan.\n\n",
-        imageUrl: "/images/places/domaine-du-pinsan.jpeg",
 
-        gallery: [
-            "/images/places/domaine-du-pinsan-gallery-00.jpeg",
-            "/images/places/domaine-du-pinsan-gallery-01.jpg",
-            "/images/places/domaine-du-pinsan-gallery-02.jpg",
-            "/images/places/domaine-du-pinsan-gallery-03.jpg",
-            "/images/places/domaine-du-pinsan-gallery-04.jpg",
-            "/images/places/domaine-du-pinsan-gallery-05.jpg",
-            "/images/places/domaine-du-pinsan-gallery-06.jpg",
-            "/images/places/domaine-du-pinsan-gallery-07.jpg",
-            "/images/places/domaine-du-pinsan-gallery-08.jpeg",
-            "/images/places/domaine-du-pinsan-gallery-09.jpeg",
-            "/images/places/domaine-du-pinsan-gallery-10.jpeg",
-            "/images/places/domaine-du-pinsan-gallery-11.jpeg",
-            "/images/places/domaine-du-pinsan-gallery-12.jpeg",
-            "/images/places/domaine-du-pinsan-gallery-13.jpg",
-            "/images/places/domaine-du-pinsan-gallery-14.jpeg",
-        ],
-
-        latitude: 44.86991979131604,
-        longitude: -0.6505061309795329,
-
-        specificities: [
-            "Une multitude de chemins de balades",
-            "Beaucoup de possibilités : forêt, grands espaces ouverts, plaine",
-            "Nombreux croismeents humains, chiens, joggeurs, cyclistes...",
-        ],
-
-        parking: {
-            available: true,
-            address: "Avenue René Antoune, 33320 Eysines",
-            details: "Grand parking principal proche forêt. Plusieurs parkings dans cette même avenue, parkings Rue du Pinsan (Salle Omnisport, Piscine) et aussi Rue de la Lande Blanche.",
+        location: {
+            latitude: 44.86991979131604,
+            longitude: -0.6505061309795329,
         },
 
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: false,
-            pineTrees: true,
+        images: {
+
+            cover: "/images/places/domaine-du-pinsan.jpeg",
+
+            gallery: [
+                "/images/places/domaine-du-pinsan-gallery-00.jpeg",
+                "/images/places/domaine-du-pinsan-gallery-01.jpg",
+                "/images/places/domaine-du-pinsan-gallery-02.jpg",
+                "/images/places/domaine-du-pinsan-gallery-03.jpg",
+                "/images/places/domaine-du-pinsan-gallery-04.jpg",
+                "/images/places/domaine-du-pinsan-gallery-05.jpg",
+                "/images/places/domaine-du-pinsan-gallery-06.jpg",
+                "/images/places/domaine-du-pinsan-gallery-07.jpg",
+                "/images/places/domaine-du-pinsan-gallery-08.jpeg",
+                "/images/places/domaine-du-pinsan-gallery-09.jpeg",
+                "/images/places/domaine-du-pinsan-gallery-10.jpeg",
+                "/images/places/domaine-du-pinsan-gallery-11.jpeg",
+                "/images/places/domaine-du-pinsan-gallery-12.jpeg",
+                "/images/places/domaine-du-pinsan-gallery-13.jpg",
+                "/images/places/domaine-du-pinsan-gallery-14.jpeg",
+            ],
         },
 
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+        environment: {
+            types: ["forest", "park", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Entrée plaine",
+                address: "Rue du Pinsan, 33320 Eysines",
+                details: "Cette entrée donne directement accès à la plaine qui rejoint la forêt.",
+
+                parking: {
+                    name: "Parking côté plaine",
+                    status: "designated",
+                    address: "Rue du Pinsan, 33320 Eysines",
+                    latitude: 44.87586562068503,
+                    longitude: -0.6523969669405121,
+                    details: "Grand parking avec pas mal de places de stationnement",
+                },
+            },
+            {
+                name: "Grand parking - entrée jeux pour enfants",
+                address: "Rue du 19 mars 1962, 33320 Eysines",
+                details: "Cette entrée donne directement accès à la plaine qui rejoint la forêt.",
+
+                parking: {
+                    status: "designated",
+                    address: "Rue du 19 mars 1962, 33320 Eysines",
+                    latitude: 44.871270556605744,
+                    longitude: -0.6504488305983805,
+                    details: "Grand parking avec pas mal de places de stationnement",
+                },
+            },
+            {
+                name: "Entrée forêt",
+                address: "Rue de la Lande Blanche, 33320 Eysines",
+                details: "Cette entrée donne directement dans la forêt.",
+
+                parking: {
+                    name: "Parking entrée forêt",
+                    status: "designated",
+                    address: "Rue de la Lande Blanche, 33320 Eysines",
+                    latitude: 44.87691924334468,
+                    longitude: -0.6566865222884918,
+                    details: "Parking de taille moyenne.",
+                },
+            },
+            {
+                name: "Piscine accès forêt",
+                address: "Rue du Pinsan, 33320 Eysines",
+                details: "Parking de la piscine du Pinsan donnant direct accès à la forêt.",
+
+                parking: {
+                    name: "Parking Piscine accès forêt",
+                    status: "designated",
+                    address: "Rue du Pinsan, 33320 Eysines",
+                    latitude: 44.87217895690743,
+                    longitude: -0.6551184272515692,
+                    details: "Très grand parking.",
+                },
+            },
+            {
+                name: "Entrée Espace de loisirs",
+                address: "Avenue René Antoune, 33320 Eysines",
+                details: "Parking proche de l'Espace de loisirs du Pinsan, côté terrains de sports.",
+
+                parking: {
+                    name: "Parking Espace de loisirs",
+                    status: "designated",
+                    address: "Avenue René Antoune, 33320 Eysines",
+                    latitude: 44.87342804486338,
+                    longitude: -0.6511918031523862,
+                    details: "Parking de taille moyenne.",
+                },
+            },
+            {
+                name: "Salle des fêtes du Pinsan",
+                address: "Rue du Pinsan, 33320 Eysines",
+                details: "Parking proche de l'Espace de loisirs du Pinsan, côté terrains de sports.",
+
+                parking: {
+                    name: "Parking salle des fêtes du Pinsan",
+                    status: "designated",
+                    address: "Rue du Pinsan, 33320 Eysines",
+                    latitude: 44.86867489492237,
+                    longitude: -0.6532141861721823,
+                    details: "Grand parking.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
 
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
 
-        sources: [],
-        lastVerifiedAt: "2026-11-05",
+        sources: [
+            {
+                name: "Site officiel",
+                url: "https://www.eysines.fr/infos-pratiques/nature-environnement/les-parcs/le-domaine-du-pinsan/",
+            },
+        ],
+
+        lastVerifiedAt: "2026-11-27",
     },
+
     // Gravière de Saint-Jean-d'Illac
     {
         id: "graviere-saint-jean-d-illac",
@@ -207,58 +405,78 @@ export const places: Place[] = [
         postalCode: "33127",
         description:
             "Un espace en pleine nature agréable pour se promener au milieu des paysages boisés entre la gravière et la Jalle. \n\nLes chemins serpentent à travers la forêt et offrent une belle variété de terrains : larges pistes forestières, sentiers plus étroits, chemins sablonneux et pare-feux. Le parcours présente quelques variations de relief, avec des passages en hauteur qui permettent de prendre du recul et de profiter de jolis points de vue sur la gravière. \n\nIl est possible de faire le tour du plan d'eau, de privilégier les chemins forestiers ou de varier les parcours en alternant entre sous-bois et grands chemins dégagés. Un lieu agréable pour varier les sorties et profiter d'un environnement naturel.",
-        imageUrl: "/images/places/graviere-saint-jean-d-illac.jpg",
+        location: {
+            latitude: 44.822387305352876,
+            longitude: -0.7736134532378431,
+        },
+        images: {
+            cover: "/images/places/graviere-saint-jean-d-illac.jpg",
+            gallery: [
+                "/images/places/graviere-saint-jean-d-illac-gallery-01.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-02.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-03.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-05.jpeg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-06.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-07.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-08.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-09.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-10.jpg",
+                "/images/places/graviere-saint-jean-d-illac-gallery-11.jpg",
+            ],
+        },
+        environment: {
+            types: ["forest", "lake", "beach"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking accès forêt",
+                address: "515 rue de Chantegrive, 33127 Saint-Jean-d'Illac",
+                details: "Stationnement au bout de l'impasse.",
 
-        gallery: [
-            "/images/places/graviere-saint-jean-d-illac-gallery-01.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-02.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-03.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-05.jpeg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-06.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-07.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-08.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-09.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-10.jpg",
-            "/images/places/graviere-saint-jean-d-illac-gallery-11.jpg",
+                parking: {
+                    status: "not_designated",
+                    address: "515 rue de Chantegrive, 33127 Saint-Jean-d'Illac",                    
+                    latitude: 44.814573490359805,
+                    longitude: -0.7750656499562973,
+                    details: "Impasse donnant sur un sentier forestier menant à la gravière.",
+                },
+            },
+            {
+                name: "Parking accès gravière",
+                address: "D211, 33127 Saint-Jean-d'Illac",
+                details: "Stationnement au bord de la D211.",
+
+                parking: {
+                    status: "designated",
+                    address: "D211, 33127 Saint-Jean-d'Illac",                    
+                    latitude: 44.82105351251408, 
+                    longitude: -0.7784309028767106,
+                    details: "Petit parking donnant accès à la gravière.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.822387305352876,
-        longitude: -0.7736134532378431,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Dénivelé et quelques passages en hauteur",
-            "Points de vue dégagés sur la gravière",
-            "Possibilité de composer des boucles de différentes longueurs",
-        ],
-
-        parking: {
-            available: true,
-            address: "Parking au niveau de la D211, 33127 Saint-Jean-d'Illac",
-            details: "Parking donnant sur un chemin forestier qui conduit à la gravière. Plusieurs possibilités pour se garer et accéder au lieu par des chemins forestiers, la forêt ou au plus proche de la gravière.",
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-05",
+        
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Bois de Tanaïs
@@ -269,56 +487,74 @@ export const places: Place[] = [
         postalCode: "33290",
         description:
             "Le Bois de Tanaïs offre un bel espace de promenade composé d'une partie aménagée en parc et de nombreux chemins qui se prolongent dans les bois et les espaces environnants. \n\nAvec ses différents itinéraires et ses paysages variés, chacun peut profiter d'une balade à son rythme.\n\nSitué à proximité d'un centre équestre et de plusieurs pâtures, le bois permet également de croiser des chevaux au cours de la promenade. \n\nLe lieu est particulièrement fréquenté le week-end, avec de nombreuses familles et des propriétaires de chiens.",
-        imageUrl: "/images/places/bois-de-tanais.jpg",
+        location: {
+            latitude: 44.92933889217298,
+            longitude: -0.6560676459570883,
+        },
+        images: {
+            cover: "/images/places/bois-de-tanais.jpg",
+            gallery: [
+                "/images/places/bois-de-tanais-gallery-01.jpg",
+                "/images/places/bois-de-tanais-gallery-02.webp",
+                "/images/places/bois-de-tanais-gallery-03.webp",
+                "/images/places/bois-de-tanais-gallery-04.jpeg",
+                "/images/places/bois-de-tanais-gallery-05.JPG",
+                "/images/places/bois-de-tanais-gallery-06.jpg",
+                "/images/places/bois-de-tanais-gallery-07.webp",
+                "/images/places/bois-de-tanais-gallery-08.jpeg",
+            ],
+        },
+        environment: {
+            types: ["vineyard", "forest", "pond"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking principal Tanaïs",
+                address: "Avenue de Tanaïs, 33290 Blanquefort",
 
-        gallery: [
-            "/images/places/bois-de-tanais-gallery-01.jpg",
-            "/images/places/bois-de-tanais-gallery-02.webp",
-            "/images/places/bois-de-tanais-gallery-03.webp",
-            "/images/places/bois-de-tanais-gallery-04.jpeg",
-            "/images/places/bois-de-tanais-gallery-05.JPG",
-            "/images/places/bois-de-tanais-gallery-06.jpg",
-            "/images/places/bois-de-tanais-gallery-07.webp",
-            "/images/places/bois-de-tanais-gallery-08.jpeg",
+                parking: {
+                    status: "designated",
+                    address: "Avenue de Tanaïs, 33290 Blanquefort",
+                    latitude: 44.929426171304776,
+                    longitude: -0.6560688711743141,
+                    details: "Parking principal situé à proximité de la salle de réception de Tanaïs.",
+                },
+            },
+            {
+                name: "Chemin de Tanaïs",
+                address: "Chemin de Tanaïs, 33290 Blanquefort",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Chemin de Tanaïs, 33290 Blanquefort",
+                    latitude: 44.929998019806554,
+                    longitude:  -0.6697204713886953,
+                    details: "Stationnement côté forêt.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.92933889217298,
-        longitude: -0.6560676459570883,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Plusieurs possibilités de boucles et de chemins pour varier les promenades",
-            "Possibilité de croiser des chevaux sur les chemins ou à proximité des pâtures",
-            "Forte affluence certains week-ends, avec de nombreux chiens et enfants",
-        ],
-
-        parking: {
-            available: true,
-            address: "Avenue de Tanaïs, 33290 Blanquefort",
-            details: "Parking principal situé à proximité de la salle de réception de Tanaïs.",
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: true,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: true,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-05",
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // La forêt de Migelane, Martillac
@@ -329,65 +565,71 @@ export const places: Place[] = [
         postalCode: "33650",
         description:
             "La forêt de Migelane est un vaste espace naturel de 268 hectares entre chemins forestiers et clairières, ses différents sentiers traversent des paysages variés. Avec quatre boucles de 1,4km à 6,5km, elle offre plusieurs possibilités de promenades, pour une sortie tranquille ou une balade plus longue avec son chien. Ce cadre naturel permet de profiter d'une balade au calme, entre sous-bois espaces plus ouverts, un des itinéraires mène aussi à une petite gravière.",
-        imageUrl: "/images/places/foret-de-migelane.jpg",
+        location: {
+            latitude: 44.700735494262524,
+            longitude: -0.5781310342481588,
+        },
+        images: {
+            cover: "/images/places/foret-de-migelane.jpg",
+            gallery: [
+                "/images/places/foret-de-migelane-gallery-00.jpeg",
+                "/images/places/foret-de-migelane-gallery-01.webp",
+                "/images/places/foret-de-migelane-gallery-02.webp",
+                "/images/places/foret-de-migelane-gallery-03.webp",
+                "/images/places/foret-de-migelane-gallery-04.webp",
+                "/images/places/foret-de-migelane-gallery-05.webp",
+                "/images/places/foret-de-migelane-gallery-06.webp",
+                "/images/places/foret-de-migelane-gallery-07.webp",
+                "/images/places/foret-de-migelane-gallery-08.webp",
+                "/images/places/foret-de-migelane-gallery-09.webp",
+                "/images/places/foret-de-migelane-gallery-10.webp",
+                "/images/places/foret-de-migelane-gallery-11.webp",
+                "/images/places/foret-de-migelane-gallery-12.webp",
+                "/images/places/foret-de-migelane-gallery-13.webp",
+                "/images/places/foret-de-migelane-gallery-14.webp",
+                "/images/places/foret-de-migelane-gallery-15.webp",
+                "/images/places/foret-de-migelane-gallery-16.webp",
+                "/images/places/foret-de-migelane-gallery-17.webp",
+                "/images/places/foret-de-migelane-gallery-18.webp",
+                "/images/places/foret-de-migelane-gallery-19.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest", "lake"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking entrée Migelane",
+                address: "D111, 33650 Martillac",
 
-        gallery: [
-            "/images/places/foret-de-migelane-gallery-00.jpeg",
-            "/images/places/foret-de-migelane-gallery-01.webp",
-            "/images/places/foret-de-migelane-gallery-02.webp",
-            "/images/places/foret-de-migelane-gallery-03.webp",
-            "/images/places/foret-de-migelane-gallery-04.webp",
-            "/images/places/foret-de-migelane-gallery-05.webp",
-            "/images/places/foret-de-migelane-gallery-06.webp",
-            "/images/places/foret-de-migelane-gallery-07.webp",
-            "/images/places/foret-de-migelane-gallery-08.webp",
-            "/images/places/foret-de-migelane-gallery-09.webp",
-            "/images/places/foret-de-migelane-gallery-10.webp",
-            "/images/places/foret-de-migelane-gallery-11.webp",
-            "/images/places/foret-de-migelane-gallery-12.webp",
-            "/images/places/foret-de-migelane-gallery-13.webp",
-            "/images/places/foret-de-migelane-gallery-14.webp",
-            "/images/places/foret-de-migelane-gallery-15.webp",
-            "/images/places/foret-de-migelane-gallery-16.webp",
-            "/images/places/foret-de-migelane-gallery-17.webp",
-            "/images/places/foret-de-migelane-gallery-18.webp",
-            "/images/places/foret-de-migelane-gallery-19.jpeg",
+                parking: {
+                    status: "designated",
+                    address: "D111, 33650 Martillac",
+                    latitude: 44.700567130227554,
+                    longitude:  -0.578339857692486,
+                    details: "Parking principal situé au bord de la Départementale, entrée directe de la forêt.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.700735494262524,
-        longitude: -0.5781310342481588,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Présence d'une gravière accessible depuis l'un des itinéraires",
-            "Site fréquenté par des promeneurs et des familles, particulièrement le week-end",
-        ],
-
-        parking: {
-            available: true,
-            address: "Au bord de la D111, 33650 Martillac",
-            details: "Parking principal situé au bord de la Départementale, entrée directe de la forêt.",
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
         lastVerifiedAt: "2026-11-05",
     },
@@ -400,75 +642,95 @@ export const places: Place[] = [
         postalCode: "33600",
         description:
             "La forêt du Bourgailh est un vaste espace naturel de 110 hectares situé à Pessac, qui offre un cadre agréable pour les promenades au cœur de la nature. \nComposée de différents espaces paysagers, elle propose une belle diversité de décors entre chemins forestiers, allées aménagées et zones plus ouvertes. \nIl y a plusieurs chemins permettant de varier les itinéraires. Au fil de la balade, on découvre différents aménagements en bois, des passerelles et plusieurs belvédères qui offrent des points de vue sur la forêt et ses paysages. \nTrès fréquentée par les familles, les promeneurs et les sportifs, notamment le week-end, la forêt du Bourgailh permet de profiter d'une grande diversité d'activités dans un environnement boisé, à proximité de la ville.",
-        imageUrl: "/images/places/foret-du-bourgailh.webp",
+        location: {
+            latitude: 44.802499053248134,
+            longitude: -0.6886524770721357,
+        },
+        images: {
+            cover: "/images/places/foret-du-bourgailh.webp",
+            gallery: [
+                "/images/places/foret-du-bourgailh-gallery-00.jpeg",
+                "/images/places/foret-du-bourgailh-gallery-01.webp",
+                "/images/places/foret-du-bourgailh-gallery-02.webp",
+                "/images/places/foret-du-bourgailh-gallery-03.webp",
+                "/images/places/foret-du-bourgailh-gallery-04.webp",
+                "/images/places/foret-du-bourgailh-gallery-05.webp",
+                "/images/places/foret-du-bourgailh-gallery-06.webp",
+                "/images/places/foret-du-bourgailh-gallery-07.webp",
+                "/images/places/foret-du-bourgailh-gallery-08.webp",
+                "/images/places/foret-du-bourgailh-gallery-09.webp",
+                "/images/places/foret-du-bourgailh-gallery-10.webp",
+                "/images/places/foret-du-bourgailh-gallery-11.webp",
+                "/images/places/foret-du-bourgailh-gallery-12.webp",
+                "/images/places/foret-du-bourgailh-gallery-13.jpg",
+                "/images/places/foret-du-bourgailh-gallery-14.jpeg",
+                "/images/places/foret-du-bourgailh-gallery-15.jpg",
+                "/images/places/foret-du-bourgailh-gallery-16.jpg",
+                "/images/places/foret-du-bourgailh-gallery-17.webp",
+                "/images/places/foret-du-bourgailh-gallery-18.webp",
+                "/images/places/foret-du-bourgailh-gallery-19.webp",
+                "/images/places/foret-du-bourgailh-gallery-20.webp",
+                "/images/places/foret-du-bourgailh-gallery-21.jpg",
+                "/images/places/foret-du-bourgailh-gallery-22.jpg",
+                "/images/places/foret-du-bourgailh-gallery-23.jpg",
+                "/images/places/foret-du-bourgailh-gallery-24.jpg",
+            ],
+        },
 
-        gallery: [
-            "/images/places/foret-du-bourgailh-gallery-00.jpeg",
-            "/images/places/foret-du-bourgailh-gallery-01.webp",
-            "/images/places/foret-du-bourgailh-gallery-02.webp",
-            "/images/places/foret-du-bourgailh-gallery-03.webp",
-            "/images/places/foret-du-bourgailh-gallery-04.webp",
-            "/images/places/foret-du-bourgailh-gallery-05.webp",
-            "/images/places/foret-du-bourgailh-gallery-06.webp",
-            "/images/places/foret-du-bourgailh-gallery-07.webp",
-            "/images/places/foret-du-bourgailh-gallery-08.webp",
-            "/images/places/foret-du-bourgailh-gallery-09.webp",
-            "/images/places/foret-du-bourgailh-gallery-10.webp",
-            "/images/places/foret-du-bourgailh-gallery-11.webp",
-            "/images/places/foret-du-bourgailh-gallery-12.webp",
-            "/images/places/foret-du-bourgailh-gallery-13.jpg",
-            "/images/places/foret-du-bourgailh-gallery-14.jpeg",
-            "/images/places/foret-du-bourgailh-gallery-15.jpg",
-            "/images/places/foret-du-bourgailh-gallery-16.jpg",
-            "/images/places/foret-du-bourgailh-gallery-17.webp",
-            "/images/places/foret-du-bourgailh-gallery-18.webp",
-            "/images/places/foret-du-bourgailh-gallery-19.webp",
-            "/images/places/foret-du-bourgailh-gallery-20.webp",
-            "/images/places/foret-du-bourgailh-gallery-21.jpg",
-            "/images/places/foret-du-bourgailh-gallery-22.jpg",
-            "/images/places/foret-du-bourgailh-gallery-23.jpg",
-            "/images/places/foret-du-bourgailh-gallery-24.jpg",
+        environment: {
+            types: ["forest", "lake", "park"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
 
+        accesses: [
+            {
+                name: "Entrée principale",
+                address: "160 avenue de Beutre, 33600 Pessac",
+                details: "Cette entrée donne directement accès aux chemins vers les équipements sportifs et jeux, et vers la plaine avec le grand belvédère.",
+
+                parking: {
+                    status: "designated",
+                    address: "160 avenue de Beutre, 33600 Pessac",
+                    latitude: 44.8028440673192,
+                    longitude: -0.6886160091093463,
+                    details: "Parking principal donnant accès au grand belvédère.",
+                },
+            },
+            {
+                name: "Bourgailh côté bassin de rétention des eaux",
+                address: "Rue du Château du Bourgailh, 33600 Pessac",
+                details: "Ce stationnement donne directement sur une plaine ou bassin d'eaux quand il est rempli.",
+
+                parking: {
+                    status: "designated",
+                    address: "Rue du Château du Bourgailh, 33600 Pessac",
+                    latitude: 44.80718107609285, 
+                    longitude: -0.668109171897809,
+                    details: "Bourgailh côté bassin de rétention des eaux.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.802499053248134,
-        longitude: -0.6886524770721357,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Plusieurs belvédères tout au long du parcours",
-            "Parc canin au niveau de la rue Lino Ventura",
-            "Présence d'un skate parc, d'aires de jeux pour enfants, d'un pumtrack, et d'un bassin de rétention des eaux",
-            "Site fréquenté par des joggeurs, cyclistes, et des familles, particulièrement le week-end",
-        ],
-
-        parking: {
-            available: true,
-            address: "Avenue de Beutre, 33600 Pessac",
-            details: "Parking principal donnant accès au grand belvédère. Il y a beaucoup d'entrées tout le long du parc. \nUn autre départ connu se fait au niveau du bassin de rétention des eaux au 3 Rue du Château du Bourgailh.",
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Mussonville, Bègles
@@ -479,74 +741,104 @@ export const places: Place[] = [
         postalCode: "33130",
         description:
             "Le parc de Mussonville est un vaste espace naturel situé à Bègles, facilement accessible en tram. \nIl offre un cadre agréable pour les promenades, entre espaces boisés, plaines et cours d'eau. \nC'est un parc fréquenté, en fonction de l'horaire, on peut y croiser de nombreux congénères. La partie située du côté de l'entrée tram est davantage aménagée et les chiens doivent être attachés. Dans la partie forêt, les chiens sont tolérés détachés toujours en partageant l'espace avec les autres usagers.",
-        imageUrl: "/images/places/mussonville.webp",
+        location: {
+            latitude: 44.79305657456625,
+            longitude: -0.5603066463739168,
+        },
+        images: {
+            cover: "/images/places/mussonville.webp",
+            gallery: [
+                "/images/places/mussonville-gallery-01.webp",
+                "/images/places/mussonville-gallery-02.webp",
+                "/images/places/mussonville-gallery-03.webp",
+                "/images/places/mussonville-gallery-04.webp",
+                "/images/places/mussonville-gallery-05.JPG",
+                "/images/places/mussonville-gallery-06.webp",
+                "/images/places/mussonville-gallery-07.webp",
+                "/images/places/mussonville-gallery-08.webp",
+                "/images/places/mussonville-gallery-09.webp",
+                "/images/places/mussonville-gallery-10.webp",
+                "/images/places/mussonville-gallery-11.webp",
+                "/images/places/mussonville-gallery-12.webp",
+                "/images/places/mussonville-gallery-13.webp",
+                "/images/places/mussonville-gallery-14.webp",
+                "/images/places/mussonville-gallery-15.webp",
+                "/images/places/mussonville-gallery-16.webp",
+                "/images/places/mussonville-gallery-17.webp",
+                "/images/places/mussonville-gallery-18.webp",
+                "/images/places/mussonville-gallery-19.webp",
+                "/images/places/mussonville-gallery-20.webp",
+                "/images/places/mussonville-gallery-21.webp",
+                "/images/places/mussonville-gallery-22.webp",
+                "/images/places/mussonville-gallery-23.webp",
+                "/images/places/mussonville-gallery-24.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest", "park"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Stationnement proche tram",
+                address: "Allée Philippe Delestre, 33130 Bègles",
+                details: "Entrée côté parc de Mussonville.",
 
-        gallery: [
-            "/images/places/mussonville-gallery-01.webp",
-            "/images/places/mussonville-gallery-02.webp",
-            "/images/places/mussonville-gallery-03.webp",
-            "/images/places/mussonville-gallery-04.webp",
-            "/images/places/mussonville-gallery-05.JPG",
-            "/images/places/mussonville-gallery-06.webp",
-            "/images/places/mussonville-gallery-07.webp",
-            "/images/places/mussonville-gallery-08.webp",
-            "/images/places/mussonville-gallery-09.webp",
-            "/images/places/mussonville-gallery-10.webp",
-            "/images/places/mussonville-gallery-11.webp",
-            "/images/places/mussonville-gallery-12.webp",
-            "/images/places/mussonville-gallery-13.webp",
-            "/images/places/mussonville-gallery-14.webp",
-            "/images/places/mussonville-gallery-15.webp",
-            "/images/places/mussonville-gallery-16.webp",
-            "/images/places/mussonville-gallery-17.webp",
-            "/images/places/mussonville-gallery-18.webp",
-            "/images/places/mussonville-gallery-19.webp",
-            "/images/places/mussonville-gallery-20.webp",
-            "/images/places/mussonville-gallery-21.webp",
-            "/images/places/mussonville-gallery-22.webp",
-            "/images/places/mussonville-gallery-23.webp",
-            "/images/places/mussonville-gallery-24.jpeg",
+                parking: {
+                    status: "not_designated",
+                    address: "Allée Philippe Delestre, 33130 Bègles",
+                    latitude: 44.79232186864605,
+                    longitude: -0.5605965532118601,
+                    details: "Entrée côté tram dans la partie Parc",
+                },
+            },
+            {
+                name: "Stationnement forêt",
+                address: "Rue des deux Esteys, 33130 Bègles",
+                details: "Entrée côté parc de Mussonville.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Rue des deux Esteys, 33130 Bègles",
+                    latitude: 44.7887539128154, 
+                    longitude: -0.5634659797934118,
+                    details: "Stationnement au bout d'une impasse donnant accès aux sentiers côté forêt.",
+                },
+            },
+            {
+                name: "Petit parking entre parc et forêt",
+                address: "Rue Dilly Prolongée, 33130 Bègles",
+                details: "Entrée qui rejoint le chemin entre le parc et la forêt.",
+
+                parking: {
+                    status: "designated",
+                    address: "Rue Dilly Prolongée, 33130 Bègles",
+                    latitude: 44.79491916294973, 
+                    longitude:  -0.5548240831131267,
+                    details: "Petit parking au bout d'une impasse.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.79305657456625,
-        longitude: -0.5603066463739168,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Plusieurs sentiers forestiers pour varier les promenades",
-            "Possibilité de longer l'Eau Bourde sur la majeure partie du parc",
-            "Espace de jeux pour enfants clôturé dans la partie proche du tram",
-            "Plusieurs accès piétons au parc",
-        ],
-
-        parking: {
-            available: true,
-            address: "106 Rue Alexis Labro, 33130 Bègles",
-            details: "Plusieurs accès permettent de rejoindre le parc, notamment au niveau du tram, ou de l'impasse de la rue Dilly Prolongée et aussi au bout de la rue des Deux Esteys."
-
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: false,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Gravières bleues, Arsac
@@ -557,66 +849,86 @@ export const places: Place[] = [
         postalCode: "33460",
         description:
             "Les Gravières bleues d'Arsac offrent un cadre agréable de divers chemins forestiers, sous-bois et plans d'eau. \n\n Une multitude d'itinéraires permet de varier les promenades, en alternant passages ombragés en forêt et chemins ouverts avec une vue dégagée. Les sentiers sablonneux sont agréables à parcourir et permettent de profiter d'une sortie au calme, au cœur des paysages du Médoc.",
-        imageUrl: "/images/places/gravieres-bleues-arsac.webp",
+        location: {
+            latitude: 45.00585955330243,
+            longitude: -0.7051969263276138,
+        },
+        images: {
+            cover: "/images/places/gravieres-bleues-arsac.webp",
+            gallery: [
+                "/images/places/gravieres-bleues-arsac-gallery-01.webp",
+                "/images/places/gravieres-bleues-arsac-gallery-02.webp",
+                "/images/places/gravieres-bleues-arsac-gallery-03.jpeg",
+                "/images/places/gravieres-bleues-arsac-gallery-04.jpg",
+                "/images/places/gravieres-bleues-arsac-gallery-05.webp",
+                "/images/places/gravieres-bleues-arsac-gallery-06.webp",
+                "/images/places/gravieres-bleues-arsac-gallery-07.jpeg",
+                "/images/places/gravieres-bleues-arsac-gallery-08.jpg",
+                "/images/places/gravieres-bleues-arsac-gallery-09.jpeg",
+                "/images/places/gravieres-bleues-arsac-gallery-10.jpg",
+                "/images/places/gravieres-bleues-arsac-gallery-11.jpg",
+                "/images/places/gravieres-bleues-arsac-gallery-12.jpeg",
+                "/images/places/gravieres-bleues-arsac-gallery-13.webp",
+                "/images/places/gravieres-bleues-arsac-gallery-14.webp",
+                "/images/places/gravieres-bleues-arsac-gallery-15.jpeg",
+                "/images/places/gravieres-bleues-arsac-gallery-16.jpg",
+                "/images/places/gravieres-bleues-arsac-gallery-17.jpg",
+            ],
+        },
+        environment: {
+            types: ["lake", "forest", "vineyard"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Entrée Chemin du Pin",
+                address: "Allée du Luquet, 33460 Arsac",
+                details: "Chemin du Pin traversant les différentes gravières.",
 
-        gallery: [
-            "/images/places/gravieres-bleues-arsac-gallery-01.webp",
-            "/images/places/gravieres-bleues-arsac-gallery-02.webp",
-            "/images/places/gravieres-bleues-arsac-gallery-03.jpeg",
-            "/images/places/gravieres-bleues-arsac-gallery-04.jpg",
-            "/images/places/gravieres-bleues-arsac-gallery-05.webp",
-            "/images/places/gravieres-bleues-arsac-gallery-06.webp",
-            "/images/places/gravieres-bleues-arsac-gallery-07.jpeg",
-            "/images/places/gravieres-bleues-arsac-gallery-08.jpg",
-            "/images/places/gravieres-bleues-arsac-gallery-09.jpeg",
-            "/images/places/gravieres-bleues-arsac-gallery-10.jpg",
-            "/images/places/gravieres-bleues-arsac-gallery-11.jpg",
-            "/images/places/gravieres-bleues-arsac-gallery-12.jpeg",
-            "/images/places/gravieres-bleues-arsac-gallery-13.webp",
-            "/images/places/gravieres-bleues-arsac-gallery-14.webp",
-            "/images/places/gravieres-bleues-arsac-gallery-15.jpeg",
-            "/images/places/gravieres-bleues-arsac-gallery-16.jpg",
-            "/images/places/gravieres-bleues-arsac-gallery-17.jpg",
+                parking: {
+                    status: "not_designated",
+                    address: "Allée du Luquet, 33460 Arsac",
+                    latitude: 45.00689404536713,
+                    longitude: -0.6901347810862454,
+                    details: "Plusieurs accès possibles, attention à bien respecter les panneaux. \n✖ entrée interdite du côté de la D208",
+                },
+            },
+            {
+                name: "Entrée sentier petite gravière",
+                address: "Allée du Luquet, 33460 Arsac",
+                details: "Stationnement donnant accès à la petite gravière ou à une partie vignes.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Allée du Luquet, 33460 Arsac",
+                    latitude: 45.011234470779435,
+                    longitude: -0.6882644607301349,
+                    details: "Accès côté petite gravière ou vignes.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 45.00585955330243,
-        longitude: -0.7051969263276138,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Plusieurs chemins forestiers pour varier les promenades autour des plans d'eau",
-            "Plusieurs accès possibles au site, avec des entrées à respecter selon la signalisation",
-            "Présence de plans d'eau : baignade des chiens non confirmée",
-        ],
-
-        parking: {
-            available: false,
-            address: "Allée du Luquet au niveau du chemin du Pin, 33460 Arsac",
-            details: "Plusieurs accès possibles, attention à bien respecter les panneaux. Au niveau du 38 allée de la Dame Blanche, ou encore du côté de Margaux-Cantenac en partant de la forêt. \n✖ entrée interdite du côté de la D208"
-
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: true,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
+        
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Les Sources, Cestas
@@ -627,67 +939,99 @@ export const places: Place[] = [
         postalCode: "33610",
         description:
             "Les Sources de Cestas proposent un riche environnement boisé : les chemins traversent des sous-bois et longent de petits cours d'eau. \n\nLe secteur permet de profiter d'une balade au calme et à l'ombre des arbres, particulièrement appréciable pendant les journées chaudes. Plusieurs chemins permettent de parcourir les espaces naturels et de prolonger la sortie dans les bois environnants.",
-        imageUrl: "/images/places/les-sources-cestas.jpeg",
+        location: {
+            latitude: 44.758847463566106,
+            longitude: -0.7071085653010255,
+        },
+        images: {
+            cover: "/images/places/les-sources-cestas.jpeg",
+            gallery: [
+                "/images/places/les-sources-cestas-gallery-01.jpg",
+                "/images/places/les-sources-cestas-gallery-02.JPG",
+                "/images/places/les-sources-cestas-gallery-03.webp",
+                "/images/places/les-sources-cestas-gallery-04.webp",
+                "/images/places/les-sources-cestas-gallery-05.jpeg",
+                "/images/places/les-sources-cestas-gallery-06.webp",
+                "/images/places/les-sources-cestas-gallery-07.webp",
+                "/images/places/les-sources-cestas-gallery-08.webp",
+                "/images/places/les-sources-cestas-gallery-09.webp",
+                "/images/places/les-sources-cestas-gallery-10.webp",
+                "/images/places/les-sources-cestas-gallery-11.webp",
+                "/images/places/les-sources-cestas-gallery-12.webp",
+                "/images/places/les-sources-cestas-gallery-13.webp",
+                "/images/places/les-sources-cestas-gallery-14.jpeg",
+                "/images/places/les-sources-cestas-gallery-15.webp",
+                "/images/places/les-sources-cestas-gallery-16.jpg",
+                "/images/places/les-sources-cestas-gallery-17.jpeg",
+                "/images/places/les-sources-cestas-gallery-18.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking des Sources",
+                address: "Route de Sources, 33610 Cestas",
+                details: "Grand Parking au niveau de la salle des fêtes.",
 
-        gallery: [
-            "/images/places/les-sources-cestas-gallery-01.jpg",
-            "/images/places/les-sources-cestas-gallery-02.JPG",
-            "/images/places/les-sources-cestas-gallery-03.webp",
-            "/images/places/les-sources-cestas-gallery-04.webp",
-            "/images/places/les-sources-cestas-gallery-05.jpeg",
-            "/images/places/les-sources-cestas-gallery-06.webp",
-            "/images/places/les-sources-cestas-gallery-07.webp",
-            "/images/places/les-sources-cestas-gallery-08.webp",
-            "/images/places/les-sources-cestas-gallery-09.webp",
-            "/images/places/les-sources-cestas-gallery-10.webp",
-            "/images/places/les-sources-cestas-gallery-11.webp",
-            "/images/places/les-sources-cestas-gallery-12.webp",
-            "/images/places/les-sources-cestas-gallery-13.webp",
-            "/images/places/les-sources-cestas-gallery-14.jpeg",
-            "/images/places/les-sources-cestas-gallery-15.webp",
-            "/images/places/les-sources-cestas-gallery-16.jpg",
-            "/images/places/les-sources-cestas-gallery-17.jpeg",
-            "/images/places/les-sources-cestas-gallery-18.jpeg",
+                parking: {
+                    status: "designated",
+                    address: "Route des Sources, 33610 Cestas",
+                    latitude: 44.75884079555513,
+                    longitude: -0.7071151885806081,
+                    details: "Départ au niveau du ruisseau des Sources.",
+                },
+            },
+            {
+                name: "Fontanelles",
+                address: "6 chemin des Fontanelles, 33610 Cestas",
+                details: "Bord de route entre les deux forêts.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "6 chemin des Fontanelles, 33610 Cestas",
+                    latitude: 44.754734810312236,
+                    longitude:  -0.710742701918193,
+                    details: "Stationnement au niveau du bâtiment abandonné avec la possibilité de rejoindre la forêt communale de Cestas côté Sources ou Fontannelles.",
+                },
+            },
+            {
+                name: "Plan d'eau des Sources",
+                address: "27 chemin du Petit Trianon, 33610 Cestas",
+                details: "Mini parking en bord de route donnant sur le plan d'eau des Sources.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "27 chemin du Petit Trianon, 33610 Cestas",
+                    latitude: 44.75526985822353,
+                    longitude: -0.6979281010596049,
+                    details: "Possibilité de partir du plan d'eau des Sources au niveau du Chemin du petit Trianon ou encore au 6 chemin des Fontanelles au niveau du bâtiment abandonné avec la possibilité de rejoindre la forêt communale de Cestas côté les Sources ou les Fontannelles.",
+                },
+            },
         ],
 
-        latitude: 44.758847463566106,
-        longitude: -0.7071085653010255,
+        practicalInformation: {
 
-        specificities: [
-            "Chemins forestiers et passages le long de l'Estey des Sources",
-            "Petites aires de pique-nique avec tables et bancs",
-            "Possibilité de prolonger la promenade vers le secteur de Monsalut",
-        ],
+            hasOpeningHours: false,
 
-        parking: {
-            available: true,
-            address: "Salle des fêtes des sources, 33610 Cestas",
-            details: "Possibilité de partir du plan d'eau des Sources au niveau du Chemin du petit Trianon ou encore au 6 chemin des Fontanelles au niveau du bâtiment abandonné avec la possibilité de rejoindre la forêt communale de Cestas côté les Sources ou les Fontannelles."
-
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Domaine de la Burthe, Floirac
@@ -698,67 +1042,74 @@ export const places: Place[] = [
         postalCode: "33270",
         description:
             "Le Domaine de la Burthe offre des chemins majoritairement boisées sur les hauteurs de la rive droite. \n\nLe domaine possède plusieurs itinéraires et un parcours santé qui permettent de varier les sorties. C'est un lieu fréquenté par les promeneurs et les sportifs notamment pour les trails. \n\nPrésence d'un centre équestre et de chevaux dans des prés. \n\n 200m D+ et attention les chemins peuvent être glissants et boueux.",
-        imageUrl: "/images/places/la-burthe.png",
+        location: {
+            latitude: 44.8332229494398,
+            longitude: -0.504595704044235,
+        },
+        images: {
+            cover: "/images/places/la-burthe.png",
+            gallery: [
+                "/images/places/la-burthe-gallery-01.png",
+                "/images/places/la-burthe-gallery-02.webp",
+                "/images/places/la-burthe-gallery-03.jpg",
+                "/images/places/la-burthe-gallery-04.jpg",
+                "/images/places/la-burthe-gallery-05.webp",
+                "/images/places/la-burthe-gallery-06.webp",
+                "/images/places/la-burthe-gallery-07.webp",
+                "/images/places/la-burthe-gallery-08.webp",
+                "/images/places/la-burthe-gallery-09.webp",
+                "/images/places/la-burthe-gallery-10.webp",
+                "/images/places/la-burthe-gallery-11.webp",
+                "/images/places/la-burthe-gallery-12.webp",
+                "/images/places/la-burthe-gallery-13.webp",
+                "/images/places/la-burthe-gallery-14.webp",
+                "/images/places/la-burthe-gallery-15.webp",
+                "/images/places/la-burthe-gallery-16.webp",
+                "/images/places/la-burthe-gallery-17.webp",
+                "/images/places/la-burthe-gallery-18.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking installations sportives",
+                address: "Domaine de la Burthe, 33270 Floirac",
+                details: "Cette entrée donne  directement accès aux chemins forestiers.",
 
-        gallery: [
-            "/images/places/la-burthe-gallery-01.png",
-            "/images/places/la-burthe-gallery-02.webp",
-            "/images/places/la-burthe-gallery-03.jpg",
-            "/images/places/la-burthe-gallery-04.jpg",
-            "/images/places/la-burthe-gallery-05.webp",
-            "/images/places/la-burthe-gallery-06.webp",
-            "/images/places/la-burthe-gallery-07.webp",
-            "/images/places/la-burthe-gallery-08.webp",
-            "/images/places/la-burthe-gallery-09.webp",
-            "/images/places/la-burthe-gallery-10.webp",
-            "/images/places/la-burthe-gallery-11.webp",
-            "/images/places/la-burthe-gallery-12.webp",
-            "/images/places/la-burthe-gallery-13.webp",
-            "/images/places/la-burthe-gallery-14.webp",
-            "/images/places/la-burthe-gallery-15.webp",
-            "/images/places/la-burthe-gallery-16.webp",
-            "/images/places/la-burthe-gallery-17.webp",
-            "/images/places/la-burthe-gallery-18.webp",
+                parking: {
+                    status: "designated",
+                    address: "Domaine de la Burthe, 33270 Floirac",
+                    latitude: 44.83347456803038,
+                    longitude: -0.5042778529698673,
+                    details: "Grand parking principal au milieu des installations sportives.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.8332229494398,
-        longitude: -0.504595704044235,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Alternance de chemins forestiers et d'espaces ouverts",
-            "Équipements sportifs et espaces de loisirs sur le domaine",
-            "Présence d'activités équestres à proximité",
-        ],
-
-        parking: {
-            available: true,
-            address: "Domaine de la Burthe, 33270 Floirac",
-            details: "Grand parking principal au milieu des installations sportives donnant directment accès aux chemins forestiers."
-
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: false,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
 
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Monsalut, Cestas
@@ -769,59 +1120,90 @@ export const places: Place[] = [
         postalCode: "33610",
         description:
             "Le parc de Monsalut est un espace naturel spacieux apprécié pour ses deux étangs et ses chemins de promenade. Les deux étangs amènent une forte activité de pêche, l'espace doit être partagé. Sur ce lieu on trouve des sous-bois ombragés, des étendues vertes et des chemins le long des plans d'eau. \n\nUne boucle permet de faire le tour des étangs entre plaine et forêt, avec la possibilité de prolonger les chemins forestiers environnants en direction des Sources.",
-        imageUrl: "/images/places/monsalut.jpg",
+        location: {
+            latitude: 44.76497522365304,
+            longitude: -0.7030696117474455,
+        },
+        images: {
+            cover: "/images/places/monsalut.jpg",
+            gallery: [
+                "/images/places/monsalut-gallery-01.jpeg",
+                "/images/places/monsalut-gallery-02.webp",
+                "/images/places/monsalut-gallery-03.jpg",
+                "/images/places/monsalut-gallery-04.webp",
+                "/images/places/monsalut-gallery-05.jpg",
+                "/images/places/monsalut-gallery-06.jpg",
+                "/images/places/monsalut-gallery-07.jpeg",
+                // "/images/places/monsalut-gallery-08.webp",
+                "/images/places/monsalut-gallery-09.webp",
+                "/images/places/monsalut-gallery-10.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "prairie", "lake"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Entrée Chemin des Étangs",
+                address: "Chemin de lou Labat, 33610 Cestas",
+                details: "Cette entrée traverse la forêt jusqu'aux gravières.",
 
-        gallery: [
-            "/images/places/monsalut-gallery-01.jpeg",
-            "/images/places/monsalut-gallery-02.webp",
-            "/images/places/monsalut-gallery-03.jpg",
-            "/images/places/monsalut-gallery-04.webp",
-            "/images/places/monsalut-gallery-05.jpg",
-            "/images/places/monsalut-gallery-06.jpg",
-            "/images/places/monsalut-gallery-07.jpeg",
-            //            "/images/places/monsalut-gallery-08.webp",
-            "/images/places/monsalut-gallery-09.webp",
-            "/images/places/monsalut-gallery-10.webp",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin du lou Labat, 33610 Cestas",
+                    latitude: 44.767524142492206,
+                    longitude: -0.7039440316745297,
+                    details: "En plus du parking on peut se garer le long de la route au 24 Chem. de Caussat ou encore au 136 Chem. des Sources",
+                },
+            },
+            {
+                name: "Entrée Chemin de Caussat",
+                address: "7 Chemin de Caussat, 33610 Cestas",
+                details: "Stationnement le long de la route, accès forêt avant de rejoindre les gravières.",
+
+
+                parking: {
+                    status: "not_designated",
+                    address: "Chemin du lou Labat, 33610 Cestas",
+                    latitude: 44.7631077695415, 
+                    longitude: -0.6965786799781739,
+                    details: "Stationnement le long de la route, accès forêt avant de rejoindre les gravières.",
+                },
+            },
+            {
+                name: "Entrée côté Sources",
+                address: "136 Chemin des Sources, 33610 Cestas",
+                details: "Petit parking de terre blanche le long du Chemin des Sources.",
+
+                parking: {
+                    status: "designated",
+                    address: "136 Chemin des Sources, 33610 Cestas",
+                    latitude: 44.761142686526185, 
+                    longitude: -0.7057518719250135,
+                    details: "Petit parking de terre blanche le long du Chemin des Sources.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.76497522365304,
-        longitude: -0.7030696117474455,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Deux étangs entourés de végétation",
-            "Boucle d'environ 1,5 km autour des étangs",
-            "Tables de pique-nique autour du grand étang",
-            "Possibilité de prolonger la promenade vers les Sources Ferrugineuses",
-            "Baignade interdite dans les plans d'eau",
-        ],
-
-        parking: {
-            available: true,
-            address: "Chemin du lou Labat, 33610 Cestas",
-            details: "En plus du parking on peut se garer le long de la route au 24 Chem. de Caussat ou encore au 136 Chem. des Sources"
-
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
         lastVerifiedAt: "2026-11-22",
     },
@@ -834,77 +1216,93 @@ export const places: Place[] = [
         postalCode: "33290",
         description:
             "L'étang de Paloumey est une ancienne gravière devenue un espace naturel de promenade et de pêche à Ludon-Médoc. Entouré de bosquets et de végétation, il offre un cadre agréable au bord de l'eau et dans une petite forêt. \n\nLa signalisation sur place indique que les chiens doivent impérativement être attachés et l'accès à l'eau leur est interdit.",
-        imageUrl: "/images/places/paloumey.webp",
-
-        gallery: [
-            "/images/places/paloumey-gallery-01.webp",
-            "/images/places/paloumey-gallery-02.webp",
-            "/images/places/paloumey-gallery-03.webp",
-            "/images/places/paloumey-gallery-04.webp",
-            "/images/places/paloumey-gallery-05.webp",
-            "/images/places/paloumey-gallery-06.webp",
-            "/images/places/paloumey-gallery-07.jpeg",
-            "/images/places/paloumey-gallery-08.jpeg",
-            "/images/places/paloumey-gallery-09.webp",
-            "/images/places/paloumey-gallery-10.webp",
-            "/images/places/paloumey-gallery-11.webp",
-            "/images/places/paloumey-gallery-12.webp",
-            "/images/places/paloumey-gallery-13.webp",
-            "/images/places/paloumey-gallery-14.webp",
-            "/images/places/paloumey-gallery-15.webp",
-            "/images/places/paloumey-gallery-16.webp",
-            "/images/places/paloumey-gallery-17.webp",
-            "/images/places/paloumey-gallery-18.webp",
-            "/images/places/paloumey-gallery-19.webp",
-            "/images/places/paloumey-gallery-20.webp",
-            "/images/places/paloumey-gallery-21.webp",
-            "/images/places/paloumey-gallery-22.webp",
-            "/images/places/paloumey-gallery-23.webp",
-            "/images/places/paloumey-gallery-24.jpg",
-            "/images/places/paloumey-gallery-25.jpg",
-            "/images/places/paloumey-gallery-26.jpeg",
+        location: {
+            latitude: 44.984275458780544,
+            longitude: -0.6251403105983353,
+        },
+        images: {
+            cover: "/images/places/paloumey.webp",
+            gallery: [
+                "/images/places/paloumey-gallery-01.webp",
+                "/images/places/paloumey-gallery-02.webp",
+                "/images/places/paloumey-gallery-03.webp",
+                "/images/places/paloumey-gallery-04.webp",
+                "/images/places/paloumey-gallery-05.webp",
+                "/images/places/paloumey-gallery-06.webp",
+                "/images/places/paloumey-gallery-07.jpeg",
+                "/images/places/paloumey-gallery-08.jpeg",
+                "/images/places/paloumey-gallery-09.webp",
+                "/images/places/paloumey-gallery-10.webp",
+                "/images/places/paloumey-gallery-11.webp",
+                "/images/places/paloumey-gallery-12.webp",
+                "/images/places/paloumey-gallery-13.webp",
+                "/images/places/paloumey-gallery-14.webp",
+                "/images/places/paloumey-gallery-15.webp",
+                "/images/places/paloumey-gallery-16.webp",
+                "/images/places/paloumey-gallery-17.webp",
+                "/images/places/paloumey-gallery-18.webp",
+                "/images/places/paloumey-gallery-19.webp",
+                "/images/places/paloumey-gallery-20.webp",
+                "/images/places/paloumey-gallery-21.webp",
+                "/images/places/paloumey-gallery-22.webp",
+                "/images/places/paloumey-gallery-23.webp",
+                "/images/places/paloumey-gallery-24.jpg",
+                "/images/places/paloumey-gallery-25.jpg",
+                "/images/places/paloumey-gallery-26.jpeg",
+            ],
+        },
+        environment: {
+            types: ["vineyard", "forest", "lake", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {                    
+                    name: "Entrée principale de Paloumey",
+                    address: "Rue du Pinsan, 33320 Eysines",
+                    details: "En face du Poney Club de Paloumey, parking principal.",
+                
+                parking: {
+                    status: "designated",
+                    address: "En face du Poney Club de Paloumey, 33290 Ludon-Médoc",
+                    latitude: 44.98422515327344,
+                    longitude: -0.6250687230897901,
+                    details: "Le parking principal donne accès à l'étang et sinon il y a un parking au niveau de la crèche, rue de la Longua, avec un accès direct à la forêt.",
+                },
+            },
+            {                    
+                    name: "Parking crèche (accès forêt)",
+                    address: "rue de la Longua, Paloumey, 33290 Ludon-Médoc",
+                    details: "Au niveau de la Crèche des Petits Bouchons donne un accès direct à la forêt.",
+                
+                parking: {
+                    status: "designated",
+                    address: "rue de la Longua, Paloumey, 33290 Ludon-Médoc",
+                    latitude: 44.98611497437125,
+                    longitude: -0.6302976849150389,
+                    details: "Ce parking donne un accès direct à la forêt.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.984275458780544,
-        longitude: -0.6251403105983353,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Chemin de promenade autour du plan d'eau",
-            "Plusieurs points de vue sur l'étang",
-            "Bancs aménagés pour faire une pause",
-            "Site fréquenté par les pêcheurs et les promeneurs",
-            "Accès à l'eau interdit aux chiens",
-        ],
-
-        parking: {
-            available: true,
-            address: "En face du Poney Club de Paloumey, 33290 Ludon-Médoc",
-            details: "Le parking principal donne accès à l'étang et sinon il y a un parking au niveau de la crèche, rue de la Longua, avec un accès direct à la forêt."
-
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: true,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: true,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+        lastVerifiedAt: "2026-11-27",
     },
 
     // La forêt du Taillan, Le Taillan-Médoc
@@ -915,55 +1313,87 @@ export const places: Place[] = [
         postalCode: "33320",
         description:
             "La forêt du Taillan offre un vaste réseau d'allées permettant de profiter d'une promenade au calme entre petits sentiers et plus larges chemins sabloneux.",
-        imageUrl: "/images/places/foret-du-taillan.webp",
+        location: {
+            latitude: 44.91547179116187,
+            longitude: -0.7017470966410057,
+        },
+        images: {
+            cover: "/images/places/foret-du-taillan.webp",
+            gallery: [
+                "/images/places/foret-du-taillan-gallery-01.png",
+                "/images/places/foret-du-taillan-gallery-02.jpeg",
+                "/images/places/foret-du-taillan-gallery-03.webp",
+                "/images/places/foret-du-taillan-gallery-04.webp",
+                "/images/places/foret-du-taillan-gallery-05.jpeg",
+                "/images/places/foret-du-taillan-gallery-06.png",
+            ],
+        },
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking chemin de Pradigna",
+                address: "Chemin du Pradigna, 33320 Le Taillan-Médoc",
+                details: "Petit parking donnant sur la forêt.",
 
-        gallery: [
-            "/images/places/foret-du-taillan-gallery-01.png",
-            "/images/places/foret-du-taillan-gallery-02.jpeg",
-            "/images/places/foret-du-taillan-gallery-03.webp",
-            "/images/places/foret-du-taillan-gallery-04.webp",
-            "/images/places/foret-du-taillan-gallery-05.jpeg",
-            "/images/places/foret-du-taillan-gallery-06.png",
+                parking: {
+                    status: "designated",
+                    address: "Chemin du Pradigna, 33320 Le Taillan-Médoc",
+                    longitude: 44.90766300848534,
+                    latitude: -0.6979392826435662,
+                    details: "Petit parking donnant sur la forêt.",
+                },
+            },
+            {
+                name: "Parking chemin du Foin",
+                address: "Chemin du Foin, 33320 Le Taillan-Médoc",
+                details: "Parking en bord de route donnant sur les sentiers sableux de la forêt d'un côté ou de l'autre.",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin du Foin, 33320 Le Taillan-Médoc",
+                    latitude: 44.92259437133778,
+                    longitude: -0.6998030171949763,
+                    details: "Parking en bord de route donnant sur les sentiers sableux de la forêt d'un côté ou de l'autre.",
+                },
+            },
+            {
+                name: "Parking entrée Allée des Fleurs",
+                address: "2 Allée des Fleurs, 33320 Le Taillan-Médoc",
+                details: "Entrée forêt au bout d'un parking de terre blanche.",
+
+                parking: {
+                    status: "designated",
+                    address: "2 Allée des Fleurs, 33320 Le Taillan-Médoc",
+                    latitude: 44.91708718843905,
+                    longitude: -0.6846748379708909,
+                    details: "Entrée forêt au bout d'un parking de terre blanche.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.91547179116187,
-        longitude: -0.7017470966410057,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Rare présence d'eau",
-            "Chemins forestiers variés et de sous-bois",
-            "Beaucoup de départs possibles pour des itinéraires différents",
-        ],
-
-        parking: {
-            available: true,
-            address: "Chemin du Pradigna, 33320 Le Taillan-Médoc",
-            details: "Plusieurs autres ''petits parkings'' au niveau du Chem. du Foin ou du 2 All. des Fleurs pour changer de départs d'itinéraires de balades."
-
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: false,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-28",
     },
 
     // Plaine des Biges, Saint-Médard-en-Jalles
@@ -974,70 +1404,146 @@ export const places: Place[] = [
         postalCode: "33160",
         description:
             "La plaine des Biges est un coin de nature agréable entre espaces ouverts, chemins boisés et abords de la Jalle. Les sentiers permettent de profiter d'une balade dans un environnement verdoyant, avec quelques passages ombragés et une ambiance paisible loin des grands axes. Le secteur se prête aussi bien à une petite sortie qu'à une promenade plus longue en suivant les chemins qui longent le cours d'eau.",
-        imageUrl: "/images/places/plaine-des-biges.jpg",
+        location: {
+            latitude: 44.887110425164614,
+            longitude: -0.7465048812103997,
+        },
+        images: {
+            cover: "/images/places/plaine-des-biges.jpg",
+            gallery: [
+                "/images/places/plaine-des-biges-gallery-00.jpg",
+                "/images/places/plaine-des-biges-gallery-02.jpeg",
+                "/images/places/plaine-des-biges-gallery-03.jpg",
+                "/images/places/plaine-des-biges-gallery-04.jpeg",
+                "/images/places/plaine-des-biges-gallery-05.jpg",
+                "/images/places/plaine-des-biges-gallery-06.jpeg",
+                "/images/places/plaine-des-biges-gallery-07.webp",
+                "/images/places/plaine-des-biges-gallery-08.jpg",
+                "/images/places/plaine-des-biges-gallery-09.webp",
+                "/images/places/plaine-des-biges-gallery-10.jpg",
+                "/images/places/plaine-des-biges-gallery-11.webp",
+                "/images/places/plaine-des-biges-gallery-12.webp",
+                "/images/places/plaine-des-biges-gallery-13.jpg",
+                "/images/places/plaine-des-biges-gallery-14.webp",
+                "/images/places/plaine-des-biges-gallery-15.jpg",
+                "/images/places/plaine-des-biges-gallery-16.jpg",
+                "/images/places/plaine-des-biges-gallery-17.jpg",
+                "/images/places/plaine-des-biges-gallery-18.jpg",
+                "/images/places/plaine-des-biges-gallery-19.jpg",
+                "/images/places/plaine-des-biges-gallery-20.jpg",
+                "/images/places/plaine-des-biges-gallery-21.jpg",
+                "/images/places/plaine-des-biges-gallery-22.jpg",
+            ],
+        },
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
 
-        gallery: [
-            "/images/places/plaine-des-biges-gallery-00.jpg",
-            "/images/places/plaine-des-biges-gallery-02.jpeg",
-            "/images/places/plaine-des-biges-gallery-03.jpg",
-            "/images/places/plaine-des-biges-gallery-04.jpeg",
-            "/images/places/plaine-des-biges-gallery-05.jpg",
-            "/images/places/plaine-des-biges-gallery-06.jpeg",
-            "/images/places/plaine-des-biges-gallery-07.webp",
-            "/images/places/plaine-des-biges-gallery-08.jpg",
-            "/images/places/plaine-des-biges-gallery-09.webp",
-            "/images/places/plaine-des-biges-gallery-10.jpg",
-            "/images/places/plaine-des-biges-gallery-11.webp",
-            "/images/places/plaine-des-biges-gallery-12.webp",
-            "/images/places/plaine-des-biges-gallery-13.jpg",
-            "/images/places/plaine-des-biges-gallery-14.webp",
-            "/images/places/plaine-des-biges-gallery-15.jpg",
-            "/images/places/plaine-des-biges-gallery-16.jpg",
-            "/images/places/plaine-des-biges-gallery-17.jpg",
-            "/images/places/plaine-des-biges-gallery-18.jpg",
-            "/images/places/plaine-des-biges-gallery-19.jpg",
-            "/images/places/plaine-des-biges-gallery-20.jpg",
-            "/images/places/plaine-des-biges-gallery-21.jpg",
-            "/images/places/plaine-des-biges-gallery-22.jpg",
+                name: "Entrée terrains de sports",
+                address: "Allée Jules Védrines, 33160 Saint-Médard-en-Jalles",
+                details: "Grand parking face aux terrains de sport donnant accès à différents sentiers.",
+
+                parking: {
+                    status: "designated",
+                    address: "Allée Jules Védrines, 33160 Saint-Médard-en-Jalles",
+                    latitude: 44.886684437655006,
+                    longitude: -0.7479763424762422,
+                    details: "Grand parking face aux terrains de sport donnant accès à différents sentiers.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.887110425164614,
-        longitude: -0.7465048812103997,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Chemins en partie ombragés",
-            "Promenade possible le long de la Jalle",
-        ],
-
-        parking: {
-            available: true,
-            address: "All. Jules Védrines, 33160 Saint-Médard-en-Jalles",
-            details: "Grand parking face aux terrains de sport. Diverses entrées tout autour de la forêt."
-
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
-        },
-
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
-        },
-
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
-
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-27",
+    },
+
+    // Lagune de Berlotte, Saint-Médard-en-Jalles
+    {
+        id: "lagune-de-berlotte",
+        name: "Lagune de Berlotte",
+        commune: "Saint-Médard-en-Jalles",
+        postalCode: "33160",
+        description:
+            "La lagune de Berlotte est un petit espace naturel typique des Landes girondines qui offre un cadre paisible au cœur de la nature. \n\nCes longs et larges sentiers forestiers permettent une vue dégagée dans ce lieu peu fréquenté. \n\nAttention à respecter la tranquilité des animaux de ferme.",
+        location: {
+            latitude: 44.90168281044878,
+            longitude: -0.7689815854203713,
+        },
+        images: {
+            cover: "/images/places/lagune-de-berlotte.jpeg",
+            gallery: [
+                "/images/places/lagune-de-berlotte-gallery-01.jpg",
+                "/images/places/lagune-de-berlotte-gallery-02.jpeg",
+                "/images/places/lagune-de-berlotte-gallery-03.jpeg",
+                "/images/places/lagune-de-berlotte-gallery-04.webp",
+                "/images/places/lagune-de-berlotte-gallery-05.jpg",
+                "/images/places/lagune-de-berlotte-gallery-06.jpg",
+                "/images/places/lagune-de-berlotte-gallery-07.jpg",
+                "/images/places/lagune-de-berlotte-gallery-08.jpg",
+                "/images/places/lagune-de-berlotte-gallery-09.jpg",
+            ],
+        },
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Entrée enclos animaux",
+                address: "Rue Bernard Palissy, 33160 Saint-Médard-en-Jalles",
+                details: "Parking le long de l'enclos des animaux de ferme, donnant accès à différents itinéraires.",
+
+                parking: {
+                    status: "designated",
+                    address: "Rue Bernard Palissy, 33160 Saint-Médard-en-Jalles",
+                    latitude: -0.7697264187755074,
+                    longitude: -0.7479763424762422,
+                    details: "Parking le long de l'enclos des animaux de ferme, donnant accès à différents itinéraires.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+        sources: [],
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Parc Floral - La Réserve écologique des Barails, Bordeaux
@@ -1047,75 +1553,287 @@ export const places: Place[] = [
         commune: "Bordeaux",
         postalCode: "33300",
         description:
-            "La Réserve écologique des Barails, premier parc naturel et agricole de la Métropole, est issue de la fusion du parc floral et du Bois de Bordeaux. S’étendant au nord du quartier Bordeaux maritime, cette réserve naturelle s'étendant sur 6 000 hectares est un véritable refuge pour la biodiversité. \n\nLes horaires d'ouverture varient en fonction de la période entre 8h30 et 18h-21h. \n\nDans le respect de cet espace naturel préservé les chiens doivent être attachés. \n\nLa réserve se compose d'un bois, de prairies, de zones humides et de plans d'eaux. \n\nOn peut observer des animaux présents dans les espaces d'écopâturage et souvent des vaches au niveau du parking.",
-        imageUrl: "/images/places/parc-floral.webp",
+            "La Réserve écologique des Barails, premier parc naturel et agricole de la Métropole, est issue de la fusion du parc floral et du Bois de Bordeaux. S’étendant au nord du quartier Bordeaux maritime, cette réserve naturelle s'étendant sur 6 000 hectares est un véritable refuge pour la biodiversité. \n\nDans le respect de cet espace naturel préservé les chiens doivent être attachés. \n\nLa réserve se compose d'un bois, de prairies, de zones humides et de plans d'eaux. \n\nOn peut observer des animaux présents dans les espaces d'écopâturage et souvent des vaches au niveau du parking.",
+        location: {
+            latitude: 44.90401772082344,
+            longitude: -0.5611762138302415,
+        },
+        images: {
+            cover: "/images/places/parc-floral.webp",
+            gallery: [
+                "/images/places/parc-floral-gallery-00.jpeg",
+                "/images/places/parc-floral-gallery-01.webp",
+                "/images/places/parc-floral-gallery-02.webp",
+                "/images/places/parc-floral-gallery-03.webp",
+                "/images/places/parc-floral-gallery-04.webp",
+                "/images/places/parc-floral-gallery-05.webp",
+                "/images/places/parc-floral-gallery-06.webp",
+                "/images/places/parc-floral-gallery-07.webp",
+                "/images/places/parc-floral-gallery-08.webp",
+                "/images/places/parc-floral-gallery-09.webp",
+                "/images/places/parc-floral-gallery-10.webp",
+                "/images/places/parc-floral-gallery-11.webp",
+                "/images/places/parc-floral-gallery-12.webp",
+                "/images/places/parc-floral-gallery-13.webp",
+                "/images/places/parc-floral-gallery-14.webp",
+                "/images/places/parc-floral-gallery-15.webp",
+                "/images/places/parc-floral-gallery-16.webp",
+                "/images/places/parc-floral-gallery-17.webp",
+                "/images/places/parc-floral-gallery-18.webp",
+                "/images/places/parc-floral-gallery-19.webp",
+                "/images/places/parc-floral-gallery-20.webp",
+                "/images/places/parc-floral-gallery-21.webp",
+                "/images/places/parc-floral-gallery-22.webp",
+                "/images/places/parc-floral-gallery-23.webp",
+                "/images/places/parc-floral-gallery-24.webp",
+                "/images/places/parc-floral-gallery-25.webp",
+                "/images/places/parc-floral-gallery-26.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest", "prairie", "natureReserve"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Entrée Barail/Floralie",
+                address: "Avenue du Golf, 33300 Bordeaux",
+                details: "Entrée Parc Floral avant la fusion avec le Bois de Bordeaux.",
 
-        gallery: [
-            "/images/places/parc-floral-gallery-00.jpeg",
-            "/images/places/parc-floral-gallery-01.webp",
-            "/images/places/parc-floral-gallery-02.webp",
-            "/images/places/parc-floral-gallery-03.webp",
-            "/images/places/parc-floral-gallery-04.webp",
-            "/images/places/parc-floral-gallery-05.webp",
-            "/images/places/parc-floral-gallery-06.webp",
-            "/images/places/parc-floral-gallery-07.webp",
-            "/images/places/parc-floral-gallery-08.webp",
-            "/images/places/parc-floral-gallery-09.webp",
-            "/images/places/parc-floral-gallery-10.webp",
-            "/images/places/parc-floral-gallery-11.webp",
-            "/images/places/parc-floral-gallery-12.webp",
-            "/images/places/parc-floral-gallery-13.webp",
-            "/images/places/parc-floral-gallery-14.webp",
-            "/images/places/parc-floral-gallery-15.webp",
-            "/images/places/parc-floral-gallery-16.webp",
-            "/images/places/parc-floral-gallery-17.webp",
-            "/images/places/parc-floral-gallery-18.webp",
-            "/images/places/parc-floral-gallery-19.webp",
-            "/images/places/parc-floral-gallery-20.webp",
-            "/images/places/parc-floral-gallery-21.webp",
-            "/images/places/parc-floral-gallery-22.webp",
-            "/images/places/parc-floral-gallery-23.webp",
-            "/images/places/parc-floral-gallery-24.webp",
-            "/images/places/parc-floral-gallery-25.webp",
-            "/images/places/parc-floral-gallery-26.jpeg",
+                parking: {
+                    status: "designated",
+                    address: "Avenue du Golf, 33300 Bordeaux",
+                    latitude: 44.906615055483435,
+                    longitude: -0.5660364941566538,
+                    details: "Entrée Parc Floral avant la fusion avec le Bois de Bordeaux.",
+                },
+            },
+            {
+                name: "Entrée Bois de Bordeaux",
+                address: "Allée du Bois, 33300 Bordeaux",
+                details: "Entrée côté Bois de Bordeaux avant la fusion avec le Parc Floral.",
+
+
+                parking: {
+                    status: "designated",
+                    address: "Allée du Bois, 33300 Bordeaux",
+                    latitude: 44.90221985031748,
+                    longitude: -0.5794740846197846,
+                    details: "Entrée côté Bois de Bordeaux avant la fusion avec le Parc Floral.",
+                },
+            },
+            {
+                name: "Entrée Stade",
+                address: "Cours Jules Ladoumègue, 33300 Bordeaux",
+                details: "Lors des matchs ou événements au stade l'entrée sud peut être fermée au profit de l'entrée nord.",
+
+
+                parking: {
+                    status: "not_designated",
+                    address: "Cours Jules Ladoumègue, 33300 Bordeaux",
+                    latitude: 44.89788064696402,
+                    longitude: -0.5722742747255157,
+                    details: "Lors des matchs ou événements au stade l'entrée sud peut être fermée au profit de l'entrée nord.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.90401772082344,
-        longitude: -0.5611762138302415,
+            hasOpeningHours: true,
 
-        specificities: [
-            "Chiens tenus en laisse",
-            "Accès interdit aux espaces plantés",
-            "Présence de moutons et vaches en écopâturage",
-            "Zones de quiétude pour la faune inaccessibles au public",
-        ],
+            openingHours: {
+                periods: [
+                    {
+                        name: "Vacances d'hiver",
+                        startDate: "02-15",
+                        endDate: "03-01",
 
-        parking: {
-            available: true,
-            address: "Avenue du Golf, 33300 Bordeaux",
-            details: "Entrées : Cours Jules Ladoumègue et Allée du Bois (anciennement entrée du Bois de Bordeaux). Lors des matchs ou événements au stade l'entrée sud peut être fermée au profit de l'entrée nord."
+                        days: {
+                            monday: [
+                                { open: "08:30", close: "18:30" },
+                            ],
+                            tuesday: [
+                                { open: "08:30", close: "18:30" },
+                            ],
+                            wednesday: [
+                                { open: "08:30", close: "18:30" },
+                            ],
+                            thursday: [
+                                { open: "08:30", close: "18:30" },
+                            ],
+                            friday: [
+                                { open: "08:30", close: "18:30" },
+                            ],
+                            saturday: [
+                                { open: "08:30", close: "18:30" },
+                            ],
+                            sunday: [
+                                { open: "08:30", close: "18:30" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Mois de Mars",
+                        startDate: "03-02",
+                        endDate: "03-25",
+
+                        days: {
+                            monday: [
+                                { open: "08:30", close: "19:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:30", close: "19:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:30", close: "19:00" },
+                            ],
+                            thursday: [
+                                { open: "08:30", close: "19:00" },
+                            ],
+                            friday: [
+                                { open: "08:30", close: "19:00" },
+                            ],
+                            saturday: [
+                                { open: "08:30", close: "19:00" },
+                            ],
+                            sunday: [
+                                { open: "08:30", close: "19:00" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Mois d'Avril'",
+                        startDate: "03-26",
+                        endDate: "04-15",
+
+                        days: {
+                            monday: [
+                                { open: "08:30", close: "20:30" },
+                            ],
+                            tuesday: [
+                                { open: "08:30", close: "20:30" },
+                            ],
+                            wednesday: [
+                                { open: "08:30", close: "20:30" },
+                            ],
+                            thursday: [
+                                { open: "08:30", close: "20:30" },
+                            ],
+                            friday: [
+                                { open: "08:30", close: "20:30" },
+                            ],
+                            saturday: [
+                                { open: "08:30", close: "20:30" },
+                            ],
+                            sunday: [
+                                { open: "08:30", close: "20:30" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Été'",
+                        startDate: "04-16",
+                        endDate: "09-15",
+
+                        days: {
+                            monday: [
+                                { open: "08:30", close: "21:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:30", close: "21:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:30", close: "21:00" },
+                            ],
+                            thursday: [
+                                { open: "08:30", close: "21:00" },
+                            ],
+                            friday: [
+                                { open: "08:30", close: "21:00" },
+                            ],
+                            saturday: [
+                                { open: "08:30", close: "21:00" },
+                            ],
+                            sunday: [
+                                { open: "08:30", close: "21:00" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Automne'",
+                        startDate: "09-16",
+                        endDate: "10-31",
+
+                        days: {
+                            monday: [
+                                { open: "08:30", close: "20:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:30", close: "20:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:30", close: "20:00" },
+                            ],
+                            thursday: [
+                                { open: "08:30", close: "20:00" },
+                            ],
+                            friday: [
+                                { open: "08:30", close: "20:00" },
+                            ],
+                            saturday: [
+                                { open: "08:30", close: "20:00" },
+                            ],
+                            sunday: [
+                                { open: "08:30", close: "20:00" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Hiver'",
+                        startDate: "11-01",
+                        endDate: "02-14",
+
+                        days: {
+                            monday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            thursday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            friday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            saturday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            sunday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                        },
+                    },
+                ],
+            },
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: false,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
         sources: [],
         lastVerifiedAt: "2026-11-23",
     },
@@ -1128,62 +1846,94 @@ export const places: Place[] = [
         postalCode: "33980",
         description:
             "Le Domaine de Certes est un magnifique espace naturel du Bassin d'Arcachon, proposant plusieurs circuits de promenade au milieu des paysages de marais, de prairies humides et de bassins. \n\nLes chemins et les digues sont exposés au soleil et traversent une faune particulièrement riche, notamment de nombreux oiseaux. \n\nPlusieurs itinéraires permettent de profiter du domaine à son rythme, dans un environnement calme et dépaysant. Une belle sortie nature, la signalisation indique que les chiens doivent être attachés, il faut aussi veiller à rester sur les chemins et à ne pas déranger les animaux sauvages.",
-        imageUrl: "/images/places/domaine-de-certes.webp",
+        location: {
+            latitude: 44.6926673927193,
+            longitude: -1.0219753187686735,
+        },
+        images: {
+            cover: "/images/places/domaine-de-certes.webp",
+            gallery: [
+                "/images/places/domaine-de-certes-gallery-00.webp",
+                "/images/places/domaine-de-certes-gallery-01.webp",
+                "/images/places/domaine-de-certes-gallery-02.jpg",
+                "/images/places/domaine-de-certes-gallery-03.webp",
+                "/images/places/domaine-de-certes-gallery-04.webp",
+                "/images/places/domaine-de-certes-gallery-05.webp",
+                "/images/places/domaine-de-certes-gallery-06.webp",
+                "/images/places/domaine-de-certes-gallery-07.webp",
+                "/images/places/domaine-de-certes-gallery-08.jpg",
+                "/images/places/domaine-de-certes-gallery-09.jpg",
+                "/images/places/domaine-de-certes-gallery-10.jpg",
+                "/images/places/domaine-de-certes-gallery-11.jpg",
+            ],
+        },
+        environment: {
+            types: ["beach", "pond"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking au départ du Château de Certes",
+                address: "47 Avenue de Certes, 33980 Audenge",
+                details: "Grand parking pour l'entrée principale du Domaine de Certes au départ du Château de Certes.",
 
-        gallery: [
-            "/images/places/domaine-de-certes-gallery-00.webp",
-            "/images/places/domaine-de-certes-gallery-01.webp",
-            "/images/places/domaine-de-certes-gallery-02.jpg",
-            "/images/places/domaine-de-certes-gallery-03.webp",
-            "/images/places/domaine-de-certes-gallery-04.webp",
-            "/images/places/domaine-de-certes-gallery-05.webp",
-            "/images/places/domaine-de-certes-gallery-06.webp",
-            "/images/places/domaine-de-certes-gallery-07.webp",
-            "/images/places/domaine-de-certes-gallery-08.jpg",
-            "/images/places/domaine-de-certes-gallery-09.jpg",
-            "/images/places/domaine-de-certes-gallery-10.jpg",
-            "/images/places/domaine-de-certes-gallery-11.jpg",
+                parking: {
+                    status: "designated",
+                    address: "47 Avenue de Certes, 33980 Audenge",
+                    latitude: 44.69211851526973,
+                    longitude: -1.023270246803241,
+                    details: "Grand parking pour l'entrée principale du Domaine de Certes au départ du Château de Certes.",
+                },
+            },
+            {
+                name: "Bassin de baignade d'Audenge",
+                address: "Rue du port, 33980 Audenge",
+                details: "Nombreuses places de stationnement au niveau du Port d'Audenge.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Rue du port, 33980 Audenge",
+                    latitude: 44.67977309377113, 
+                    longitude: -1.019479997789219,
+                    details: "Nombreuses places de stationnement au niveau du Port d'Audenge.",
+                },
+            },
+            {
+                name: "Sentier du littoral, Lanton",
+                address: "Route de la plage, 33138 Lanton",
+                details: "Grand parking proche du bassin de baignade et du sentier du littoral à Lantan. ⚠ Hauteur parking 2m20.",
+
+                parking: {
+                    status: "designated",
+                    address: "47 Avenue de Certes, 33138 Lanton",
+                    latitude: 44.70001675229022,
+                    longitude: -1.0428004010418672,
+                    details: "Grand parking proche du bassin de baignade et du sentier du littoral à Lantan. ⚠ Hauteur parking 2m20.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.6926673927193,
-        longitude: -1.0219753187686735,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Chiens tenus en laisse",
-            "Espace naturel protégé : faune et flore sensibles",
-            "Présence de nombreux oiseaux et animaux sauvages",
-            "Terrain exposé au soleil avec peu d'ombre sur certaines portions",
-        ],
-
-        parking: {
-            available: true,
-            address: "47 Av. de Certes, 33980 Audenge",
-            details: "En plus du parking principal au niveau du Château de Certes, il est possible de se garer au niveau des bassins de baignade d'Audenge, ou encore du côté de Lanton au niveau du sentier du littoral ou en partant de la plage Suzette."
-
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: false,
-            beach: true,
-            shadedAreas: false,
-            water: true,
-            pineTrees: false,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
-            cyanobacteria: true,
+            cyanobacteria: false,
         },
-
+        
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Citadelle de Blaye, Blaye
@@ -1193,68 +1943,85 @@ export const places: Place[] = [
         commune: "Blaye",
         postalCode: "33390",
         description:
-            "La Citadelle de Blaye offre un cadre original pour une promenade au cœur d'un ensemble historique dominant l'estuaire de la Gironde. On peut flâner dans les ruelles pavées, découvrir les remparts et profiter de beaux panoramas sur l'estuaire et les paysages environnants. La balade permet d'associer découverte du patrimoine et sortie en plein air, avec plusieurs espaces ouverts à parcourir librement. Le site est fréquenté par divers visiteurs et comprend des passages pavés comme une sortie semi-urbaine.",
-        imageUrl: "/images/places/citadelle-de-blaye.jpg",
+            "La Citadelle de Blaye offre un cadre original pour une promenade au cœur d'un ensemble historique dominant l'estuaire de la Gironde. On peut flâner dans les ruelles pavées, découvrir les remparts et profiter de beaux panoramas sur l'estuaire et les paysages environnants. La balade permet d'associer découverte du patrimoine et sortie en plein air, avec plusieurs espaces ouverts à parcourir librement. Le site est fréquenté par divers visiteurs et comprend des passages pavés comme une sortie semi-urbaine. \n\nLa Citadelle est accessible toute l'année, 24h/24 pour la promenade sur le site et les remparts.",
+        location: {
+            latitude: 45.12941491034799,
+            longitude: -0.666099145727996,
+        },
+        images: {
+            cover: "/images/places/citadelle-de-blaye.jpg",
+            gallery: [
+                "/images/places/citadelle-de-blaye-gallery-00.webp",
+                "/images/places/citadelle-de-blaye-gallery-01.webp",
+                "/images/places/citadelle-de-blaye-gallery-02.webp",
+                "/images/places/citadelle-de-blaye-gallery-03.webp",
+                "/images/places/citadelle-de-blaye-gallery-04.webp",
+                "/images/places/citadelle-de-blaye-gallery-05.webp",
+                "/images/places/citadelle-de-blaye-gallery-06.webp",
+                "/images/places/citadelle-de-blaye-gallery-07.webp",
+                "/images/places/citadelle-de-blaye-gallery-08.webp",
+                "/images/places/citadelle-de-blaye-gallery-09.webp",
+                "/images/places/citadelle-de-blaye-gallery-10.webp",
+                "/images/places/citadelle-de-blaye-gallery-11.webp",
+                "/images/places/citadelle-de-blaye-gallery-12.webp",
+                "/images/places/citadelle-de-blaye-gallery-13.webp",
+                "/images/places/citadelle-de-blaye-gallery-14.jpeg",
+                "/images/places/citadelle-de-blaye-gallery-15.webp",
+                "/images/places/citadelle-de-blaye-gallery-16.webp",
+                "/images/places/citadelle-de-blaye-gallery-17.webp",
+                "/images/places/citadelle-de-blaye-gallery-18.webp",
+                "/images/places/citadelle-de-blaye-gallery-19.webp",
+                "/images/places/citadelle-de-blaye-gallery-20.webp",
+                "/images/places/citadelle-de-blaye-gallery-21.webp",
+                "/images/places/citadelle-de-blaye-gallery-22.jpg",
+                "/images/places/citadelle-de-blaye-gallery-23.jpg",
+            ],
+        },
+        environment: {
+            types: ["urban", "prairie"],
+            features: {
+                shadedAreas: false,
+                water: false,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Entrée Porte principale",
+                address: "D669, 33390 Blaye",
+                details: "Parking face à la porte principale et tout le long de la Citadelle.",
 
-        gallery: [
-            "/images/places/citadelle-de-blaye-gallery-00.webp",
-            "/images/places/citadelle-de-blaye-gallery-01.webp",
-            "/images/places/citadelle-de-blaye-gallery-02.webp",
-            "/images/places/citadelle-de-blaye-gallery-03.webp",
-            "/images/places/citadelle-de-blaye-gallery-04.webp",
-            "/images/places/citadelle-de-blaye-gallery-05.webp",
-            "/images/places/citadelle-de-blaye-gallery-06.webp",
-            "/images/places/citadelle-de-blaye-gallery-07.webp",
-            "/images/places/citadelle-de-blaye-gallery-08.webp",
-            "/images/places/citadelle-de-blaye-gallery-09.webp",
-            "/images/places/citadelle-de-blaye-gallery-10.webp",
-            "/images/places/citadelle-de-blaye-gallery-11.webp",
-            "/images/places/citadelle-de-blaye-gallery-12.webp",
-            "/images/places/citadelle-de-blaye-gallery-13.webp",
-            "/images/places/citadelle-de-blaye-gallery-14.jpeg",
-            "/images/places/citadelle-de-blaye-gallery-15.webp",
-            "/images/places/citadelle-de-blaye-gallery-16.webp",
-            "/images/places/citadelle-de-blaye-gallery-17.webp",
-            "/images/places/citadelle-de-blaye-gallery-18.webp",
-            "/images/places/citadelle-de-blaye-gallery-19.webp",
-            "/images/places/citadelle-de-blaye-gallery-20.webp",
-            "/images/places/citadelle-de-blaye-gallery-21.webp",
-            "/images/places/citadelle-de-blaye-gallery-22.jpg",
-            "/images/places/citadelle-de-blaye-gallery-23.jpg",
+                parking: {
+                    status: "designated",
+                    address: "D669, 33390 Blaye",
+                    latitude: 45.12658640677804,
+                    longitude: -0.6641925305118919,
+                    details: "Parking face à la porte principale et tout le long de la Citadelle.",
+                },
+            },
+            {
+                name: "Entrée Porte Royale",
+                address: "6 chemin de la Porte Royale, 33390 Blaye",
+                details: "Parking d'une autre entrée de la Citadelle.",
+
+                parking: {
+                    status: "designated",
+                    address: "6 chemin de la Porte Royale, 33390 Blaye",
+                    latitude: 45.130853762738546,
+                    longitude: -0.6642504416350932,
+                    details: "Parking d'une autre entrée de la Citadelle.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 45.12941491034799,
-        longitude: -0.666099145727996,
+            hasOpeningHours: false,
 
-        specificities: [
-            "Chiens autorisés tenus en laisse",
-            "Promenade dans un site historique classé au patrimoine mondial de l'UNESCO",
-            "Chemins pavés et passages parfois irréguliers",
-            "Fréquentation touristique variable selon la saison",
-            "Points de vue sur l'estuaire de la Gironde",
-        ],
-
-        parking: {
-            available: true,
-            address: "Rue Pierre Semard, 33390 Blaye",
-            details: "Parking en longueur à côté de la porte principale de la Citadelle."
-
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: false,
-            beach: false,
-            shadedAreas: false,
-            water: false,
-            pineTrees: false,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -1262,7 +2029,8 @@ export const places: Place[] = [
         },
 
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-27",
     },
 
     // Bois du Bouscat, Le Bouscat
@@ -1272,65 +2040,305 @@ export const places: Place[] = [
         commune: "Le Bouscat",
         postalCode: "33310",
         description:
-            "Espace boisé urbain avec des sentiers aménagés, des sous-bois, une clairière, et quelques installations artistiques. On peut profiter d'une balade à travers le bois, la boucle pédestre autour de l’hippodrome est interdite aux chiens même attachés (post Facebook ville du Bouscat du 21/11/26).  \n\nHoraires d'ouverture : en fonction de la saison varient entre 8h et 18h30-20h.",
-        imageUrl: "/images/places/bois-du-bouscat.webp",
+            "Espace boisé urbain avec des sentiers aménagés, des sous-bois, une clairière, et quelques installations artistiques. On peut profiter d'une balade à travers le bois, la boucle pédestre autour de l’hippodrome est interdite aux chiens même attachés (post Facebook ville du Bouscat du 21/11/26).",
+        location: {
+            latitude: 44.87372657077126,
+            longitude: -0.6205383084633089,
+        },
+        images: {
+            cover: "/images/places/bois-du-bouscat.webp",
+            gallery: [
+                "/images/places/bois-du-bouscat-gallery-00.webp",
+                "/images/places/bois-du-bouscat-gallery-01.webp",
+                "/images/places/bois-du-bouscat-gallery-02.webp",
+                "/images/places/bois-du-bouscat-gallery-03.webp",
+                "/images/places/bois-du-bouscat-gallery-04.webp",
+                "/images/places/bois-du-bouscat-gallery-05.webp",
+                "/images/places/bois-du-bouscat-gallery-06.webp",
+                "/images/places/bois-du-bouscat-gallery-07.webp",
+                "/images/places/bois-du-bouscat-gallery-08.webp",
+                "/images/places/bois-du-bouscat-gallery-09.webp",
+                "/images/places/bois-du-bouscat-gallery-10.webp",
+                "/images/places/bois-du-bouscat-gallery-11.webp",
+                "/images/places/bois-du-bouscat-gallery-12.webp",
+                "/images/places/bois-du-bouscat-gallery-13.webp",
+                "/images/places/bois-du-bouscat-gallery-14.webp",
+                "/images/places/bois-du-bouscat-gallery-15.webp",
+                "/images/places/bois-du-bouscat-gallery-16.webp",
+                "/images/places/bois-du-bouscat-gallery-17.webp",
+                "/images/places/bois-du-bouscat-gallery-18.webp",
+                "/images/places/bois-du-bouscat-gallery-19.webp",
+                "/images/places/bois-du-bouscat-gallery-20.webp",
+            ],
+        },
+        environment: {
+            types: ["park", "forest"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Entrée Lyautey",
+                address: "Boulevard du Maréchal Lyautey, 33310 Le Bouscat",
+                details: "Entrée principale depuis la Résidence Lyautey.",
 
-        gallery: [
-            "/images/places/bois-du-bouscat-gallery-00.webp",
-            "/images/places/bois-du-bouscat-gallery-01.webp",
-            "/images/places/bois-du-bouscat-gallery-02.webp",
-            "/images/places/bois-du-bouscat-gallery-03.webp",
-            "/images/places/bois-du-bouscat-gallery-04.webp",
-            "/images/places/bois-du-bouscat-gallery-05.webp",
-            "/images/places/bois-du-bouscat-gallery-06.webp",
-            "/images/places/bois-du-bouscat-gallery-07.webp",
-            "/images/places/bois-du-bouscat-gallery-08.webp",
-            "/images/places/bois-du-bouscat-gallery-09.webp",
-            "/images/places/bois-du-bouscat-gallery-10.webp",
-            "/images/places/bois-du-bouscat-gallery-11.webp",
-            "/images/places/bois-du-bouscat-gallery-12.webp",
-            "/images/places/bois-du-bouscat-gallery-13.webp",
-            "/images/places/bois-du-bouscat-gallery-14.webp",
-            "/images/places/bois-du-bouscat-gallery-15.webp",
-            "/images/places/bois-du-bouscat-gallery-16.webp",
-            "/images/places/bois-du-bouscat-gallery-17.webp",
-            "/images/places/bois-du-bouscat-gallery-18.webp",
-            "/images/places/bois-du-bouscat-gallery-19.webp",
-            "/images/places/bois-du-bouscat-gallery-20.webp",
+                parking: {
+                    status: "not_designated",
+                    address: "Boulevard du Maréchal Lyautey, 33310 Le Bouscat",
+                    latitude: 44.87343590514696,
+                    longitude: -0.6193468102032218,
+                    details: "Entrée principale depuis la Résidence Lyautey.",
+                },
+            },
+            {
+                name: "Entrée Passage Peseou - Hippodrome Sud",
+                address: "Boulevard du Maréchal Lyautey, 33310 Le Bouscat",
+                details: "Stationnement le long de la route pour accéder au parc par l'une des entrées piétonnes, côté Hippodrome.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Boulevard du Maréchal Lyautey, 33310 Le Bouscat",
+                    latitude: 44.86959661379084,
+                    longitude: -0.6202241342472101,
+                    details: "Stationnement le long de la route pour accéder au parc par l'une des entrées piétonnes, côté Hippodrome.",
+                },
+            },
+            {
+                name: "Entrée Hippodrome Nord-  arrêt tram",
+                address: "Avenue de l'Hippodrome, 33310 Le Bouscat",
+                details: "Accès piéton (arrivée en tram arrêt Hippodrome) ou stationnement dans les rues à proximité.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Avenue de l'Hippodrome, 33310 Le Bouscat",
+                    latitude: 44.87493642013444, 
+                    longitude: -0.6268082831005666,
+                    details: "Accès piéton (arrivée en tram arrêt Hippodrome) ou stationnement dans les rues à proximité.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        latitude: 44.87372657077126,
-        longitude: -0.6205383084633089,
+            hasOpeningHours: true,
 
-        specificities: [
-            "Chiens autorisés",
-            "Sentiers boisés et ombragés",
-            "Présence de bancs, passerelles et œuvres artistiques",
-            "Mare et rucher sur le site",
-            "Fermeture possible les jours de courses hippiques",
+            openingHours: {
+                periods: [
+                    {
+                        name: "Automne-Hiver",
+                        startDate: "10-16",
+                        endDate: "03-31",
+
+                        days: {
+                            monday: [
+                                { open: "08:00", close: "18:30" },
+                            ],
+                            tuesday: [
+                                { open: "08:00", close: "18:30" },
+                            ],
+                            wednesday: [
+                                { open: "08:00", close: "18:30" },
+                            ],
+                            thursday: [
+                                { open: "08:00", close: "18:30" },
+                            ],
+                            friday: [
+                                { open: "08:00", close: "18:30" },
+                            ],
+                            saturday: [
+                                { open: "08:00", close: "18:30" },
+                            ],
+                            sunday: [
+                                { open: "08:00", close: "18:30" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Automne-Hiver",
+                        startDate: "04-01",
+                        endDate: "09-30",
+
+                        days: {
+                            monday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            thursday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            friday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            saturday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                            sunday: [
+                                { open: "08:00", close: "20:00" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Mois d'Octobre",
+                        startDate: "10-01",
+                        endDate: "10-15",
+
+                        days: {
+                            monday: [
+                                { open: "08:00", close: "19:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:00", close: "19:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:00", close: "19:00" },
+                            ],
+                            thursday: [
+                                { open: "08:00", close: "19:00" },
+                            ],
+                            friday: [
+                                { open: "08:00", close: "19:00" },
+                            ],
+                            saturday: [
+                                { open: "08:00", close: "19:00" },
+                            ],
+                            sunday: [
+                                { open: "08:00", close: "19:00" },
+                            ],
+                        },
+                    },
+                ],
+            },
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+        sources: [],
+        lastVerifiedAt: "2026-11-22",
+    },
+
+    // Forêt communale de Canéjan, Canéjan
+    {
+        id: "foret-communale-de-canejan",
+        name: "Forêt communale de Canéjan",
+        commune: "Canéjan",
+        postalCode: "33610",
+        description:
+            "Au cœur d'un environnement boisé composé de pins et de chênes, la Forêt Communale ou Bois de Canéjan se compose de chemins forestiers de terre et de sable, et de sentiers en sous-bois traversés ou bordés par la rivière de l'Eau Bourde. Plusieurs itinéraires permettent de profiter de belles balades à l'ombre, loin de l'agitation urbaine.",
+        location: {
+            latitude: 44.75560299067902,
+            longitude: -0.6513948600027837,
+        },
+        images: {
+            cover: "/images/places/foret-communale-de-canejan.webp",
+            gallery: [
+                "/images/places/foret-communale-de-canejan-gallery-01.webp",
+                "/images/places/foret-communale-de-canejan-gallery-02.jpeg",
+                "/images/places/foret-communale-de-canejan-gallery-03.jpeg",
+                "/images/places/foret-communale-de-canejan-gallery-04.webp",
+                "/images/places/foret-communale-de-canejan-gallery-05.webp",
+                "/images/places/foret-communale-de-canejan-gallery-06.webp",
+                "/images/places/foret-communale-de-canejan-gallery-07.webp",
+                "/images/places/foret-communale-de-canejan-gallery-08.webp",
+                "/images/places/foret-communale-de-canejan-gallery-09.webp",
+                "/images/places/foret-communale-de-canejan-gallery-10.webp",
+                "/images/places/foret-communale-de-canejan-gallery-11.webp",
+                "/images/places/foret-communale-de-canejan-gallery-12.webp",
+                "/images/places/foret-communale-de-canejan-gallery-13.webp",
+                "/images/places/foret-communale-de-canejan-gallery-14.webp",
+                "/images/places/foret-communale-de-canejan-gallery-15.webp",
+                "/images/places/foret-communale-de-canejan-gallery-16.webp",
+                "/images/places/foret-communale-de-canejan-gallery-17.webp",
+                "/images/places/foret-communale-de-canejan-gallery-18.jpg",
+                "/images/places/foret-communale-de-canejan-gallery-19.webp",
+                "/images/places/foret-communale-de-canejan-gallery-20.jpg",
+                "/images/places/foret-communale-de-canejan-gallery-21.webp",
+            ],
+        },
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking du Cassiot",
+                address: "Chemin du Cassiot, 33610 Canéjan",
+                details: "Parking qui rejoint directement la plaine avec le choix entre plusieurs itinéraires vers la forêt.",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin du Cassiot, 33610 Canéjan",
+                    latitude: 44.76161414302961,
+                    longitude: -0.6556878905912503,
+                    details: "Parking qui rejoint directement la plaine avec le choix entre plusieurs itinéraires vers la forêt.",
+                },
+            },
+            {
+                name: "Parking de l'Eau Bourde",
+                address: "Chemin Salvador Allende, 33610 Canéjan",
+                details: "Entrée forêt rejoignant directement les sentiers bordant l'Eau Bourde.",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin Salvador Allende, 33610 Canéjan",
+                    latitude: 44.757932796313646,
+                    longitude: -0.6519617948980334,
+                    details: "Entrée forêt rejoignant directement les sentiers bordant l'Eau Bourde.",
+                },
+            },
+            {
+                name: "Accès côté Cestas",
+                address: "54 Chemin du Tronqueyra, 33610 Cestas",
+                details: "Autre entrée forêt du côté de Cestas.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "54 Chemin du Tronqueyra, 33610 Cestas",
+                    latitude: 44.747007555734186,
+                    longitude: -0.6730803973343248,
+                    details: "Autre entrée forêt du côté de Cestas.",
+                },
+            },
+            {
+                name: "Parking côté Lac Vert",
+                address: "Chemin de Campiaran, 33610 Cestas",
+                details: "Stationnement au nord du Lac Vert côté forêt de Canéjan.",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin de Campiaran, 33610 Cestas",
+                    latitude: 44.74724117770025,
+                    longitude: -0.65701329742792,
+                    details: "Stationnement au nord du Lac Vert côté forêt de Canéjan.",
+                },
+            },
         ],
+        practicalInformation: {
 
-        parking: {
-            available: false,
-            address: "On trouve des places le long du Bd du Maréchal Lyautey, 33310 Le Bouscat",
-            details: "Il existe plusieurs entrées piétonnes : Passage quartier Peseou, Entrée Lyautey, Passage quartier Champ de Courses et enfin Entrée Hippodrome."
+            hasOpeningHours: false,
 
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
-
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: false,
-            pineTrees: false,
-        },
-
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
-        },
-
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -1338,7 +2346,348 @@ export const places: Place[] = [
         },
 
         sources: [],
-        lastVerifiedAt: "2026-11-22",
+
+        lastVerifiedAt: "2026-11-27",
     },
+
+    // Lac Vert, Canéjan
+    {
+        id: "lac-vert-canejan",
+        name: "Le Lac vert",
+        commune: "Canéjan",
+        postalCode: "33610",
+        description:
+            "Le Lac Vert de Canéjan est un agréable espace de promenade aménagé autour d'un ancien site de carrière. Avec son plan d'eau de 12 hectares et son chemin qui en fait le tour (environ 1,4 km), il offre un cadre paisible pour une balade au bord de l'eau. \n\nAu niveau des berges il faut rester vigilant par rapport à la profondeur du lac.",
+        location: {
+            latitude: 44.74384302885449, 
+            longitude: -0.651877467719123,
+        },
+        images: {
+            cover: "/images/places/lac-vert-de-canejan.webp",
+            gallery: [
+                "/images/places/lac-vert-canejan-gallery-01.png",
+                "/images/places/lac-vert-canejan-gallery-02.png",
+                "/images/places/lac-vert-canejan-gallery-03.png",
+                "/images/places/lac-vert-canejan-gallery-04.jpg",
+                "/images/places/lac-vert-canejan-gallery-05.jpeg",
+                //"/images/places/lac-vert-canejan-gallery-06.webp",
+                "/images/places/lac-vert-canejan-gallery-07.jpeg",
+                "/images/places/lac-vert-canejan-gallery-08.webp",
+                "/images/places/lac-vert-canejan-gallery-09.JPG",
+                "/images/places/lac-vert-canejan-gallery-10.webp",
+                "/images/places/lac-vert-canejan-gallery-11.jpeg",
+                "/images/places/lac-vert-canejan-gallery-12.webp",
+                "/images/places/lac-vert-canejan-gallery-13.webp",
+                "/images/places/lac-vert-canejan-gallery-14.webp",
+                "/images/places/lac-vert-canejan-gallery-15.webp",
+                "/images/places/lac-vert-canejan-gallery-16.webp",
+                "/images/places/lac-vert-canejan-gallery-17.webp",
+                "/images/places/lac-vert-canejan-gallery-18.webp",
+                "/images/places/lac-vert-canejan-gallery-19.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "lake"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking du Lac Vert",
+                address: "D214E4, 33610 Canéjan",
+                details: "Parking du Lac Vert, stationnement devant le lac. Avec une hauteur à 2m.",
+
+                parking: {
+                    status: "designated",
+                    address: "D214E4, 33610 Canéjan",
+                    latitude: 44.742843886506726,
+                    longitude: -0.6513849451097338,
+                    details: "Parking du Lac Vert, stationnement devant le lac. Avec une hauteur à 2m.",
+                },
+            },
+            {
+                name: "Parking côté forêt de Canéjan",
+                address: "Chemin de Campiaran, 33610 Cestas",
+                details: "Stationnement au nord du Lac Vert côté forêt de Canéjan.",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin de Campiaran, 33610 Cestas",
+                    latitude: 44.74724117770025,
+                    longitude: -0.65701329742792,
+                    details: "Stationnement au nord du Lac Vert côté forêt de Canéjan.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+        
+        sources: [],
+
+        lastVerifiedAt: "2026-11-27",
+    },
+
+    // Tiquetorte, Moulis-en-Médoc
+    {
+        id: "tiquetorte",
+        name: "Tiquetorte",
+        commune: "Moulis-en-Médoc",
+        postalCode: "33480",
+        description:
+            "Situé dans un cadre naturel entre forêt et cours d'eau, le Moulin de Tiquetorte offre 2 itinéraires de balade. Côté moulin, une boucle permet de découvrir les chemins forestiers et les sentiers en sous-bois. De l'autre côté, au départ de l'aire de pique-nique, un chemin longe la Jalle de Tiquetorte pour une promenade au fil de l'eau. Ces deux itinéraires offrent des ambiances différentes pour profiter d'une balade en pleine nature.",
+        location: {
+            latitude: 45.05242344300828,
+            longitude: -0.7556048034287505,
+        },
+        images: {
+            cover: "/images/places/tiquetorte.webp",
+            gallery: [
+                "/images/places/tiquetorte-gallery-01.webp",
+                "/images/places/tiquetorte-gallery-02.webp",
+                // "/images/places/tiquetorte-gallery-03.webp",
+                "/images/places/tiquetorte-gallery-04.jpg",
+                "/images/places/tiquetorte-gallery-05.jpg",
+                "/images/places/tiquetorte-gallery-06.jpg",
+                "/images/places/tiquetorte-gallery-07.jpeg",
+                "/images/places/tiquetorte-gallery-08.webp",
+                // "/images/places/tiquetorte-gallery-09.jpg",
+                "/images/places/tiquetorte-gallery-10.jpg",
+                "/images/places/tiquetorte-gallery-11.jpg",
+                "/images/places/tiquetorte-gallery-12.jpg",
+                "/images/places/tiquetorte-gallery-13.jpg",
+                "/images/places/tiquetorte-gallery-14.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking Aire de pique-nique",
+                address: "149 Route de Tiquetorte, 33480 Moulis-en-Médoc",
+                details: "Parking au niveau de l'aire de pique-nique et des boulodromes.",
+
+                parking: {
+                    status: "designated",
+                    address: "149 Route de Tiquetorte, 33480 Moulis-en-Médoc",
+                    latitude: 45.05251747611329,
+                    longitude: -0.754349146300369,
+                    details: "Parking au niveau de l'aire de pique-nique et des boulodromes.",
+                },
+            },
+            {
+                name: "Stationnement Moulin",
+                address: "149 Route de Tiquetorte, 33480 Moulis-en-Médoc",
+                details: "Stationnement en bord de route permettant de rejoindre la forêt derrière le Moulin de Tiquetorte.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "149 Route de Tiquetorte, 33480 Moulis-en-Médoc",
+                    latitude: 45.051660047338146,
+                    longitude: -0.755286259159008,
+                    details: "Stationnement en bord de route permettant de rejoindre la forêt derrière le Moulin de Tiquetorte.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+        
+        lastVerifiedAt: "2026-11-27",
+    },
+
+    // Parc de Majolan, Blanquefort 
+    {
+        id: "majolan",
+        name: "Majolan",
+        commune: "Blanquefort",
+        postalCode: "33290",
+        description:
+            "Le parc de Majolan est un magnifique espace de verdure situé à Blanquefort, réputé pour son atmosphère romantique et ses paysages dignes d'un décor de conte de fées. \n\nCe parc paysager s'étend sur une vingtaine d'hectares autour d'un grand lac de 4 hectares. On y découvre de nombreux ponts, des grottes artificielles, des cascades, des fausses ruines et de petits sentiers sinueux qui serpentent au milieu d'une végétation luxuriante. \n\nSes allées ombragées et ses paysages variés en font un lieu agréable pour se promener, profiter du calme et découvrir un patrimoine naturel et historique remarquable.",
+        location: {
+            latitude: 44.89953848841332,
+            longitude: -0.6434206779991262,
+        },
+        images: {
+            cover: "/images/places/majolan.jpeg",
+            gallery: [
+                "/images/places/majolan-gallery-00.jpeg",
+                "/images/places/majolan-gallery-01.jpeg",
+                "/images/places/majolan-gallery-02.jpeg",
+                "/images/places/majolan-gallery-03.jpeg",
+                "/images/places/majolan-gallery-04.jpeg",
+                "/images/places/majolan-gallery-05.jpeg",
+                "/images/places/majolan-gallery-06.jpeg",
+                "/images/places/majolan-gallery-07.webp",
+                "/images/places/majolan-gallery-08.webp",
+                "/images/places/majolan-gallery-09.webp",
+                "/images/places/majolan-gallery-10.webp",
+                "/images/places/majolan-gallery-11.webp",
+                "/images/places/majolan-gallery-12.webp",
+                "/images/places/majolan-gallery-13.webp",
+                "/images/places/majolan-gallery-14.webp",
+                "/images/places/majolan-gallery-15.webp",
+                "/images/places/majolan-gallery-16.webp",
+                "/images/places/majolan-gallery-17.webp",
+                "/images/places/majolan-gallery-18.webp",
+                "/images/places/majolan-gallery-19.webp",
+                "/images/places/majolan-gallery-20.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "park", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Entrée principale",
+                address: "Rue François Ransinangue, 33290 Blanquefort",
+                details: "Parking le long de la rue de l'entrée principale.",
+
+                parking: {
+                    status: "designated",
+                    address: "Rue François Ransinangue, 33290 Blanquefort",
+                    latitude: 44.899016047537984,
+                    longitude: -0.6399912172683173,
+                    details: "Parking le long de la rue de l'entrée principale.",
+                },
+            },
+            {
+                name: "Parking de la Vacherie",
+                address: "44 Rue François Ransinangue, 33290 Blanquefort",
+                details: "Parking de terre blanche au niveau de la ferme.",
+
+                parking: {
+                    status: "designated",
+                    address: "44 Rue François Ransinangue, 33290 Blanquefort",
+                    latitude: 44.902933366011695,
+                    longitude: -0.6474906854145609,
+                    details: "Parking de terre blanche au niveau de la ferme.",
+                },
+            },
+        ],
+        practicalInformation: {
+            hasOpeningHours: true,
+
+            openingHours: {
+                periods: [
+                    {
+                        name: "Été",
+                        startDate: "04-01",
+                        endDate: "09-30",
+
+                        days: {
+                            monday: [
+                                { open: "08:00", close: "20:30" },
+                            ],
+                            tuesday: [
+                                { open: "08:00", close: "20:30" },
+                            ],
+                            wednesday: [
+                                { open: "08:00", close: "20:30" },
+                            ],
+                            thursday: [
+                                { open: "08:00", close: "20:30" },
+                            ],
+                            friday: [
+                                { open: "08:00", close: "20:30" },
+                            ],
+                            saturday: [
+                                { open: "08:00", close: "20:30" },
+                            ],
+                            sunday: [
+                                { open: "08:00", close: "20:30" },
+                            ],
+                        },
+                    },
+                    {
+                        name: "Hiver",
+                        startDate: "10-01",
+                        endDate: "03-31",
+
+                        days: {
+                            monday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            tuesday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            wednesday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            thursday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            friday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            saturday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                            sunday: [
+                                { open: "08:30", close: "18:00" },
+                            ],
+                        },
+                    },
+                ],
+            },
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+        
+        lastVerifiedAt: "2026-11-29",
+    },
+
+    // Mandavit, Gradignan
+    // Site naturel du Moron, Prignac-et-Marcamps
+    // 
 
 ];

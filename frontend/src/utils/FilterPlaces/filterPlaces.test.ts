@@ -10,31 +10,33 @@ const mockPlaces: Place[] = [
         commune: "Lacanau",
         postalCode: "33680",
         description: "Un espace naturel avec un point d'eau.",
-        imageUrl: "/images/demoPlaces/lac-lacanau.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
-        parking: {
-            available: null,
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
+        environment: {
+            types: ["lake", "forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
         },
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
+        accesses: [],
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
         risks: {
             processionaryCaterpillars: true,
             farmAnimals: false,
             cyanobacteria: false,
         },
+        sources: [],
+        lastVerifiedAt: null,
     },
     {
         id: "2",
@@ -42,31 +44,33 @@ const mockPlaces: Place[] = [
         commune: "Le Porge",
         postalCode: "33680",
         description: "Une plage au cœur de la nature.",
-        imageUrl: "/images/demoPlaces/plage-porge.jpg",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.872,
-        longitude: -1.175,
-        parking: {
-            available: null,
+        location: {
+            latitude: 44.872,
+            longitude: -1.175,
         },
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: true,
-            shadedAreas: false,
-            water: true,
-            pineTrees: false,
+        environment: {
+            types: ["beach", "forest"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
         },
-        regulations: {
-            dogsOnLeash: true,
-            dogsProhibited: false,
+        accesses: [],
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
         },
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+        sources: [],
+        lastVerifiedAt: null,
     },
 ];
 
@@ -74,14 +78,20 @@ const unknownPlace: Place = {
     ...mockPlaces[1],
     id: "3",
     name: "Lieu avec informations inconnues",
-    characteristics: {
-        ...mockPlaces[1].characteristics,
-        forest: null,
-        pineTrees: null,
+    environment: {
+        ...mockPlaces[1].environment,
+        features: {
+            ...mockPlaces[1].environment.features,
+            shadedAreas: null,
+            pineTrees: null,
+        },
     },
-    regulations: {
-        ...mockPlaces[1].regulations,
-        dogsOnLeash: null,
+    practicalInformation: {
+        ...mockPlaces[1].practicalInformation,
+        regulations: {
+            ...mockPlaces[1].practicalInformation.regulations,
+            dogsOnLeash: null,
+        },
     },
     risks: {
         ...mockPlaces[1].risks,
@@ -101,15 +111,51 @@ describe("filterPlaces", () => {
         expect(result).toHaveLength(2);
     });
 
-    it("exclut les lieux dont une caractéristique environnementale est inconnue", () => {
-        const result = filterPlaces([...mockPlaces, unknownPlace], {
-            environments: ["forest"],
+    it("filtre les lieux selon un type d'environnement", () => {
+        const result = filterPlaces(mockPlaces, {
+            environments: ["beach"],
             risks: [],
             regulations: [],
             avoidPineTrees: false,
         });
 
-        expect(result).toHaveLength(2);
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Plage du Porge");
+    });
+
+    it("filtre les lieux selon une caractéristique environnementale", () => {
+        const result = filterPlaces(mockPlaces, {
+            environments: ["shadedAreas"],
+            risks: [],
+            regulations: [],
+            avoidPineTrees: false,
+        });
+
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Lac de Lacanau");
+    });
+
+    it("exige toutes les caractéristiques environnementales sélectionnées", () => {
+        const result = filterPlaces(mockPlaces, {
+            environments: ["forest", "beach"],
+            risks: [],
+            regulations: [],
+            avoidPineTrees: false,
+        });
+
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Plage du Porge");
+    });
+
+    it("exclut les lieux dont une caractéristique environnementale est inconnue", () => {
+        const result = filterPlaces([...mockPlaces, unknownPlace], {
+            environments: ["shadedAreas"],
+            risks: [],
+            regulations: [],
+            avoidPineTrees: false,
+        });
+
+        expect(result).toHaveLength(1);
         expect(result.map((place) => place.id)).not.toContain("3");
     });
 
@@ -123,54 +169,6 @@ describe("filterPlaces", () => {
 
         expect(result).toHaveLength(2);
         expect(result.map((place) => place.id)).not.toContain("3");
-    });
-
-    it("exclut les lieux dont la présence de pins est inconnue lorsque le filtre est activé", () => {
-        const result = filterPlaces([...mockPlaces, unknownPlace], {
-            environments: [],
-            risks: [],
-            regulations: [],
-            avoidPineTrees: true,
-        });
-
-        expect(result).toHaveLength(1);
-        expect(result[0].name).toBe("Plage du Porge");
-    });
-
-    it("exclut les lieux dont la réglementation demandée est inconnue", () => {
-        const result = filterPlaces([...mockPlaces, unknownPlace], {
-            environments: [],
-            risks: [],
-            regulations: ["dogsOnLeash"],
-            avoidPineTrees: false,
-        });
-
-        expect(result).toHaveLength(1);
-        expect(result[0].name).toBe("Plage du Porge");
-    });
-
-    it("filtre les lieux selon une caractéristique environnementale", () => {
-        const result = filterPlaces(mockPlaces, {
-            environments: ["beach"],
-            risks: [],
-            regulations: [],
-            avoidPineTrees: false,
-        });
-
-        expect(result).toHaveLength(1);
-        expect(result[0].name).toBe("Plage du Porge");
-    });
-
-    it("exige toutes les caractéristiques environnementales sélectionnées", () => {
-        const result = filterPlaces(mockPlaces, {
-            environments: ["forest", "beach"],
-            risks: [],
-            regulations: [],
-            avoidPineTrees: false,
-        });
-
-        expect(result).toHaveLength(1);
-        expect(result[0].name).toBe("Plage du Porge");
     });
 
     it("exclut les lieux présentant un risque sélectionné", () => {
@@ -188,9 +186,36 @@ describe("filterPlaces", () => {
     it("exclut les lieux présentant au moins un des risques sélectionnés", () => {
         const result = filterPlaces(mockPlaces, {
             environments: [],
-            risks: ["processionaryCaterpillars", "cyanobacteria"],
+            risks: [
+                "processionaryCaterpillars",
+                "cyanobacteria",
+            ],
             regulations: [],
             avoidPineTrees: false,
+        });
+
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Plage du Porge");
+    });
+
+    it("exclut les lieux avec des pins confirmés lorsque le filtre est activé", () => {
+        const result = filterPlaces(mockPlaces, {
+            environments: [],
+            risks: [],
+            regulations: [],
+            avoidPineTrees: true,
+        });
+
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Plage du Porge");
+    });
+
+    it("exclut les lieux dont la présence de pins est inconnue lorsque le filtre est activé", () => {
+        const result = filterPlaces([...mockPlaces, unknownPlace], {
+            environments: [],
+            risks: [],
+            regulations: [],
+            avoidPineTrees: true,
         });
 
         expect(result).toHaveLength(1);
@@ -209,35 +234,12 @@ describe("filterPlaces", () => {
         expect(result[0].name).toBe("Plage du Porge");
     });
 
-    it("combine les différentes catégories de filtres", () => {
-        const result = filterPlaces(mockPlaces, {
-            environments: ["forest", "beach"],
-            risks: ["processionaryCaterpillars"],
+    it("exclut les lieux dont la réglementation est inconnue", () => {
+        const result = filterPlaces([...mockPlaces, unknownPlace], {
+            environments: [],
+            risks: [],
             regulations: ["dogsOnLeash"],
             avoidPineTrees: false,
-        });
-
-        expect(result).toHaveLength(1);
-        expect(result[0].name).toBe("Plage du Porge");
-    });
-
-    it("retourne une liste vide lorsqu'aucun lieu ne correspond", () => {
-        const result = filterPlaces(mockPlaces, {
-            environments: ["vineyards"],
-            risks: [],
-            regulations: [],
-            avoidPineTrees: false,
-        });
-
-        expect(result).toHaveLength(0);
-    });
-
-    it("exclut les lieux présentant des pins lorsque le filtre est activé", () => {
-        const result = filterPlaces(mockPlaces, {
-            environments: [],
-            avoidPineTrees: true,
-            risks: [],
-            regulations: [],
         });
 
         expect(result).toHaveLength(1);
@@ -275,6 +277,29 @@ describe("filterPlaces", () => {
         });
 
         expect(result).toHaveLength(2);
+    });
+
+    it("combine les filtres d'environnement, de risque et de réglementation", () => {
+        const result = filterPlaces(mockPlaces, {
+            environments: ["forest", "beach"],
+            risks: ["processionaryCaterpillars"],
+            regulations: ["dogsOnLeash"],
+            avoidPineTrees: false,
+        });
+
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Plage du Porge");
+    });
+
+    it("retourne une liste vide lorsqu'aucun lieu ne correspond", () => {
+        const result = filterPlaces(mockPlaces, {
+            environments: ["vineyard"],
+            risks: [],
+            regulations: [],
+            avoidPineTrees: false,
+        });
+
+        expect(result).toHaveLength(0);
     });
 
     it("combine le filtre de distance avec les autres filtres", () => {

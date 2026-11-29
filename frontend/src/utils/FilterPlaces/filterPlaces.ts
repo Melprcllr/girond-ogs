@@ -1,13 +1,18 @@
 
 import type { Place } from "../../types/Place";
+import type { PlaceEnvironmentType } from "../../types/Place";
 import { calculateDistance } from "../CalculateDistance/calculateDistance";
 import type { Coordinates } from "../CalculateDistance/calculateDistance";
 
+type EnvironmentFilter =
+    | PlaceEnvironmentType
+    | keyof Place["environment"]["features"];
+
 interface FilterPlacesOptions {
-    environments: (keyof Place["characteristics"])[];
+    environments: EnvironmentFilter[];
     avoidPineTrees: boolean;
     risks: (keyof Place["risks"])[];
-    regulations: (keyof Place["regulations"])[];
+    regulations: (keyof Place["practicalInformation"]["regulations"])[];
     center?: Coordinates;
     maxDistanceKm?: number;
 }
@@ -17,32 +22,38 @@ export function filterPlaces(
     filters: FilterPlacesOptions
 ): Place[] {
     return places.filter((place) => {
-        // Les caractéristiques demandées doivent être confirmées.
+        // Les types et caractéristiques d'environnement demandés
+        // doivent être confirmés.
         const matchesEnvironment = filters.environments.every(
-            (environment) =>
-                place.characteristics[environment] === true
+            (environment) => {
+                if (environment in place.environment.features) {
+                    const feature =
+                        environment as keyof Place["environment"]["features"];
+
+                    return place.environment.features[feature] === true;
+                }
+
+                return place.environment.types.includes(
+                    environment as PlaceEnvironmentType
+                );
+            }
         );
 
-        // Les lieux avec des pins confirmés sont exclus.
+        // Si le filtre est activé, seuls les lieux sans pins confirmés
+        // sont conservés.
         const avoidsPineTrees =
             !filters.avoidPineTrees ||
-            place.characteristics.pineTrees === false;
+            place.environment.features.pineTrees === false;
 
-        // Les risques doivent être confirmés absents.
-        const avoidsRisks = filters.risks.every((risk) => {
-            const hasRisk = place.risks[risk];
-
-            const hasPineTrees =
-                risk === "processionaryCaterpillars" &&
-                place.characteristics.pineTrees !== false;
-
-            return hasRisk === false && !hasPineTrees;
-        });
+        // Les risques sélectionnés doivent être confirmés absents.
+        const avoidsRisks = filters.risks.every(
+            (risk) => place.risks[risk] === false
+        );
 
         // La réglementation demandée doit être confirmée.
         const matchesRegulations = filters.regulations.every(
             (regulation) =>
-                place.regulations[regulation] === true
+                place.practicalInformation.regulations[regulation] === true
         );
 
         // Le lieu doit se trouver dans le rayon sélectionné.
@@ -50,8 +61,8 @@ export function filterPlaces(
             !filters.center ||
             filters.maxDistanceKm === undefined ||
             calculateDistance(filters.center, {
-                latitude: place.latitude,
-                longitude: place.longitude,
+                latitude: place.location.latitude,
+                longitude: place.location.longitude,
             }) <= filters.maxDistanceKm;
 
         return (

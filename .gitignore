@@ -22,3 +22,6 @@ npm-debug.log*
 # IDE
 .vscode/
 .idea/
+
+# Landing page uniquement présente en production
+index.html
