@@ -421,7 +421,6 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                 <div className="place-bottom-sheet__selected-access">
                                     {selectedParking ? (
                                         <>
-                                            {/* Nom du parking uniquement si le menu n'est pas affiché */}
                                             {place.accesses.length === 1 &&
                                                 selectedParking.name && (
                                                     <p className="place-bottom-sheet__parking-details">
@@ -444,14 +443,14 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                                 </span>
                                             </p>
 
-                                            {selectedParking.address && (
+                                            {(selectedParking.address || selectedAccess.address) && (
                                                 <p className="place-bottom-sheet__parking-info">
                                                     <MapPin
                                                         size={16}
                                                         aria-hidden="true"
                                                     />
                                                     <span>
-                                                        {selectedParking.address}
+                                                        {selectedParking.address || selectedAccess.address}
                                                     </span>
                                                 </p>
                                             )}
@@ -606,3 +605,4 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 }
 
 export default PlaceBottomSheet;
+

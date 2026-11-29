@@ -70,6 +70,17 @@ const mockPlace: Place = {
     lastVerifiedAt: null,
 };
 
+const placeWithGallery: Place = {
+    ...mockPlace,
+    images: {
+        ...mockPlace.images,
+        gallery: [
+            ...(mockPlace.images?.gallery ?? []),
+            "/images/demoPlaces/lac-lacanau-3.jpg",
+        ],
+    },
+};
+
 function renderPlaceBottomSheet(
     place = mockPlace,
     onClose = vi.fn()
@@ -230,23 +241,8 @@ describe("PlaceBottomSheet", () => {
         ).toBeInTheDocument();
     });
 
-    const placeWithGallery: Place = {
-        ...mockPlace,
-        gallery: [
-            "/images/demoPlaces/lac-lacanau-2.jpg",
-            "/images/demoPlaces/lac-lacanau-3.jpg",
-        ],
-    };
-
     it("passe à la photo suivante lors d'un swipe vers la gauche", () => {
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithGallery}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -280,14 +276,7 @@ describe("PlaceBottomSheet", () => {
     });
 
     it("revient à la photo précédente lors d'un swipe vers la droite", () => {
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithGallery}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -321,14 +310,7 @@ describe("PlaceBottomSheet", () => {
     });
 
     it("ne change pas de photo lors d'un déplacement vertical", () => {
-        render(
-            <MemoryRouter>
-                <PlaceBottomSheet
-                    place={placeWithGallery}
-                    onClose={vi.fn()}
-                />
-            </MemoryRouter>
-        );
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -490,7 +472,7 @@ describe("PlaceBottomSheet", () => {
     });
 
     it("affiche la galerie lorsque plusieurs photos sont disponibles", () => {
-        renderPlaceBottomSheet();
+        renderPlaceBottomSheet(placeWithGallery);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
