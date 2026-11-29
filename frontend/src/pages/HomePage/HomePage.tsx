@@ -1,32 +1,40 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
+
 import PlacesMap from "../../components/organisms/PlacesMap/PlacesMap";
 import MapFilterPanel from "../../components/molecules/MapFilterPanel/MapFilterPanel";
 import DistanceFilter from "../../components/molecules/DistanceFilter/DistanceFilter";
 import PlaceBottomSheet from "../../components/organisms/PlaceBottomSheet/PlaceBottomSheet";
-
 import SearchBar from "../../components/molecules/SearchBar/SearchBar";
+import SiteNavigation from "../../components/organisms/SiteNavigation/SiteNavigation";
+
 import { towns } from "../../data/towns";
 import type { Town } from "../../data/towns";
 
 import { places } from "../../data/places";
+
 import {
     MapPin,
     Trees,
     ShieldAlert,
-    ClipboardList
+    ClipboardList,
 } from "lucide-react";
 
 import type { Place } from "../../types/Place";
+import type { PlaceEnvironmentType } from "../../types/Place";
+
 import { filterPlaces } from "../../utils/FilterPlaces/filterPlaces";
-import SiteNavigation from "../../components/organisms/SiteNavigation/SiteNavigation";
 
 import "./HomePage.scss";
 
 type FilterType = "distance" | "environment" | "risks" | "regulations";
 
+type EnvironmentFilter =
+    | PlaceEnvironmentType
+    | keyof Place["environment"]["features"];
+
 const environmentOptions = [
-    { label: "Vignes", value: "vineyards" },
+    { label: "Vignes", value: "vineyard" },
     { label: "Forêt", value: "forest" },
     { label: "Plage", value: "beach" },
     { label: "Zones ombragées", value: "shadedAreas" },
@@ -80,15 +88,23 @@ function HomePage() {
 
     const [selectedRisks, setSelectedRisks] = useState<string[]>([]);
 
-    const [selectedRegulations, setSelectedRegulations] = useState<string[]>([]);
+    const [selectedRegulations, setSelectedRegulations] = useState<string[]>(
+        []
+    );
 
     const filteredPlaces = useMemo(() => {
         return filterPlaces(places, {
-            environments: selectedEnvironments as (keyof Place["characteristics"])[],
+            environments: selectedEnvironments as EnvironmentFilter[],
+
             risks: selectedRisks.filter(
-                (risk): risk is keyof Place["risks"] => risk !== "pineTrees",
+                (risk): risk is keyof Place["risks"] =>
+                    risk !== "pineTrees"
             ),
-            regulations: selectedRegulations as (keyof Place["regulations"])[],
+
+            regulations: selectedRegulations as (
+                keyof Place["practicalInformation"]["regulations"]
+            )[],
+
             avoidPineTrees: selectedRisks.includes("pineTrees"),
 
             center: selectedTown
@@ -223,7 +239,7 @@ function HomePage() {
                             className="home-page__filter-panel"
                         >
                             <MapFilterPanel
-                                title="Environnement"
+                                title="Préférence d'environnement"
                                 name="environment"
                                 options={environmentOptions}
                                 value={selectedEnvironments}

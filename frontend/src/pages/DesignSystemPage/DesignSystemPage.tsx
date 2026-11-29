@@ -68,28 +68,33 @@ function DesignSystemPage() {
         postalCode: "33680",
         description:
             "Un espace naturel agréable avec une forêt ombragée et un point d'eau à proximité.",
-        imageUrl: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
-        sources: [],
-        lastVerifiedAt: null,
-        latitude: 44.988,
-        longitude: -1.085,
 
-        parking: {
-            available: null,
+        location: {
+            latitude: 44.988,
+            longitude: -1.085,
         },
 
-        characteristics: {
-            vineyards: false,
-            forest: true,
-            beach: false,
-            shadedAreas: true,
-            water: true,
-            pineTrees: true,
+        images: {
+            cover: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
         },
 
-        regulations: {
-            dogsOnLeash: false,
-            dogsProhibited: false,
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
         },
 
         risks: {
@@ -97,6 +102,9 @@ function DesignSystemPage() {
             farmAnimals: false,
             cyanobacteria: false,
         },
+
+        sources: [],
+        lastVerifiedAt: null,
     };
 
     const [isDemoFavorite, setIsDemoFavorite] = useState(false);
