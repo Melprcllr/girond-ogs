@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
-import Button from "../../atoms/Button/Button";
-import Select from "../../atoms/Select/Select";
-import { getOpeningStatus } from "../../../utils/OpeningHours/getOpeningStatus";
+
+import { useEffect, useRef, useState } from "react";
+import type { TouchEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import {
     ChevronDown,
@@ -16,11 +15,18 @@ import {
     Navigation,
 } from "lucide-react";
 
+import Button from "../../atoms/Button/Button";
+import Select from "../../atoms/Select/Select";
+import Badge from "../../atoms/Badge/Badge";
+
+import {
+    getOpeningStatus,
+} from "../../../utils/OpeningHours/getOpeningStatus";
+
 import type {
     Place,
     PlaceEnvironmentType,
 } from "../../../types/Place";
-import Badge from "../../atoms/Badge/Badge";
 
 import "./PlaceBottomSheet.scss";
 
@@ -45,6 +51,11 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
     const [selectedAccessIndex, setSelectedAccessIndex] =
         useState(0);
+
+    const touchStartPosition = useRef<{
+        x: number;
+        y: number;
+    } | null>(null);
 
     const navigate = useNavigate();
 
@@ -100,6 +111,42 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         );
     };
 
+    const handleTouchStart = (event: TouchEvent<HTMLImageElement>) => {
+        if (event.touches.length !== 1) return;
+
+        touchStartPosition.current = {
+            x: event.touches[0].clientX,
+            y: event.touches[0].clientY,
+        };
+    };
+
+    const handleTouchEnd = (event: TouchEvent<HTMLImageElement>) => {
+        if (!touchStartPosition.current) return;
+
+        const touch = event.changedTouches[0];
+
+        if (!touch) {
+            touchStartPosition.current = null;
+            return;
+        }
+
+        const deltaX = touch.clientX - touchStartPosition.current.x;
+        const deltaY = touch.clientY - touchStartPosition.current.y;
+
+        touchStartPosition.current = null;
+
+        // Ignore les mouvements trop courts ou principalement verticaux.
+        if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) {
+            return;
+        }
+
+        if (deltaX < 0) {
+            showNextPhoto();
+        } else {
+            showPreviousPhoto();
+        }
+    };
+
     const environmentLabels: Record<PlaceEnvironmentType, string> = {
         forest: "Forêt",
         park: "Parc",
@@ -131,7 +178,7 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         },
     ].filter(({ key }) =>
         place.environment.features[
-        key as keyof Place["environment"]["features"]
+            key as keyof Place["environment"]["features"]
         ] === true
     );
 
@@ -297,7 +344,6 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                 {openingStatus.message}
                             </p>
                         )}
-
                     </div>
                 </div>
 
@@ -322,29 +368,28 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
                         {(activeEnvironmentTypes.length > 0 ||
                             activeFeatures.length > 0) && (
-                                <div className="place-bottom-sheet__badges">
-                                    {activeEnvironmentTypes.map((label) => (
-                                        <Badge
-                                            key={label}
-                                            variant="success"
-                                            size="small"
-                                        >
-                                            {label}
-                                        </Badge>
-                                    ))}
+                            <div className="place-bottom-sheet__badges">
+                                {activeEnvironmentTypes.map((label) => (
+                                    <Badge
+                                        key={label}
+                                        variant="success"
+                                        size="small"
+                                    >
+                                        {label}
+                                    </Badge>
+                                ))}
 
-                                    {activeFeatures.map(({ key, label }) => (
-                                        <Badge
-                                            key={key}
-                                            variant="success"
-                                            size="small"
-                                        >
-                                            {label}
-                                        </Badge>
-                                    ))}
-                                </div>
-                            )}
-
+                                {activeFeatures.map(({ key, label }) => (
+                                    <Badge
+                                        key={key}
+                                        variant="success"
+                                        size="small"
+                                    >
+                                        {label}
+                                    </Badge>
+                                ))}
+                            </div>
+                        )}
 
                         {place.accesses.length > 0 && selectedAccess && (
                             <section
@@ -365,7 +410,9 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                         }))}
                                         value={String(selectedAccessIndex)}
                                         onChange={(event) =>
-                                            setSelectedAccessIndex(Number(event.target.value))
+                                            setSelectedAccessIndex(
+                                                Number(event.target.value)
+                                            )
                                         }
                                         className="place-bottom-sheet__access-select"
                                     />
@@ -375,14 +422,18 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                     {selectedParking ? (
                                         <>
                                             {/* Nom du parking uniquement si le menu n'est pas affiché */}
-                                            {place.accesses.length === 1 && selectedParking.name && (
-                                                <p className="place-bottom-sheet__parking-details">
-                                                    {selectedParking.name}
-                                                </p>
-                                            )}
+                                            {place.accesses.length === 1 &&
+                                                selectedParking.name && (
+                                                    <p className="place-bottom-sheet__parking-details">
+                                                        {selectedParking.name}
+                                                    </p>
+                                                )}
 
                                             <p className="place-bottom-sheet__parking-status">
-                                                <ParkingSquare size={20} aria-hidden="true" />
+                                                <ParkingSquare
+                                                    size={20}
+                                                    aria-hidden="true"
+                                                />
 
                                                 <span>
                                                     {selectedParking.status === "designated"
@@ -395,8 +446,13 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
                                             {selectedParking.address && (
                                                 <p className="place-bottom-sheet__parking-info">
-                                                    <MapPin size={16} aria-hidden="true" />
-                                                    <span>{selectedParking.address}</span>
+                                                    <MapPin
+                                                        size={16}
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>
+                                                        {selectedParking.address}
+                                                    </span>
                                                 </p>
                                             )}
 
@@ -416,8 +472,13 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
                                             {selectedAccess.address && (
                                                 <p className="place-bottom-sheet__parking-info">
-                                                    <MapPin size={16} aria-hidden="true" />
-                                                    <span>{selectedAccess.address}</span>
+                                                    <MapPin
+                                                        size={16}
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>
+                                                        {selectedAccess.address}
+                                                    </span>
                                                 </p>
                                             )}
 
@@ -449,7 +510,6 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                 )}
                             </section>
                         )}
-
 
                         {place.practicalInformation.regulations.dogsOnLeash === true && (
                             <Badge variant="warning" size="small">
@@ -520,6 +580,11 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                         className="place-gallery__image"
                         src={galleryImages[activePhotoIndex]}
                         alt={`${place.name} - photo ${activePhotoIndex + 1}`}
+                        onTouchStart={handleTouchStart}
+                        onTouchEnd={handleTouchEnd}
+                        onTouchCancel={() => {
+                            touchStartPosition.current = null;
+                        }}
                     />
 
                     <button
