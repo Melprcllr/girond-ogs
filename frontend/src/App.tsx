@@ -1,8 +1,10 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import GoogleAnalytics from "./components/organisms/GoogleAnalytics/GoogleAnalytics";
 import HomePage from "./pages/HomePage/HomePage";
 import DesignSystemPage from "./pages/DesignSystemPage/DesignSystemPage";
+import CookieConsent from "./components/organisms/CookieConsent/CookieConsent";
 import AlertsPage from "./pages/AlertsPage/AlertsPage";
 import AboutPage from "./pages/AboutPage/AboutPage";
 import ContactPage from "./pages/ContactPage/ContactPage";
@@ -17,6 +19,7 @@ function App() {
     return (
         <BrowserRouter>
             <ScrollToTop />
+            <GoogleAnalytics />
             <SeasonalAlertModal />
             <Routes>
                 <Route path="/" element={<HomePage />} />
@@ -33,6 +36,7 @@ function App() {
             </Routes>
 
             <PWAInstallPrompt />
+            <CookieConsent />
         </BrowserRouter>
     );
 }

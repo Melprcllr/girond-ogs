@@ -81,6 +81,14 @@ function SiteNavigation() {
         setIsMenuOpen(false);
     };
 
+    const openCookiePreferences = () => {
+        setIsMenuOpen(false);
+
+        window.dispatchEvent(
+            new CustomEvent("girondogs:open-cookie-preferences"),
+        );
+    };
+
     // Fermeture du menu avant de changer de page
     const closeMenuAndNavigate = (path: string) => {
         setIsMenuOpen(false);
@@ -231,6 +239,14 @@ function SiteNavigation() {
                             >
                                 Politique de confidentialité
                             </Link>
+
+                            <button
+                                type="button"
+                                onClick={openCookiePreferences}
+                            >
+                                Gestion des cookies
+                            </button>
+
                         </div>
 
                         <p className="site-navigation__menu-signature">
