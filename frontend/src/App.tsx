@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import GoogleAnalytics from "./components/organisms/GoogleAnalytics/GoogleAnalytics";
+import SplashScreen from "./components/organisms/SplashScreen/SplashScreen";
 import HomePage from "./pages/HomePage/HomePage";
 import DesignSystemPage from "./pages/DesignSystemPage/DesignSystemPage";
 import CookieConsent from "./components/organisms/CookieConsent/CookieConsent";
@@ -18,9 +19,11 @@ import SeasonalAlertModal from "./components/organisms/SeasonalAlertModal/Season
 function App() {
     return (
         <BrowserRouter>
+            <SplashScreen />
             <ScrollToTop />
             <GoogleAnalytics />
             <SeasonalAlertModal />
+
             <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/alertes" element={<AlertsPage />} />
