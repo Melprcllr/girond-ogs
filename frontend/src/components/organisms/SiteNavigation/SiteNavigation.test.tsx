@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 
@@ -155,5 +155,35 @@ describe("SiteNavigation", () => {
         expect(
             screen.getByRole("link", { name: /Alertes/ })
         ).toHaveAttribute("aria-current", "page");
+    });
+
+    it("déclenche l'ouverture des préférences de cookies depuis le menu", () => {
+        const handleOpenPreferences = vi.fn();
+
+        window.addEventListener(
+            "girondogs:open-cookie-preferences",
+            handleOpenPreferences,
+        );
+
+        renderSiteNavigation();
+
+        fireEvent.click(
+            screen.getByRole("button", { name: "Ouvrir le menu" })
+        );
+
+        fireEvent.click(
+            screen.getByRole("button", { name: "Gestion des cookies" })
+        );
+
+        expect(handleOpenPreferences).toHaveBeenCalledTimes(1);
+
+        expect(
+            screen.getByRole("button", { name: "Ouvrir le menu" })
+        ).toBeInTheDocument();
+
+        window.removeEventListener(
+            "girondogs:open-cookie-preferences",
+            handleOpenPreferences,
+        );
     });
 });
