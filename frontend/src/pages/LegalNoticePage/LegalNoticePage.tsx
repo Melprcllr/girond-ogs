@@ -38,8 +38,8 @@ function LegalNoticePage() {
                         Pour toute demande concernant le site, vous pouvez
                         contacter l'éditeur à l'adresse :
                         {" "}
-                        <a href="mailto:tests@girondogs.fr">
-                            tests@girondogs.fr
+                        <a href="mailto:contact@girondogs.fr">
+                            contact@girondogs.fr
                         </a>.
                     </p>
                 </section>
@@ -147,8 +147,8 @@ function LegalNoticePage() {
                         Pour toute question concernant le site ou
                         son contenu, vous pouvez écrire à :
                         {" "}
-                        <a href="mailto:tests@girondogs.fr">
-                            tests@girondogs.fr
+                        <a href="mailto:contact@girondogs.fr">
+                            contact@girondogs.fr
                         </a>.
                     </p>
                 </section>
