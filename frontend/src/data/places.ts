@@ -1339,14 +1339,14 @@ export const places: Place[] = [
         accesses: [
             {
                 name: "Parking chemin de Pradigna",
-                address: "Chemin du Pradigna, 33320 Le Taillan-Médoc",
+                address: "160 chemin du Pradigna, 33320 Le Taillan-Médoc",
                 details: "Petit parking donnant sur la forêt.",
 
                 parking: {
                     status: "designated",
-                    address: "Chemin du Pradigna, 33320 Le Taillan-Médoc",
-                    longitude: 44.90766300848534,
-                    latitude: -0.6979392826435662,
+                    address: "160 chemin du Pradigna, 33320 Le Taillan-Médoc",
+                    latitude: 44.907898782248324,
+                    longitude: -0.6980130292946214,
                     details: "Petit parking donnant sur la forêt.",
                 },
             },
@@ -1521,8 +1521,8 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "Rue Bernard Palissy, 33160 Saint-Médard-en-Jalles",
-                    latitude: -0.7697264187755074,
-                    longitude: -0.7479763424762422,
+                    latitude: 44.90085156001,
+                    longitude: -0.7699727700113709,
                     details: "Parking le long de l'enclos des animaux de ferme, donnant accès à différents itinéraires.",
                 },
             },
