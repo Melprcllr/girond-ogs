@@ -31,8 +31,8 @@ function PrivacyPolicyPage() {
                         vos données personnelles, vous pouvez
                         contacter l'éditeur à l'adresse :
                         {" "}
-                        <a href="mailto:tests@girondogs.fr">
-                            tests@girondogs.fr
+                        <a href="mailto:contact@girondogs.fr">
+                            contact@girondogs.fr
                         </a>.
                     </p>
                 </section>
@@ -390,8 +390,8 @@ function PrivacyPolicyPage() {
                         Pour exercer vos droits concernant les données traitées
                         par l'éditeur du site, vous pouvez adresser votre demande
                         à l'adresse suivante :{" "}
-                        <a href="mailto:tests@girondogs.fr">
-                            tests@girondogs.fr
+                        <a href="mailto:contact@girondogs.fr">
+                            contact@girondogs.fr
                         </a>.
                     </p>
 
