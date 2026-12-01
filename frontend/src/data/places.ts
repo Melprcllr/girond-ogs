@@ -110,6 +110,17 @@ TEMPLATE TO COPY WHEN ADDING A NEW LOCATION:
         cyanobacteria: null,
     },
 
+    cyanobacteria: true,
+    cyanobacteriaReport: {
+            level: "suspected",
+            date: "2026-12-01",
+            description: "Présence suspectée de cyanobactéries.",
+            photos: [
+                "/images/reports/cyanobacteries/parc-exemple-01.jpg",
+                "/images/reports/cyanobacteries/parc-exemple-02.jpg",
+            ],
+        },
+
     // INFORMATION SOURCES
     sources: [
         {
@@ -133,7 +144,7 @@ export const places: Place[] = [
         commune: "Eysines",
         postalCode: "33320",
         description:
-            "\nPetit parc arboré et paisible, composé de plusieurs chemins de promenade et de zones ombragées.\n\n",
+            "Petit parc arboré et paisible, composé de plusieurs chemins de promenade et de zones ombragées.\n",
 
         location: {
             latitude: 44.88759679861753,
@@ -226,7 +237,7 @@ export const places: Place[] = [
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
-            cyanobacteria: null,
+            cyanobacteria: false,
         },
 
         sources: [
@@ -236,7 +247,7 @@ export const places: Place[] = [
             },
         ],
 
-        lastVerifiedAt: "2026-11-27",
+        lastVerifiedAt: "2026-12-01",
     },
 
     // Domaine du Pinsan, Eysines
@@ -425,7 +436,7 @@ export const places: Place[] = [
             ],
         },
         environment: {
-            types: ["forest", "lake", "beach"],
+            types: ["forest", "lake"],
             features: {
                 shadedAreas: true,
                 water: true,
@@ -440,7 +451,7 @@ export const places: Place[] = [
 
                 parking: {
                     status: "not_designated",
-                    address: "515 rue de Chantegrive, 33127 Saint-Jean-d'Illac",                    
+                    address: "515 rue de Chantegrive, 33127 Saint-Jean-d'Illac",
                     latitude: 44.814573490359805,
                     longitude: -0.7750656499562973,
                     details: "Impasse donnant sur un sentier forestier menant à la gravière.",
@@ -453,8 +464,8 @@ export const places: Place[] = [
 
                 parking: {
                     status: "designated",
-                    address: "D211, 33127 Saint-Jean-d'Illac",                    
-                    latitude: 44.82105351251408, 
+                    address: "D211, 33127 Saint-Jean-d'Illac",
+                    latitude: 44.82105351251408,
                     longitude: -0.7784309028767106,
                     details: "Petit parking donnant accès à la gravière.",
                 },
@@ -475,7 +486,7 @@ export const places: Place[] = [
             cyanobacteria: false,
         },
         sources: [],
-        
+
         lastVerifiedAt: "2026-11-27",
     },
 
@@ -533,7 +544,7 @@ export const places: Place[] = [
                     status: "not_designated",
                     address: "Chemin de Tanaïs, 33290 Blanquefort",
                     latitude: 44.929998019806554,
-                    longitude:  -0.6697204713886953,
+                    longitude: -0.6697204713886953,
                     details: "Stationnement côté forêt.",
                 },
             },
@@ -543,7 +554,7 @@ export const places: Place[] = [
             hasOpeningHours: false,
 
             regulations: {
-                dogsOnLeash: true,
+                dogsOnLeash: false,
                 dogsProhibited: false,
             },
         },
@@ -611,7 +622,7 @@ export const places: Place[] = [
                     status: "designated",
                     address: "D111, 33650 Martillac",
                     latitude: 44.700567130227554,
-                    longitude:  -0.578339857692486,
+                    longitude: -0.578339857692486,
                     details: "Parking principal situé au bord de la Départementale, entrée directe de la forêt.",
                 },
             },
@@ -708,7 +719,7 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "Rue du Château du Bourgailh, 33600 Pessac",
-                    latitude: 44.80718107609285, 
+                    latitude: 44.80718107609285,
                     longitude: -0.668109171897809,
                     details: "Bourgailh côté bassin de rétention des eaux.",
                 },
@@ -804,7 +815,7 @@ export const places: Place[] = [
                 parking: {
                     status: "not_designated",
                     address: "Rue des deux Esteys, 33130 Bègles",
-                    latitude: 44.7887539128154, 
+                    latitude: 44.7887539128154,
                     longitude: -0.5634659797934118,
                     details: "Stationnement au bout d'une impasse donnant accès aux sentiers côté forêt.",
                 },
@@ -817,8 +828,8 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "Rue Dilly Prolongée, 33130 Bègles",
-                    latitude: 44.79491916294973, 
-                    longitude:  -0.5548240831131267,
+                    latitude: 44.79491916294973,
+                    longitude: -0.5548240831131267,
                     details: "Petit parking au bout d'une impasse.",
                 },
             },
@@ -925,7 +936,7 @@ export const places: Place[] = [
             farmAnimals: false,
             cyanobacteria: false,
         },
-        
+
         sources: [],
 
         lastVerifiedAt: "2026-11-27",
@@ -997,7 +1008,7 @@ export const places: Place[] = [
                     status: "not_designated",
                     address: "6 chemin des Fontanelles, 33610 Cestas",
                     latitude: 44.754734810312236,
-                    longitude:  -0.710742701918193,
+                    longitude: -0.710742701918193,
                     details: "Stationnement au niveau du bâtiment abandonné avec la possibilité de rejoindre la forêt communale de Cestas côté Sources ou Fontannelles.",
                 },
             },
@@ -1171,7 +1182,7 @@ export const places: Place[] = [
                 parking: {
                     status: "not_designated",
                     address: "Chemin du lou Labat, 33610 Cestas",
-                    latitude: 44.7631077695415, 
+                    latitude: 44.7631077695415,
                     longitude: -0.6965786799781739,
                     details: "Stationnement le long de la route, accès forêt avant de rejoindre les gravières.",
                 },
@@ -1184,7 +1195,7 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "136 Chemin des Sources, 33610 Cestas",
-                    latitude: 44.761142686526185, 
+                    latitude: 44.761142686526185,
                     longitude: -0.7057518719250135,
                     details: "Petit parking de terre blanche le long du Chemin des Sources.",
                 },
@@ -1260,11 +1271,11 @@ export const places: Place[] = [
             },
         },
         accesses: [
-            {                    
-                    name: "Entrée principale de Paloumey",
-                    address: "Rue du Pinsan, 33320 Eysines",
-                    details: "En face du Poney Club de Paloumey, parking principal.",
-                
+            {
+                name: "Entrée principale de Paloumey",
+                address: "Rue du Pinsan, 33320 Eysines",
+                details: "En face du Poney Club de Paloumey, parking principal.",
+
                 parking: {
                     status: "designated",
                     address: "En face du Poney Club de Paloumey, 33290 Ludon-Médoc",
@@ -1273,11 +1284,11 @@ export const places: Place[] = [
                     details: "Le parking principal donne accès à l'étang et sinon il y a un parking au niveau de la crèche, rue de la Longua, avec un accès direct à la forêt.",
                 },
             },
-            {                    
-                    name: "Parking crèche (accès forêt)",
-                    address: "rue de la Longua, Paloumey, 33290 Ludon-Médoc",
-                    details: "Au niveau de la Crèche des Petits Bouchons donne un accès direct à la forêt.",
-                
+            {
+                name: "Parking crèche (accès forêt)",
+                address: "rue de la Longua, Paloumey, 33290 Ludon-Médoc",
+                details: "Au niveau de la Crèche des Petits Bouchons donne un accès direct à la forêt.",
+
                 parking: {
                     status: "designated",
                     address: "rue de la Longua, Paloumey, 33290 Ludon-Médoc",
@@ -1897,7 +1908,7 @@ export const places: Place[] = [
                 parking: {
                     status: "not_designated",
                     address: "Rue du port, 33980 Audenge",
-                    latitude: 44.67977309377113, 
+                    latitude: 44.67977309377113,
                     longitude: -1.019479997789219,
                     details: "Nombreuses places de stationnement au niveau du Port d'Audenge.",
                 },
@@ -1930,7 +1941,7 @@ export const places: Place[] = [
             farmAnimals: true,
             cyanobacteria: false,
         },
-        
+
         sources: [],
 
         lastVerifiedAt: "2026-11-27",
@@ -2114,7 +2125,7 @@ export const places: Place[] = [
                 parking: {
                     status: "not_designated",
                     address: "Avenue de l'Hippodrome, 33310 Le Bouscat",
-                    latitude: 44.87493642013444, 
+                    latitude: 44.87493642013444,
                     longitude: -0.6268082831005666,
                     details: "Accès piéton (arrivée en tram arrêt Hippodrome) ou stationnement dans les rues à proximité.",
                 },
@@ -2359,7 +2370,7 @@ export const places: Place[] = [
         description:
             "Le Lac Vert de Canéjan est un agréable espace de promenade aménagé autour d'un ancien site de carrière. Avec son plan d'eau de 12 hectares et son chemin qui en fait le tour (environ 1,4 km), il offre un cadre paisible pour une balade au bord de l'eau. \n\nAu niveau des berges il faut rester vigilant par rapport à la profondeur du lac.",
         location: {
-            latitude: 44.74384302885449, 
+            latitude: 44.74384302885449,
             longitude: -0.651877467719123,
         },
         images: {
@@ -2436,7 +2447,7 @@ export const places: Place[] = [
             farmAnimals: false,
             cyanobacteria: false,
         },
-        
+
         sources: [],
 
         lastVerifiedAt: "2026-11-27",
@@ -2525,7 +2536,7 @@ export const places: Place[] = [
         },
 
         sources: [],
-        
+
         lastVerifiedAt: "2026-11-27",
     },
 
@@ -2682,7 +2693,7 @@ export const places: Place[] = [
         },
 
         sources: [],
-        
+
         lastVerifiedAt: "2026-11-29",
     },
 
@@ -2696,7 +2707,7 @@ export const places: Place[] = [
             "Le parc de Mandavit est un vaste espace naturel situé à Gradignan, composé de grandes prairies et de zones boisées. \n\nIdéal pour profiter de la nature ou faire une pause au calme, il propose de nombreux chemins à travers les bois et des espaces ouverts. On y trouve également des parcours sportifs et de nombreuses installations de sports et de loisirs.",
         location: {
             latitude: 44.76728433547764,
-            longitude:  -0.6072656126680935,
+            longitude: -0.6072656126680935,
         },
         images: {
             cover: "/images/places/mandavit.webp",
@@ -2823,7 +2834,7 @@ export const places: Place[] = [
         },
 
         sources: [],
-        
+
         lastVerifiedAt: "2026-12-01",
     },
 
@@ -2905,7 +2916,7 @@ export const places: Place[] = [
         },
 
         sources: [],
-        
+
         lastVerifiedAt: "2026-12-01",
     },
 
@@ -2919,7 +2930,7 @@ export const places: Place[] = [
             "Espace boisé situé à proximité du parc du Château et des bords de Garonne. \nCette forêt offre un cadre naturel agréable pour se promener où plusieurs itinéraires sont possibles. Tout en profitant de l'ombre des arbres et en s'éloignant un peu de l'agitation du centre-ville. \nSes chemins permettent de profiter d'une balade au calme dans un environnement verdoyant, à proximité du fleuve. Un petit coin de nature idéal pour prendre l'air!",
         location: {
             latitude: 44.750837581233185,
-            longitude:  -0.5222963817090506,
+            longitude: -0.5222963817090506,
         },
         images: {
             cover: "/images/places/foret-cadaujac.jpg",
@@ -2992,7 +3003,7 @@ export const places: Place[] = [
         },
 
         sources: [],
-        
+
         lastVerifiedAt: "2026-12-01",
     },
 
@@ -3006,7 +3017,7 @@ export const places: Place[] = [
             "Le Parc du Château, également appelé parc du Château de Saige, est un espace vert municipal de 11 hectares situé au cœur de la commune. Le parc dispose de nombreux équipements de loisirs, une aire de jeux pour enfants, un citystade, un terrain multisports et un pumptrack. Avec ses espaces ouverts et ses aménagements, c'est un lieu convivial pour une balade, différents accès permettent facilement de rejoindre la forêt toute proche. Plusieurs évènements tout au long de l'année sont organisés dans le parc (animations médiévales, fête forraine). \n\n⚠ Lieu indentifié comme ‘‘sans pin‘‘ car il n'y en a qu'un seul au milieu du parc.",
         location: {
             latitude: 44.752953849201724,
-            longitude:  -0.5289978466184041,
+            longitude: -0.5289978466184041,
         },
         images: {
             cover: "/images/places/parc-du-chateau-cadaujac.jpg",
@@ -3085,7 +3096,90 @@ export const places: Place[] = [
         },
 
         sources: [],
-        
+
+        lastVerifiedAt: "2026-12-01",
+    },
+
+    // La Lac de Bègles, Bègles
+    {
+        id: "lac-begles",
+        name: "Le Lac de Bègles",
+        commune: "Bègles",
+        postalCode: "33130",
+        description:
+            "Situé au cœur du Delta Vert, entre le parc des Berges et le parc de Mussonville, le lac de Bègles est un espace de loisirs. \n\nCe site de 7 hectares propose une plage de sable, de grandes pelouses, des espaces de pique-nique et des équipements de loisirs. En été, une zone de baignade surveillée est aménagée. C'est aussi un endroit agréable pour se promener et profiter d'un cadre naturel à proximité de la ville. \n\nLa baignade est interdite du 1er septembre 2026 à juin 2027.",
+        location: {
+            latitude: 44.80414677130046,
+            longitude: -0.5381835559176357,
+        },
+        images: {
+            cover: "/images/places/lac-begles.png",
+            gallery: [
+                "/images/places/lac-begles-gallery-01.jpg",
+                "/images/places/lac-begles-gallery-02.jpg",
+                "/images/places/lac-begles-gallery-03.jpg",
+                "/images/places/lac-begles-gallery-04.jpg",
+                "/images/places/lac-begles-gallery-05.webp",
+                "/images/places/lac-begles-gallery-10.jpg",
+                "/images/places/lac-begles-gallery-11.webp",
+                "/images/places/lac-begles-gallery-12.webp",
+                "/images/places/lac-begles-gallery-13.webp",
+                "/images/places/lac-begles-gallery-14.webp",
+                "/images/places/lac-begles-gallery-15.webp",
+                "/images/places/lac-begles-gallery-16.webp",
+                "/images/places/lac-begles-gallery-17.webp",
+                "/images/places/lac-begles-gallery-18.webp",
+            ],
+        },
+        environment: {
+            types: ["park", "urban", "beach"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking Bègles Plage",
+                address: "Avenue Pierre Mendès-France, 33130 Bègles",
+                details: "Parking au bord du lac, au niveau des terrains de sport.",
+
+                parking: {
+                    status: "designated",
+                    address: "Avenue Pierre Mendès-France, 33130 Bègles",
+                    latitude: 44.8021689601269,
+                    longitude: -0.537725351724016,
+                    details: "Parking au bord du lac, au niveau des terrains de sport.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: true,
+        },
+
+        cyanobacteriaReport: {
+            level: "suspected",
+            date: "2026-12-01",
+            description: "Présence suspectée de cyanobactéries.",
+            photos: [
+                "/images/reports/cyanobacteries/lac-begles-cyanobacterie-2026-12-01.png",
+            ],
+        },
+
+        sources: [],
+
         lastVerifiedAt: "2026-12-01",
     },
 
