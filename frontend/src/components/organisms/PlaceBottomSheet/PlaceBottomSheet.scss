@@ -20,7 +20,7 @@
         height: 132px;
         overflow: hidden;
     }
-    
+
     &.place-bottom-sheet--collapsed.place-bottom-sheet--cyanobacteria {
         box-sizing: border-box;
         height: 340px;
@@ -399,6 +399,22 @@
 }
 
 .place-gallery {
+
+    &__zoom-wrapper {
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+        touch-action: none !important;
+    }
+
+    &__zoom-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
     position: fixed;
     inset: 0;
     z-index: 2000;
@@ -411,12 +427,14 @@
     &__image {
         display: block;
         max-width: 100%;
-        max-height: 100%;
+        max-height: calc(100dvh - 128px);
+        width: auto;
+        height: auto;
         object-fit: contain;
         border-radius: 8px;
-        touch-action: pan-y;
         user-select: none;
         -webkit-user-drag: none;
+        pointer-events: none;
     }
 
     &__close,
