@@ -8,6 +8,8 @@
     box-sizing: border-box;
     z-index: 2100;
 
+    pointer-events: none;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -258,6 +260,11 @@
     }
 
 
+}
+
+.site-navigation__logo,
+.site-navigation__menu-button {
+    pointer-events: auto;
 }
 
 /* Adaptation desktop */
