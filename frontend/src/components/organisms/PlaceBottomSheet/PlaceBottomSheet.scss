@@ -186,6 +186,17 @@
         }
     }
 
+    &__cyanobacteria-description {
+    margin: 6px 0;
+}
+
+&__cyanobacteria-date {
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
     &__cyanobacteria-level {
         align-self: flex-start;
         margin-top: 2px;

@@ -416,9 +416,20 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                 Risque de cyanobactéries
                             </strong>
 
-                            <p>
-                                Un risque de cyanobactérie est signalé sur ce lieu de balade.
-                            </p>
+                            {place.cyanobacteriaReport?.description && (
+                                <p className="place-bottom-sheet__cyanobacteria-description">
+                                    {place.cyanobacteriaReport.description}
+                                </p>
+                            )}
+
+                            {place.cyanobacteriaReport?.date && (
+                                <p className="place-bottom-sheet__cyanobacteria-date">
+                                    Signalement fait le{" "}
+                                    {new Date(
+                                        `${place.cyanobacteriaReport.date}T00:00:00`
+                                    ).toLocaleDateString("fr-FR")}
+                                </p>
+                            )}
 
                             {place.cyanobacteriaReport?.level === "suspected" && (
                                 <span className="place-bottom-sheet__cyanobacteria-level">

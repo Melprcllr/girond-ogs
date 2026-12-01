@@ -3172,7 +3172,7 @@ export const places: Place[] = [
         cyanobacteriaReport: {
             level: "suspected",
             date: "2026-12-01",
-            description: "Présence suspectée de cyanobactéries.",
+            description: "Présence suspectée de cyanobactéries faite par la Mairie de Bègles et panneaux autour du lac.",
             photos: [
                 "/images/reports/cyanobacteries/lac-begles-cyanobacterie-2026-12-01.png",
             ],
