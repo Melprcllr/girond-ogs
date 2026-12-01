@@ -39,15 +39,12 @@ function CookieConsent() {
     const [consent, setConsent] = useState<ConsentChoice | null>(
         getSavedConsent,
     );
+
     const [showPreferences, setShowPreferences] = useState(false);
+
     const [analyticsEnabled, setAnalyticsEnabled] = useState(
         () => consent?.analytics ?? false,
     );
-
-    const openPreferences = () => {
-        setAnalyticsEnabled(consent?.analytics ?? false);
-        setShowPreferences(true);
-    };
 
     useEffect(() => {
         const handleOpenPreferences = () => {
@@ -88,21 +85,13 @@ function CookieConsent() {
                 detail: newConsent,
             }),
         );
-
     };
 
+    // Après le premier choix, la fenêtre reste masquée
+    // jusqu'à une nouvelle demande depuis le menu.
     if (consent && !showPreferences) {
-        return (
-            <button
-                className="cookie-consent__manage"
-                onClick={openPreferences}
-                type="button"
-            >
-                Gérer mes cookies
-            </button>
-        );
+        return null;
     }
-
 
     return (
         <div
@@ -141,7 +130,12 @@ function CookieConsent() {
 
                         <button
                             type="button"
-                            onClick={openPreferences}
+                            onClick={() => {
+                                setAnalyticsEnabled(
+                                    consent?.analytics ?? false,
+                                );
+                                setShowPreferences(true);
+                            }}
                         >
                             Personnaliser
                         </button>
