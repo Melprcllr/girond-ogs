@@ -56,6 +56,7 @@ jobs:
         working-directory: frontend
         env:
           VITE_API_URL: https://api.girondogs.fr
+          VITE_GA_MEASUREMENT_ID: G-9QGQZM9JLH
         run: npm run build:production
 
       # Prepare deployment branch
