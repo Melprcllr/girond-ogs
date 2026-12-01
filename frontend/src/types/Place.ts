@@ -87,6 +87,13 @@ export interface PlacePracticalInformation {
     };
 }
 
+export interface PlaceCyanobacteriaReport {
+    level: "suspected" | "reported";
+    date?: string;
+    description?: string;
+    photos?: string[];
+}
+
 export interface Place {
     id: string;
     name: string;
@@ -113,6 +120,8 @@ export interface Place {
         farmAnimals: PlaceAttribute;
         cyanobacteria: PlaceAttribute;
     };
+
+    cyanobacteriaReport?: PlaceCyanobacteriaReport;
 
     sources: PlaceSource[];
     lastVerifiedAt: string | null;

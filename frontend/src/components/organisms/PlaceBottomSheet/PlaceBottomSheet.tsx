@@ -49,6 +49,9 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     const [activePhotoIndex, setActivePhotoIndex] =
         useState<number | null>(null);
 
+    const [activeCyanobacteriaPhotoIndex, setActiveCyanobacteriaPhotoIndex] =
+        useState<number | null>(null);
+
     const [selectedAccessIndex, setSelectedAccessIndex] =
         useState(0);
 
@@ -58,6 +61,15 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     } | null>(null);
 
     const navigate = useNavigate();
+
+    // Vérifie si un risque de cyanobactéries est actif.
+    const hasCyanobacteriaRisk = place.risks.cyanobacteria === true;
+
+    // Photos associées au signalement de cyanobactéries.
+    const cyanobacteriaPhotos =
+        place.cyanobacteriaReport?.photos ?? [];
+
+    const hasCyanobacteriaPhotos = cyanobacteriaPhotos.length > 0;
 
     const openingStatus = place.practicalInformation.hasOpeningHours
         ? getOpeningStatus(place.practicalInformation.openingHours)
@@ -83,17 +95,38 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         };
     }, []);
 
-    // Réinitialise la sélection lorsqu'on ouvre la fiche d'un autre lieu.
+    // Réinitialise les sélections lorsqu'on ouvre la fiche d'un autre lieu.
     useEffect(() => {
         setSelectedAccessIndex(0);
+        setActivePhotoIndex(null);
+        setActiveCyanobacteriaPhotoIndex(null);
     }, [place.id]);
 
-    // Image principale suivie des images de la galerie.
+    // Image principale suivie des images de la galerie classique.
     const galleryImages = [
         place.images?.cover,
         ...(place.images?.gallery ?? []),
     ].filter((image): image is string => Boolean(image));
 
+    // Navigation dans la galerie des photos de signalement.
+    const showPreviousCyanobacteriaPhoto = () => {
+        setActiveCyanobacteriaPhotoIndex((current) =>
+            current === null
+                ? 0
+                : (current - 1 + cyanobacteriaPhotos.length) %
+                cyanobacteriaPhotos.length
+        );
+    };
+
+    const showNextCyanobacteriaPhoto = () => {
+        setActiveCyanobacteriaPhotoIndex((current) =>
+            current === null
+                ? 0
+                : (current + 1) % cyanobacteriaPhotos.length
+        );
+    };
+
+    // Navigation dans la galerie classique du lieu.
     const showPreviousPhoto = () => {
         setActivePhotoIndex((current) =>
             current === null
@@ -178,10 +211,12 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         },
     ].filter(({ key }) =>
         place.environment.features[
-            key as keyof Place["environment"]["features"]
+        key as keyof Place["environment"]["features"]
         ] === true
     );
 
+    // Les cyanobactéries sont affichées dans un bandeau spécifique.
+    // On les retire donc de cette liste de risques classiques.
     const identifiedRisks = [
         {
             key: "processionaryCaterpillars",
@@ -190,10 +225,6 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         {
             key: "farmAnimals",
             label: "Animaux d'élevage",
-        },
-        {
-            key: "cyanobacteria",
-            label: "Cyanobactéries",
         },
     ].filter(({ key }) =>
         place.risks[key as keyof Place["risks"]] === true
@@ -281,7 +312,10 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     return (
         <>
             <section
-                className={`place-bottom-sheet place-bottom-sheet--${sheetState}`}
+                className={`place-bottom-sheet place-bottom-sheet--${sheetState}${hasCyanobacteriaRisk
+                        ? " place-bottom-sheet--cyanobacteria"
+                        : ""
+                    }`}
                 aria-label={`Fiche du lieu ${place.name}`}
             >
                 <div className="place-bottom-sheet__handle-area">
@@ -347,6 +381,52 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                     </div>
                 </div>
 
+                {/* Bandeau de signalement : visible même lorsque la fiche est réduite. */}
+                {hasCyanobacteriaRisk && (
+                    <div className="place-bottom-sheet__cyanobacteria-alert">
+                        <div className="place-bottom-sheet__cyanobacteria-alert-content">
+                            <strong>
+                                Risque de cyanobactéries
+                            </strong>
+
+                            <p>
+                                Un risque de cyanobactérie est signalé sur ce lieu de balade.
+                            </p>
+
+                            {place.cyanobacteriaReport?.level === "suspected" && (
+                                <span className="place-bottom-sheet__cyanobacteria-level">
+                                    Suspicion signalée
+                                </span>
+                            )}
+
+                            {place.cyanobacteriaReport?.level === "reported" && (
+                                <span className="place-bottom-sheet__cyanobacteria-level">
+                                    Risque signalé
+                                </span>
+                            )}
+                        </div>
+
+                        <div className="place-bottom-sheet__cyanobacteria-actions">
+                            <button
+                                type="button"
+                                onClick={() => navigate("/alertes#cyanobacteries")}
+                            >
+                                En savoir +
+                            </button>
+
+                            {hasCyanobacteriaPhotos && (
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveCyanobacteriaPhotoIndex(0)}
+                                >
+                                    <Images size={16} aria-hidden="true" />
+                                    Voir les photos
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                )}
+
                 {sheetState !== "collapsed" && (
                     <div className="place-bottom-sheet__content">
                         <p className="place-bottom-sheet__description">
@@ -368,28 +448,28 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
                         {(activeEnvironmentTypes.length > 0 ||
                             activeFeatures.length > 0) && (
-                            <div className="place-bottom-sheet__badges">
-                                {activeEnvironmentTypes.map((label) => (
-                                    <Badge
-                                        key={label}
-                                        variant="success"
-                                        size="small"
-                                    >
-                                        {label}
-                                    </Badge>
-                                ))}
+                                <div className="place-bottom-sheet__badges">
+                                    {activeEnvironmentTypes.map((label) => (
+                                        <Badge
+                                            key={label}
+                                            variant="success"
+                                            size="small"
+                                        >
+                                            {label}
+                                        </Badge>
+                                    ))}
 
-                                {activeFeatures.map(({ key, label }) => (
-                                    <Badge
-                                        key={key}
-                                        variant="success"
-                                        size="small"
-                                    >
-                                        {label}
-                                    </Badge>
-                                ))}
-                            </div>
-                        )}
+                                    {activeFeatures.map(({ key, label }) => (
+                                        <Badge
+                                            key={key}
+                                            variant="success"
+                                            size="small"
+                                        >
+                                            {label}
+                                        </Badge>
+                                    ))}
+                                </div>
+                            )}
 
                         {place.accesses.length > 0 && selectedAccess && (
                             <section
@@ -548,61 +628,116 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                         </button>
                     </div>
                 )}
-            </section>
+            </section >
 
-            {activePhotoIndex !== null && (
-                <div
-                    className="place-gallery"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={`Galerie photos de ${place.name}`}
-                >
-                    <button
-                        type="button"
-                        className="place-gallery__close"
-                        onClick={() => setActivePhotoIndex(null)}
-                        aria-label="Fermer la galerie"
+            {/* Galerie classique du lieu. */}
+            {
+                activePhotoIndex !== null && (
+                    <div
+                        className="place-gallery"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`Galerie photos de ${place.name}`}
                     >
-                        <X size={26} />
-                    </button>
+                        <button
+                            type="button"
+                            className="place-gallery__close"
+                            onClick={() => setActivePhotoIndex(null)}
+                            aria-label="Fermer la galerie"
+                        >
+                            <X size={26} />
+                        </button>
 
-                    <button
-                        type="button"
-                        className="place-gallery__navigation place-gallery__navigation--previous"
-                        onClick={showPreviousPhoto}
-                        aria-label="Photo précédente"
+                        <button
+                            type="button"
+                            className="place-gallery__navigation place-gallery__navigation--previous"
+                            onClick={showPreviousPhoto}
+                            aria-label="Photo précédente"
+                        >
+                            <ChevronLeft size={32} />
+                        </button>
+
+                        <img
+                            className="place-gallery__image"
+                            src={galleryImages[activePhotoIndex]}
+                            alt={`${place.name} - photo ${activePhotoIndex + 1}`}
+                            onTouchStart={handleTouchStart}
+                            onTouchEnd={handleTouchEnd}
+                            onTouchCancel={() => {
+                                touchStartPosition.current = null;
+                            }}
+                        />
+
+                        <button
+                            type="button"
+                            className="place-gallery__navigation place-gallery__navigation--next"
+                            onClick={showNextPhoto}
+                            aria-label="Photo suivante"
+                        >
+                            <ChevronRight size={32} />
+                        </button>
+
+                        <p className="place-gallery__counter">
+                            {activePhotoIndex + 1} / {galleryImages.length}
+                        </p>
+                    </div>
+                )
+            }
+
+            {/* Galerie indépendante des photos de signalement. */}
+            {
+                activeCyanobacteriaPhotoIndex !== null && (
+                    <div
+                        className="place-gallery"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`Photos du signalement de cyanobactéries à ${place.name}`}
                     >
-                        <ChevronLeft size={32} />
-                    </button>
+                        <button
+                            type="button"
+                            className="place-gallery__close"
+                            onClick={() => setActiveCyanobacteriaPhotoIndex(null)}
+                            aria-label="Fermer la galerie"
+                        >
+                            <X size={26} />
+                        </button>
 
-                    <img
-                        className="place-gallery__image"
-                        src={galleryImages[activePhotoIndex]}
-                        alt={`${place.name} - photo ${activePhotoIndex + 1}`}
-                        onTouchStart={handleTouchStart}
-                        onTouchEnd={handleTouchEnd}
-                        onTouchCancel={() => {
-                            touchStartPosition.current = null;
-                        }}
-                    />
+                        {cyanobacteriaPhotos.length > 1 && (
+                            <button
+                                type="button"
+                                className="place-gallery__navigation place-gallery__navigation--previous"
+                                onClick={showPreviousCyanobacteriaPhoto}
+                                aria-label="Photo précédente"
+                            >
+                                <ChevronLeft size={32} />
+                            </button>
+                        )}
 
-                    <button
-                        type="button"
-                        className="place-gallery__navigation place-gallery__navigation--next"
-                        onClick={showNextPhoto}
-                        aria-label="Photo suivante"
-                    >
-                        <ChevronRight size={32} />
-                    </button>
+                        <img
+                            className="place-gallery__image"
+                            src={cyanobacteriaPhotos[activeCyanobacteriaPhotoIndex]}
+                            alt={`Photo du signalement de cyanobactéries à ${place.name} - photo ${activeCyanobacteriaPhotoIndex + 1}`}
+                        />
 
-                    <p className="place-gallery__counter">
-                        {activePhotoIndex + 1} / {galleryImages.length}
-                    </p>
-                </div>
-            )}
+                        {cyanobacteriaPhotos.length > 1 && (
+                            <button
+                                type="button"
+                                className="place-gallery__navigation place-gallery__navigation--next"
+                                onClick={showNextCyanobacteriaPhoto}
+                                aria-label="Photo suivante"
+                            >
+                                <ChevronRight size={32} />
+                            </button>
+                        )}
+
+                        <p className="place-gallery__counter">
+                            {activeCyanobacteriaPhotoIndex + 1} / {cyanobacteriaPhotos.length}
+                        </p>
+                    </div>
+                )
+            }
         </>
     );
 }
 
 export default PlaceBottomSheet;
-

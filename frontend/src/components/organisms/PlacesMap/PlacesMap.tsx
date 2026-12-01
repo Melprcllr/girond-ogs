@@ -52,9 +52,16 @@ function getSearchBounds(
     );
 }
 
-// Crée une épingle personnalisée selon l'état du lieu.
-function createPlaceIcon(isSelected: boolean) {
-    const color = isSelected ? "#D98758" : "#315C49";
+// Crée une épingle personnalisée selon les risques et l'état du lieu.
+function createPlaceIcon(
+    isSelected: boolean,
+    hasCyanobacteriaRisk: boolean,
+) {
+    const color = hasCyanobacteriaRisk
+        ? "#DC2626"
+        : isSelected
+            ? "#D98758"
+            : "#315C49";
 
     return L.divIcon({
         className: "places-map__marker-icon",
@@ -72,12 +79,7 @@ function createPlaceIcon(isSelected: boolean) {
                     stroke="#FFFFFF"
                     stroke-width="2"
                 />
-                <circle
-                    cx="20"
-                    cy="20"
-                    r="6"
-                    fill="#FFFFFF"
-                />
+                <circle cx="20" cy="20" r="6" fill="#FFFFFF" />
             </svg>
         `,
         iconSize: [40, 48],
@@ -158,9 +160,8 @@ function PlacesMap({
 
     return (
         <div
-            className={`places-map ${
-                fullScreen ? "places-map--fullscreen" : ""
-            }`}
+            className={`places-map ${fullScreen ? "places-map--fullscreen" : ""
+                }`}
         >
             <MapContainer
                 center={[44.85, -0.57]}
@@ -190,7 +191,10 @@ function PlacesMap({
                                 place.location.latitude,
                                 place.location.longitude,
                             ]}
-                            icon={createPlaceIcon(isSelected)}
+                            icon={createPlaceIcon(
+                                isSelected,
+                                place.risks.cyanobacteria === true
+                            )}
                             eventHandlers={{
                                 click: () => onPlaceClick(place.id),
                             }}
