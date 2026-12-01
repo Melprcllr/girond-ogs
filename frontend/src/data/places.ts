@@ -1905,14 +1905,14 @@ export const places: Place[] = [
             {
                 name: "Sentier du littoral, Lanton",
                 address: "Route de la plage, 33138 Lanton",
-                details: "Grand parking proche du bassin de baignade et du sentier du littoral à Lantan. ⚠ Hauteur parking 2m20.",
+                details: "Grand parking proche du bassin de baignade et du sentier du littoral à Lantan. ⚠️ Hauteur parking 2m20.",
 
                 parking: {
                     status: "designated",
                     address: "47 Avenue de Certes, 33138 Lanton",
                     latitude: 44.70001675229022,
                     longitude: -1.0428004010418672,
-                    details: "Grand parking proche du bassin de baignade et du sentier du littoral à Lantan. ⚠ Hauteur parking 2m20.",
+                    details: "Grand parking proche du bassin de baignade et du sentier du littoral à Lantan. ⚠️ Hauteur parking 2m20.",
                 },
             },
         ],
@@ -2398,14 +2398,14 @@ export const places: Place[] = [
             {
                 name: "Parking du Lac Vert",
                 address: "D214E4, 33610 Canéjan",
-                details: "Parking du Lac Vert, stationnement devant le lac. Avec une hauteur à 2m.",
+                details: "Parking du Lac Vert, stationnement devant le lac. ⚠️ Hauteur parking à 2m.",
 
                 parking: {
                     status: "designated",
                     address: "D214E4, 33610 Canéjan",
                     latitude: 44.742843886506726,
                     longitude: -0.6513849451097338,
-                    details: "Parking du Lac Vert, stationnement devant le lac. Avec une hauteur à 2m.",
+                    details: "Parking du Lac Vert, stationnement devant le lac. ⚠️ Hauteur parking à 2m.",
                 },
             },
             {
@@ -2687,7 +2687,408 @@ export const places: Place[] = [
     },
 
     // Mandavit, Gradignan
+    {
+        id: "manadavit",
+        name: "Mandavit",
+        commune: "Gradignan",
+        postalCode: "33170",
+        description:
+            "Le parc de Mandavit est un vaste espace naturel situé à Gradignan, composé de grandes prairies et de zones boisées. \n\nIdéal pour profiter de la nature ou faire une pause au calme, il propose de nombreux chemins à travers les bois et des espaces ouverts. On y trouve également des parcours sportifs et de nombreuses installations de sports et de loisirs.",
+        location: {
+            latitude: 44.76728433547764,
+            longitude:  -0.6072656126680935,
+        },
+        images: {
+            cover: "/images/places/mandavit.webp",
+            gallery: [
+                "/images/places/mandavit-gallery-00.jpg",
+                "/images/places/mandavit-gallery-01.webp",
+                "/images/places/mandavit-gallery-02.webp",
+                "/images/places/mandavit-gallery-03.jpg",
+                "/images/places/mandavit-gallery-04.jpg",
+                "/images/places/mandavit-gallery-05.jpg",
+                "/images/places/mandavit-gallery-06.jpg",
+                "/images/places/mandavit-gallery-07.webp",
+                "/images/places/mandavit-gallery-08.webp",
+                "/images/places/mandavit-gallery-09.webp",
+                "/images/places/mandavit-gallery-10.webp",
+                "/images/places/mandavit-gallery-11.webp",
+                "/images/places/mandavit-gallery-12.webp",
+                "/images/places/mandavit-gallery-13.webp",
+                "/images/places/mandavit-gallery-14.webp",
+                "/images/places/mandavit-gallery-15.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "park", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking Tennis de table",
+                address: "Rue de Mandavit, 33170 Gradignan",
+                details: "Parking de terre blanche entre le club de tennis de table, d'Athlé et le fronton. ⚠️ Hauteur à 1m90.",
+
+                parking: {
+                    status: "designated",
+                    address: "Rue de Mandavit, 33170 Gradignan",
+                    latitude: 44.76364667772682,
+                    longitude: -0.6084355723254652,
+                    details: "Parking de terre blanche entre le club de tennis de table, d'Athlé et le fronton. ⚠️ Hauteur à 1m90.",
+                },
+            },
+            {
+                name: "Grand parking terrains",
+                address: "Route de Léognan, 33170 Gradignan",
+                details: "Grand parking en longeur face aux terrains de rugby. ⚠️ Hauteur à 1m90.",
+
+                parking: {
+                    status: "designated",
+                    address: "Route de Léognan, 33170 Gradignan",
+                    latitude: 44.76621972741714,
+                    longitude: -0.6116651002823955,
+                    details: "Grand parking en longeur face aux terrains de rugby. ⚠️ Hauteur à 1m90.",
+                },
+            },
+            {
+                name: "Parking Skate park",
+                address: "Allée de Pfungstadt, 33170 Gradignan",
+                details: "En passant le théêtre des 4 saisons et la médiathèque on rejoint un parking au niveau du skate park qui donne sur la plaine de l'école de musique avec des sentiers rejoingnant le parc ou la forêt.",
+
+                parking: {
+                    status: "designated",
+                    address: "Allée de Pfungstadt, 33170 Gradignan",
+                    latitude: 44.76723545398902,
+                    longitude: -0.6080438804487615,
+                    details: "En passant le théêtre des 4 saisons et la médiathèque on rejoint un parking au niveau du skate park qui donne sur la plaine de l'école de musique avec des sentiers rejoingnant le parc ou la forêt.",
+                },
+            },
+            {
+                name: "Entrée forêt limite Villenave",
+                address: "15 allée de Chambéry, 33170 Gradignan",
+                details: "Stationnement en bord de cette route, donnant accès à une des extrémités de la forêt de Mandavit.",
+
+                parking: {
+                    status: "designated",
+                    address: "15 allée de Chambéry, 33170 Gradignan",
+                    latitude: 44.767778970111095,
+                    longitude: -0.5928504807569701,
+                    details: "Stationnement en bord de cette route, donnant accès à une des extrémités de la forêt de Mandavit.",
+                },
+            },
+            {
+                name: "Entrée forêt",
+                address: "32 rue de Mandavit, 33170 Gradignan",
+                details: "Stationnement à l'entrée directe dans la forêt.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "32 rue de Mandavit, 33170 Gradignan",
+                    latitude: 44.763048188372956,
+                    longitude: -0.6055202668144498,
+                    details: "Stationnement à l'entrée directe dans la forêt.",
+                },
+            },
+            {
+                name: "Entrée côté parc",
+                address: "2 Rés Barthez, 33170 Gradignan",
+                details: "Parking de la Résidence Barthez, le stationnement se fait sur les places non numérotées. \n\nOn accède directement à la partie Mandavit du côté du Parc du Moulineau. On a le choix entre partir vers les plaines ou directement dans un sentier forestier.",
+
+                parking: {
+                    status: "designated",
+                    address: "2 Rés Barthez, 33170 Gradignan",
+                    latitude: 44.76876931194095,
+                    longitude: -0.6057268216857877,
+                    details: "Parking de la Résidence Barthez, le stationnement se fait sur les places non numérotées. \n\nOn accède directement à la partie Mandavit du côté du Parc du Moulineau. On a le choix entre partir vers les plaines ou directement dans un sentier forestier.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+        
+        lastVerifiedAt: "2026-12-01",
+    },
+
     // Site naturel du Moron, Prignac-et-Marcamps
-    // 
+    {
+        id: "moron-prignac-et-marcamps",
+        name: "Site naturel du Moron",
+        commune: "Prignac-et-Marcamps",
+        postalCode: "33710",
+        description:
+            "Le site naturel du Moron est un magnifique espace naturel de plus de 90 hectares composé de plans d’eau, de marais et de zones boisées. Idéal pour une balade au calme. \n\nLe site dispose de chemins de promenade et d’espaces de pique-nique et également d’un parcours de santé. Une belle escapade pour profiter de la nature et se ressourcer au bord de l’eau !",
+        location: {
+            latitude: 45.041695349063644,
+            longitude: -0.49176782741941877,
+        },
+        images: {
+            cover: "/images/places/moron-prignac-et-marcamps.jpg",
+            gallery: [
+                "/images/places/moron-prignac-et-marcamps-gallery-01.webp",
+                "/images/places/moron-prignac-et-marcamps-gallery-02.webp",
+                "/images/places/moron-prignac-et-marcamps-gallery-03.webp",
+                "/images/places/moron-prignac-et-marcamps-gallery-04.webp",
+                "/images/places/moron-prignac-et-marcamps-gallery-05.webp",
+                "/images/places/moron-prignac-et-marcamps-gallery-06.webp",
+                "/images/places/moron-prignac-et-marcamps-gallery-07.jpeg",
+                "/images/places/moron-prignac-et-marcamps-gallery-08.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-09.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-10.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-11.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-12.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-13.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-14.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-15.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-16.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-17.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-18.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-19.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-20.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-21.jpg",
+                "/images/places/moron-prignac-et-marcamps-gallery-22.jpg",
+            ],
+        },
+        environment: {
+            types: ["natureReserve", "forest", "prairie", "pond"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking principal",
+                address: "Chemin du Moulin de Landard, 33710 Prignac-et-Marcamps",
+                details: "Grand parking au départ du Site naturel du Moron",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin du Moulin de Landard, 33710 Prignac-et-Marcamps",
+                    latitude: 45.04221921978812,
+                    longitude: -0.4915975325093874,
+                    details: "Grand parking au départ du Site naturel du Moron",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+        
+        lastVerifiedAt: "2026-12-01",
+    },
+
+    // Forêt de Cadaujac, Cadaujac
+    {
+        id: "foret-de-cadaujac",
+        name: "Forêt de Cadaujac",
+        commune: "Cadaujac",
+        postalCode: "33140",
+        description:
+            "Espace boisé situé à proximité du parc du Château et des bords de Garonne. \nCette forêt offre un cadre naturel agréable pour se promener où plusieurs itinéraires sont possibles. Tout en profitant de l'ombre des arbres et en s'éloignant un peu de l'agitation du centre-ville. \nSes chemins permettent de profiter d'une balade au calme dans un environnement verdoyant, à proximité du fleuve. Un petit coin de nature idéal pour prendre l'air!",
+        location: {
+            latitude: 44.750837581233185,
+            longitude:  -0.5222963817090506,
+        },
+        images: {
+            cover: "/images/places/foret-cadaujac.jpg",
+            gallery: [
+                "/images/places/foret-cadaujac-gallery-01.jpg",
+                "/images/places/foret-cadaujac-gallery-02.jpg",
+                "/images/places/foret-cadaujac-gallery-03.jpg",
+                "/images/places/foret-cadaujac-gallery-04.jpg",
+                "/images/places/foret-cadaujac-gallery-05.jpg",
+                "/images/places/foret-cadaujac-gallery-06.jpg",
+                "/images/places/foret-cadaujac-gallery-07.jpg",
+                "/images/places/foret-cadaujac-gallery-08.jpg",
+                "/images/places/foret-cadaujac-gallery-09.jpg",
+                "/images/places/foret-cadaujac-gallery-10.jpg",
+                "/images/places/foret-cadaujac-gallery-11.jpeg",
+                "/images/places/foret-cadaujac-gallery-12.jpeg",
+                "/images/places/foret-cadaujac-gallery-13.jpeg",
+                "/images/places/foret-cadaujac-gallery-14.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking Collège",
+                address: "Chemin du Château, 33140 Cadaujac",
+                details: "Parking du collège donnant sur l'entrée avec d'un côté le chemin  qui longe les installations sportives du collège et le parc et de l'autre côté un cheminn traversant les champs de chevaux avant de rejoindre la forêt.",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin du Château, 33140 Cadaujac",
+                    latitude: 44.7501042144432,
+                    longitude: -0.5273791335965744,
+                    details: "Parking du collège donnant sur l'entrée avec d'un côté le chemin  qui longe les installations sportives du collège et le parc et de l'autre côté un cheminn traversant les champs de chevaux avant de rejoindre la forêt.",
+                },
+            },
+            {
+                name: "Départ chevaux",
+                address: "405 rue du Clauzet, 33140 Cadaujac",
+                details: "Stationnement dans le large virage. Longue allée de terre blanche pour rejoindre d'autres sentiers, le parc du Château ou la forêt. Le stationnement ne doit pas gêner l'accès en voiture par la barrière.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "405 rue du Clauzet, 33140 Cadaujac",
+                    latitude: 44.75309478014384,
+                    longitude: -0.524987496636348,
+                    details: "Stationnement dans le large virage. Longue allée de terre blanche pour rejoindre d'autres sentiers, le parc du Château ou la forêt. Le stationnement ne doit pas gêner l'accès en voiture par la barrière.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+        
+        lastVerifiedAt: "2026-12-01",
+    },
+
+    // Parc du Château, Cadaujac
+    {
+        id: "parc-du-chateau-cadaujac",
+        name: "Parc du Château",
+        commune: "Cadaujac",
+        postalCode: "33140",
+        description:
+            "Le Parc du Château, également appelé parc du Château de Saige, est un espace vert municipal de 11 hectares situé au cœur de la commune. Le parc dispose de nombreux équipements de loisirs, une aire de jeux pour enfants, un citystade, un terrain multisports et un pumptrack. Avec ses espaces ouverts et ses aménagements, c'est un lieu convivial pour une balade, différents accès permettent facilement de rejoindre la forêt toute proche. Plusieurs évènements tout au long de l'année sont organisés dans le parc (animations médiévales, fête forraine). \n\n⚠ Lieu indentifié comme ‘‘sans pin‘‘ car il n'y en a qu'un seul au milieu du parc.",
+        location: {
+            latitude: 44.752953849201724,
+            longitude:  -0.5289978466184041,
+        },
+        images: {
+            cover: "/images/places/parc-du-chateau-cadaujac.jpg",
+            gallery: [
+                "/images/places/parc-du-chateau-cadaujac-gallery-01.jpg",
+                "/images/places/parc-du-chateau-cadaujac-gallery-02.jpg",
+                "/images/places/parc-du-chateau-cadaujac-gallery-03.jpg",
+                "/images/places/parc-du-chateau-cadaujac-gallery-04.jpg",
+                "/images/places/parc-du-chateau-cadaujac-gallery-05.webp",
+                "/images/places/parc-du-chateau-cadaujac-gallery-06.webp",
+                "/images/places/parc-du-chateau-cadaujac-gallery-07.jpeg",
+            ],
+        },
+        environment: {
+            types: ["park", "forest", "prairie", "urban"],
+            features: {
+                shadedAreas: false,
+                water: false,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking salle des fêtes",
+                address: "158 Chemin du Château, 33140 Cadaujac",
+                details: "Parking entre la salle des fêtes, les boulodromes et les salles de sports. ⚠️ Hauteur parking à 1m90.",
+
+                parking: {
+                    status: "designated",
+                    address: "158 Chemin du Château, 33140 Cadaujac",
+                    latitude: 44.75104778404226,
+                    longitude: -0.5300952005361289,
+                    details: "Parking entre la salle des fêtes, les boulodromes et les salles de sports. ⚠️ Hauteur parking à 1m90.",
+                },
+            },
+            {
+                name: "Stationnement côté Intermarché",
+                address: "130 Avenue de Saint-Médard d'Eyrans, 33140 Cadaujac",
+                details: "Stationnement à côté du Intermarché, donnant sur la grande entrée du parc.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "130 Avenue de Saint-Médard d'Eyrans, 33140 Cadaujac",
+                    latitude: 44.75233615178983,
+                    longitude: -0.5307328505551592,
+                    details: "Stationnement à côté du Intermarché, donnant sur la grande entrée du parc.",
+                },
+            },
+            {
+                name: "Parking proche crèche",
+                address: "358-300 rue du Clauzet, 33140 Cadaujac, 33140 Cadaujac",
+                details: "Parking de terre blanche au niveau du stade et du multi-accueil La Souris Verte.",
+
+                parking: {
+                    status: "designated",
+                    address: "358-300 rue du Clauzet, 33140 Cadaujac, 33140 Cadaujac",
+                    latitude: 44.75348078876274,
+                    longitude: -0.5271040726322408,
+                    details: "Parking de terre blanche au niveau du stade et du multi-accueil La Souris Verte.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+        
+        lastVerifiedAt: "2026-12-01",
+    },
+
+    // Bois du Peuge, Pessac
 
 ];
