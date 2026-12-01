@@ -1,5 +1,6 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { TouchEvent } from "react";
 import {
     TransformWrapper,
     TransformComponent,
@@ -59,6 +60,70 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         useState(0);
 
     const navigate = useNavigate();
+
+    // Gestion du swipe horizontal dans les galeries.
+    const touchStartPosition = useRef<{
+        x: number;
+        y: number;
+    } | null>(null);
+
+    // Échelle actuelle de l'image : le swipe est désactivé
+    // lorsque l'image est zoomée.
+    const galleryScale = useRef(1);
+
+    const handleGalleryTouchStart = (
+        event: TouchEvent<HTMLImageElement>
+    ) => {
+        if (event.touches.length !== 1) {
+            touchStartPosition.current = null;
+            return;
+        }
+
+        const touch = event.touches[0];
+
+        touchStartPosition.current = {
+            x: touch.clientX,
+            y: touch.clientY,
+        };
+    };
+
+    const handleGalleryTouchEnd = (
+        event: TouchEvent<HTMLImageElement>,
+        onPrevious: () => void,
+        onNext: () => void
+    ) => {
+        const startPosition = touchStartPosition.current;
+
+        touchStartPosition.current = null;
+
+        // Pas de navigation lorsque l'image est zoomée.
+        if (!startPosition || galleryScale.current > 1) {
+            return;
+        }
+
+        const touch = event.changedTouches[0];
+
+        if (!touch) {
+            return;
+        }
+
+        const deltaX = touch.clientX - startPosition.x;
+        const deltaY = touch.clientY - startPosition.y;
+
+        // On ignore les petits déplacements et les gestes verticaux.
+        if (
+            Math.abs(deltaX) < 50 ||
+            Math.abs(deltaX) <= Math.abs(deltaY)
+        ) {
+            return;
+        }
+
+        if (deltaX < 0) {
+            onNext();
+        } else {
+            onPrevious();
+        }
+    };
 
     // Vérifie si un risque de cyanobactéries est actif.
     const hasCyanobacteriaRisk = place.risks.cyanobacteria === true;
@@ -173,7 +238,7 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         },
     ].filter(({ key }) =>
         place.environment.features[
-            key as keyof Place["environment"]["features"]
+        key as keyof Place["environment"]["features"]
         ] === true
     );
 
@@ -274,11 +339,10 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     return (
         <>
             <section
-                className={`place-bottom-sheet place-bottom-sheet--${sheetState}${
-                    hasCyanobacteriaRisk
-                        ? " place-bottom-sheet--cyanobacteria"
-                        : ""
-                }`}
+                className={`place-bottom-sheet place-bottom-sheet--${sheetState}${hasCyanobacteriaRisk
+                    ? " place-bottom-sheet--cyanobacteria"
+                    : ""
+                    }`}
                 aria-label={`Fiche du lieu ${place.name}`}
             >
                 <div className="place-bottom-sheet__handle-area">
@@ -411,28 +475,28 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
                         {(activeEnvironmentTypes.length > 0 ||
                             activeFeatures.length > 0) && (
-                            <div className="place-bottom-sheet__badges">
-                                {activeEnvironmentTypes.map((label) => (
-                                    <Badge
-                                        key={label}
-                                        variant="success"
-                                        size="small"
-                                    >
-                                        {label}
-                                    </Badge>
-                                ))}
+                                <div className="place-bottom-sheet__badges">
+                                    {activeEnvironmentTypes.map((label) => (
+                                        <Badge
+                                            key={label}
+                                            variant="success"
+                                            size="small"
+                                        >
+                                            {label}
+                                        </Badge>
+                                    ))}
 
-                                {activeFeatures.map(({ key, label }) => (
-                                    <Badge
-                                        key={key}
-                                        variant="success"
-                                        size="small"
-                                    >
-                                        {label}
-                                    </Badge>
-                                ))}
-                            </div>
-                        )}
+                                    {activeFeatures.map(({ key, label }) => (
+                                        <Badge
+                                            key={key}
+                                            variant="success"
+                                            size="small"
+                                        >
+                                            {label}
+                                        </Badge>
+                                    ))}
+                                </div>
+                            )}
 
                         {place.accesses.length > 0 && selectedAccess && (
                             <section
@@ -626,6 +690,9 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                         maxScale={4}
                         centerOnInit
                         doubleClick={{ disabled: true }}
+                        onTransform={(_ref, state) => {
+                            galleryScale.current = state.scale;
+                        }}
                     >
                         <TransformComponent
                             wrapperClass="place-gallery__zoom-wrapper"
@@ -636,6 +703,14 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                 src={galleryImages[activePhotoIndex]}
                                 alt={`${place.name} - photo ${activePhotoIndex + 1}`}
                                 draggable={false}
+                                onTouchStart={handleGalleryTouchStart}
+                                onTouchEnd={(event) =>
+                                    handleGalleryTouchEnd(
+                                        event,
+                                        showPreviousPhoto,
+                                        showNextPhoto
+                                    )
+                                }
                             />
                         </TransformComponent>
                     </TransformWrapper>
@@ -690,6 +765,9 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                         maxScale={4}
                         centerOnInit
                         doubleClick={{ disabled: true }}
+                        onTransform={(_ref, state) => {
+                            galleryScale.current = state.scale;
+                        }}
                     >
                         <TransformComponent
                             wrapperClass="place-gallery__zoom-wrapper"
@@ -700,6 +778,14 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                 src={cyanobacteriaPhotos[activeCyanobacteriaPhotoIndex]}
                                 alt={`Photo du signalement de cyanobactéries à ${place.name} - photo ${activeCyanobacteriaPhotoIndex + 1}`}
                                 draggable={false}
+                                onTouchStart={handleGalleryTouchStart}
+                                onTouchEnd={(event) =>
+                                    handleGalleryTouchEnd(
+                                        event,
+                                        showPreviousCyanobacteriaPhoto,
+                                        showNextCyanobacteriaPhoto
+                                    )
+                                }
                             />
                         </TransformComponent>
                     </TransformWrapper>
