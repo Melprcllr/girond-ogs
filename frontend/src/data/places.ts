@@ -121,6 +121,22 @@ TEMPLATE TO COPY WHEN ADDING A NEW LOCATION:
             ],
         },
 
+        risks: {
+    processionaryCaterpillars: true,
+    // Conserve ici les autres risques déjà présents.
+},
+
+processionaryCaterpillarsReport: {
+    level: "reported",
+    date: "2026-12-03",
+    description: "Présence de chenilles processionnaires signalée sur le site.",
+    photos: [
+        "/images/reports/chenilles/monalivet-chenilles-2026-12-03.png",
+        "/images/reports/chenilles/monalivet-chenilles-2026-12-03_02.png",
+        "/images/reports/chenilles/monalivet-chenilles-2026-12-03_03.png",
+    ],
+},
+
     // INFORMATION SOURCES
     sources: [
         {
@@ -3183,6 +3199,815 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-    // Bois du Peuge, Pessac
+    // Étang des Jaugas et la gravière Bronturon, Avensan
+    {
+        id: "graviere-bronturon",
+        name: "Étang des Jaugas et Gravière Bronturon",
+        commune: "Avensan",
+        postalCode: "33480",
+        description:
+            "Ancienne gravière aujourd’hui devenue un joli plan d’eau entouré de verdure, l'Étang des Jaugas offre un cadre paisible pour une balade au bord de l’eau. Un sentier permet d'en faire le tour sur environ 1,3 km, avec des possibilités de rejoindre les autres étangs d’Avensan. \n\nLe site est également apprécié pour la pêche.",
+        location: {
+            latitude: 45.04504529537905,
+            longitude: -0.7341333177829662,
+        },
+        images: {
+            cover: "/images/places/graviere-bronturon.webp",
+            gallery: [
+                "/images/places/graviere-bronturon-gallery-01.webp",
+                "/images/places/graviere-bronturon-gallery-02.webp",
+                "/images/places/graviere-bronturon-gallery-03.webp",
+                "/images/places/graviere-bronturon-gallery-04.webp",
+                "/images/places/graviere-bronturon-gallery-05.jpeg",
+                "/images/places/graviere-bronturon-gallery-06.webp",
+                "/images/places/graviere-bronturon-gallery-07.jpeg",
+                "/images/places/graviere-bronturon-gallery-08.webp",
+                "/images/places/graviere-bronturon-gallery-09.webp",
+                "/images/places/graviere-bronturon-gallery-10.webp",
+                "/images/places/graviere-bronturon-gallery-11.webp",
+                "/images/places/graviere-bronturon-gallery-12.webp",
+                "/images/places/graviere-bronturon-gallery-13.webp",
+                "/images/places/graviere-bronturon-gallery-14.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "lake"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking Gravière Bronturon",
+                address: "Route de la Gravière Bleue, 33480 Avensan",
+                details: "Parkings terre blanche soit côté gravière, soit côté étang.",
+
+                parking: {
+                    status: "designated",
+                    address: "Route de la Gravière Bleue, 33480 Avensan",
+                    latitude: 45.044769351178246,
+                    longitude: -0.7342107778689633,
+                    details: "Parkings terre blanche soit côté gravière, soit côté étang.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // Le skate-park, le Pian-Médoc 
+    {
+        id: "skate-park-pian-medoc",
+        name: "Forêt du Parc naturel communal du Pian-Médoc",
+        commune: "Le Pian-Médoc",
+        postalCode: "33290",
+        description:
+            "Un espace naturel composé de larges pare-feux offrant de belles allées dégagées pour se promener, ainsi que de zones plus densément boisées pour profiter de l'ombre et du calme de la forêt. \n\nSitué à proximité de l'étang et du skatepark, ce lieu permet de varier les ambiances au fil de la balade.",
+        location: {
+            latitude: 44.97236356008935,
+            longitude: -0.6562156158349656,
+        },
+        images: {
+            cover: "/images/places/skate-park-pian-medoc.webp",
+            gallery: [
+                "/images/places/skate-park-pian-medoc-gallery-01.jpg",
+                "/images/places/skate-park-pian-medoc-gallery-02.jpeg",
+                "/images/places/skate-park-pian-medoc-gallery-03.webp",
+                "/images/places/skate-park-pian-medoc-gallery-04.jpg",
+                "/images/places/skate-park-pian-medoc-gallery-05.jpg",
+                "/images/places/skate-park-pian-medoc-gallery-06.jpg",
+                "/images/places/skate-park-pian-medoc-gallery-07.webp",
+                "/images/places/skate-park-pian-medoc-gallery-08.jpg",
+            ],
+        },
+        environment: {
+            types: ["forest", "pond", "lake", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking Étang",
+                address: "924-986 Allée Balzac, 33290 Le Pian-Médoc",
+                details: "Parking de terre blanche devant l'étang donnant accès à la partie boisée.",
+
+                parking: {
+                    status: "designated",
+                    address: "924-986 Allée Balzac, 33290 Le Pian-Médoc",
+                    latitude: 44.96549344343961,
+                    longitude: -0.6680755389836919,
+                    details: "Parking de terre blanche devant l'étang donnant accès à la partie boisée.",
+                },
+            },
+            {
+                name: "Stationnement SkatePark",
+                address: "1256-1306 Allée Balzac, 33290 Le Pian-Médoc",
+                details: "Stationnement le long de la route face au SkatePark donnant accès aux larges pare-feux.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "924-986 Allée Balzac, 33290 Le Pian-Médoc",
+                    latitude: 44.96847332037579,
+                    longitude: -0.668962557960975,
+                    details: "Stationnement le long de la route face au SkatePark donnant accès aux larges pare-feux.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // La forêt communale de Castelnau, Castelnau-Médoc
+    {
+        id: "foret-communale-castelnau",
+        name: "Forêt communale de Castelnau",
+        commune: "Castelnau-Médoc",
+        postalCode: "33480",
+        description:
+            "Une belle étendue de forêt médocaine située autour des Écuries de Landriole, au lieu-dit Les Lamberts. Elle offre un cadre naturel et paisible, avec de nombreux chemins forestiers permettant de profiter de longues balades au milieu des bois. Cette forêt est traversée par la Jalle de Castelnau qui est accessible depuis différents chemins. \n\nLe secteur est également fréquenté par des cavaliers.",
+        location: {
+            latitude: 45.01764661298546,
+            longitude: -0.8293439166191777,
+        },
+        images: {
+            cover: "/images/places/foret-communale-castelnau.jpg",
+            gallery: [
+                "/images/places/foret-communale-castelnau-gallery-01.jpg",
+                "/images/places/foret-communale-castelnau-gallery-02.webp",
+                "/images/places/foret-communale-castelnau-gallery-03.webp",
+                "/images/places/foret-communale-castelnau-gallery-04.jpg",
+                "/images/places/foret-communale-castelnau-gallery-05.jpg",
+            ],
+        },
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Stationnement proche Centre de Castelnau",
+                address: "82 rue de Campet, 33480 Castelnau-Médoc",
+                details: "Stationnement dans la rue, puis pour rejoindre la forêt il faut traverser le pont et dépasser les maisons.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "82 rue de Campet, 33480 Castelnau-Médoc",
+                    latitude: 45.025973538194606, 
+                    longitude: -0.814584559029526,
+                    details: "Stationnement dans la rue, puis pour rejoindre la forêt il faut traverser le pont et dépasser les maisons.",
+                },
+            },
+            {
+                name: "Stationnement Les Lamberts",
+                address: "Chemin des Lamberts, 33480 Castelnau-Médoc",
+                details: "Stationnement à l'intersection d'un chemin forestier.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Chemin des Lamberts, 33480 Castelnau-Médoc",
+                    latitude: 45.025195862884665,
+                    longitude: -0.8295447352632771,
+                    details: "Stationnement à l'intersection d'un chemin forestier.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // Les Marais de Labarde, Labarde
+    {
+        id: "marais-de-labarde",
+        name: "Marais de Labarde",
+        commune: "Labarde",
+        postalCode: "33460",
+        description:
+            "Un joli parcours nature qui alterne entre chemins au cœur des marais, zones boisées et paysages de vignes. La balade permet de découvrir la végétation humide composée de saules, frênes et peupliers, avant de longer les vignobles et de passer à proximité du prestigieux Château Giscours (⚠️ présence de moutons au niveau du château). \n\nUn cadre varié qui mêle nature et patrimoine viticole médocain.",
+        location: {
+            latitude: 45.01584917175145,
+            longitude: -0.6514749796869503,
+        },
+        images: {
+            cover: "/images/places/marais-de-labarde.webp",
+            gallery: [
+                "/images/places/marais-de-labarde-gallery-02.jpg",
+                "/images/places/marais-de-labarde-gallery-03.webp",
+                "/images/places/marais-de-labarde-gallery-04.jpg",
+                "/images/places/marais-de-labarde-gallery-05.jpeg",
+                "/images/places/marais-de-labarde-gallery-06.jpg",
+                "/images/places/marais-de-labarde-gallery-07.webp",
+                "/images/places/marais-de-labarde-gallery-08.webp",
+                "/images/places/marais-de-labarde-gallery-09.webp",
+                "/images/places/marais-de-labarde-gallery-10.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "pond", 'vineyard'],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking du marais",
+                address: "Chemin du Château, 33460 Labarde",
+                details: "Parking de terre blanche au départ des sentiers du Marais de Labarde.",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin du Château, 33460 Labarde",
+                    latitude: 45.02167456232416, 
+                    longitude: -0.6419389128879086,
+                    details: "Parking de terre blanche au départ des sentiers du Marais de Labarde.",
+                },
+            },
+            {
+                name: "Départ vignes",
+                address: "Avenue de Ligondras, 33460 Arsac",
+                details: "Stationnement à côté des vignes Château du Tertre (attention de ne pas gêner le passage des viticulteurs).",
+                parking: {
+                    status: "not_designated",
+                    address: "Avenue de Ligondras, 33460 Arsac",
+                    latitude: 45.01222537085025, 
+                    longitude: -0.6795120558282631,
+                    details: "Stationnement à côté des vignes Château du Tertre (attention de ne pas gêner le passage des viticulteurs).",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // Les Marais d'Arcins-Soussans, Soussans
+    {
+        id: "marais-soussans",
+        name: "Les Marais d'Arcins-Soussans",
+        commune: "Soussans",
+        postalCode: "33460",
+        description:
+            "Un vaste espace naturel préservé au cœur du Médoc, composé de prairies humides, de boisements, et de vignes. \n\nPlusieurs sentiers permettent de découvrir ces paysages variés du Médoc.",
+        location: {
+            latitude: 45.069728642016905,
+            longitude: -0.7044828063248926,
+        },
+        images: {
+            cover: "/images/places/marais-soussans.jpg",
+            gallery: [
+                "/images/places/marais-soussans-gallery-01.webp",
+                "/images/places/marais-soussans-gallery-02.webp",
+                "/images/places/marais-soussans-gallery-03.jpeg",
+                "/images/places/marais-soussans-gallery-04.jpeg",
+                "/images/places/marais-soussans-gallery-05.jpeg",
+                "/images/places/marais-soussans-gallery-06.jpeg",
+                "/images/places/marais-soussans-gallery-07.jpeg",
+                "/images/places/marais-soussans-gallery-08.jpeg",
+                "/images/places/marais-soussans-gallery-09.jpeg",
+                "/images/places/marais-soussans-gallery-10.jpeg",
+                "/images/places/marais-soussans-gallery-11.jpeg",
+                "/images/places/marais-soussans-gallery-12.jpeg",
+                "/images/places/marais-soussans-gallery-13.jpeg",
+                "/images/places/marais-soussans-gallery-14.jpeg",
+                "/images/places/marais-soussans-gallery-15.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest", "pond", 'vineyard'],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking pont",
+                address: "Chemin du Grand Soussans, 33460 Soussans",
+                details: "Stationnement juste avant le pont, proche des vignes (la route pour y accéder est en mauvais état).",
+
+                parking: {
+                    status: "designated",
+                    address: "Chemin du Grand Soussans, 33460 Soussans",
+                    latitude: 45.065168814630866, 
+                    longitude: -0.7028414061068008,
+                    details: "Stationnement juste avant le pont, proche des vignes (la route pour y accéder est en mauvais état).",
+                },
+            },
+            {
+                name: "Stationnement forêt des Marais",
+                address: "Chemin du Marais, 33460 Arcins",
+                details: "Stationnement à l'intersection de plusieurs chemins à l'entrée du Marais.",
+                parking: {
+                    status: "not_designated",
+                    address: "Chemin du Marais, 33460 Arcins",
+                    latitude: 45.07546947537928, 
+                    longitude: -0.7050816115317171,
+                    details: "Stationnement à l'intersection de plusieurs chemins à l'entrée du Marais.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // Parc des deux Jalles, Castelnau-Médoc
+    {
+        id: "parc-des-deux-jalles-castelnau",
+        name: "Parc des deux Jalles",
+        commune: "Castelnau-Médoc",
+        postalCode: "33480",
+        description:
+            "Un agréable parc arboré au cœur de Castelnau-de-Médoc, traversé par deux petits cours d’eau, les Jalles. On y trouve des chemins de promenade, des zones ombragées, des passerelles et de beaux espaces de verdure pour profiter d'une balade au calme entre nature et urbain. \n\nLe parc dispose également de nombreux équipements de loisirs : aire de jeux, pumptrack, skatepark, city-stade et tables de pique-nique.",
+        location: {
+            latitude: 45.02562718891534,
+            longitude:  -0.7981729760419807,
+        },
+        images: {
+            cover: "/images/places/parc-des-deux-jalles-castelnau.webp",
+            gallery: [
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-01.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-02.jpg",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-03.jpg",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-04.jpg",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-05.jpeg",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-06.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-07.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-08.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-09.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-10.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-11.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-12.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-13.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-14.webp",
+                "/images/places/parc-des-deux-jalles-castelnau-gallery-15.avif",
+
+            ],
+        },
+        environment: {
+            types: ["park", "prairie", "urban"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking de la Mairie",
+                address: "D212, 33480 Castelnau-de-Médoc",
+                details: "Parking face au parc et la Mairie de Castelnau.",
+
+                parking: {
+                    status: "designated",
+                    address: "D212, 33480 Castelnau-de-Médoc",
+                    latitude: 45.025692501972046, 
+                    longitude: -0.797357611374686,
+                    details: "Parking face au parc et la Mairie de Castelnau.",
+                },
+            },
+            {
+                name: "Parking de l'Église",
+                address: "Place de l'Église, 33480 Castelnau-de-Médoc",
+                details: "Parking de l'Église de Castelnau.",
+
+                parking: {
+                    status: "designated",
+                    address: "Place de l'Église, 33480 Castelnau-de-Médoc",
+                    latitude: 45.02632451719775, 
+                    longitude: -0.7988079646406245,
+                    details: "Parking de l'Église de Castelnau.",
+                },
+            },
+            {
+                name: "Parking du côté de l'École",
+                address: "12-4 Avenue du Stade, 33480 Castelnau-de-Médoc",
+                details: "Parking du côté de l'École maternelle la Charmille.",
+
+                parking: {
+                    status: "designated",
+                    address: "12-4 Avenue du Stade, 33480 Castelnau-de-Médoc",
+                    latitude: 45.023744692925355,
+                    longitude: -0.7986136038681463,
+                    details: "Parking du côté de l'École maternelle la Charmille.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-05",
+    },
+
+    // La Gracieuse, Carcans 
+    {
+        id: "la-gracieuse-carcans",
+        name: "La Gracieuse",
+        commune: "Carcans",
+        postalCode: "33990",
+        description:
+            "Une longue balade au cœur de la forêt domaniale de Bombannes, en suivant principalement l'ancienne piste cyclable de la Gracieuse. Ce chemin traverse une vaste pinède et mène jusqu'à la maison forestière, puis à la plage sauvage de la Gracieuse, au bord du lac de Carcans-Hourtin. \n\nUn itinéraire agréable pour profiter du calme de la forêt et terminer la promenade avec un joli point de vue sur le lac.",
+        location: {
+            latitude: 45.13009336430455,
+            longitude:  -1.1399758858410463,
+        },
+        images: {
+            cover: "/images/places/la-gracieuse-carcans.webp",
+            gallery: [
+                "/images/places/la-gracieuse-carcans-gallery-01.webp",
+                "/images/places/la-gracieuse-carcans-gallery-02.webp",
+                "/images/places/la-gracieuse-carcans-gallery-03.webp",
+                "/images/places/la-gracieuse-carcans-gallery-04.webp",
+                "/images/places/la-gracieuse-carcans-gallery-05.webp",
+                "/images/places/la-gracieuse-carcans-gallery-06.webp",
+                "/images/places/la-gracieuse-carcans-gallery-07.webp",
+                "/images/places/la-gracieuse-carcans-gallery-08.webp",
+                "/images/places/la-gracieuse-carcans-gallery-09.webp",
+                "/images/places/la-gracieuse-carcans-gallery-10.webp",
+                "/images/places/la-gracieuse-carcans-gallery-11.jpg",
+                "/images/places/la-gracieuse-carcans-gallery-12.jpg",
+                "/images/places/la-gracieuse-carcans-gallery-13.jpg",
+            ],
+        },
+        environment: {
+            types: ["beach", "lake", "forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking de la Gracieuse",
+                address: "33121, La Gracieuse, 33990 Carcans",
+                details: "Parking sous les pins tout proche du lac.",
+
+                parking: {
+                    status: "designated",
+                    address: "33121, La Gracieuse, 33990 Carcans",
+                    latitude: 45.106857812348665, 
+                    longitude: -1.1405194863111472,
+                    details: "Parking sous les pins tout proche du lac.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // Forêt communale de Saint-Aubin, Saint-Aubin-de-Médoc
+    {
+        id: "foret-communale-saint-aubin",
+        name: "Forêt Communale de Saint Aubin",
+        commune: "Saint-Aubin-de-Médoc",
+        postalCode: "33160",
+        description:
+            "Une forêt principalement composée de très larges pare-feux qui offrent de longues allées dégagées pour se promener. Au milieu des pins, de petits sentiers traversants permettent de s'enfoncer dans les sous-bois et de rejoindre les différents pare-feux. On y trouve également quelques petits points d'eau qui viennent agrémenter les balades. \n\nPlusieurs itinéraires sont possibles, permettant de varier les parcours et la durée des promenades.",
+        location: {
+            latitude: 44.9403431138758,
+            longitude:  -0.7763505763135111,
+        },
+        images: {
+            cover: "/images/places/foret-communale-saint-aubin.jpg",
+            gallery: [
+                "/images/places/foret-communale-saint-aubin-gallery-01.webp",
+                "/images/places/foret-communale-saint-aubin-gallery-02.jpeg",
+                "/images/places/foret-communale-saint-aubin-gallery-03.jpeg",
+                "/images/places/foret-communale-saint-aubin-gallery-04.webp",
+                "/images/places/foret-communale-saint-aubin-gallery-05.webp",
+            ],
+        },
+        environment: {
+            types: ["forest", "pond"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Route de Salaunes",
+                address: "Route de Salaunes, 33160 Salaunes",
+                details: "Petit parking en bord de route.",
+
+                parking: {
+                    status: "designated",
+                    address: "Route de Salaunes, 33160 Salaunes",
+                    latitude: 44.931877481833624,
+                    longitude: -0.7697598075395259 ,
+                    details: "Petit parking en bord de route.",
+                },
+            },
+            {
+                name: "Route de Salaunes 2",
+                address: "Route de Salaunes, 33160 Salaunes",
+                details: "Autre petit parking en bord de route.",
+
+                parking: {
+                    status: "designated",
+                    address: "Route de Salaunes, 33160 Salaunes",
+                    latitude: 44.931038616526216,
+                    longitude: -0.7914168359928379,
+                    details: "Autre petit parking en bord de route.",
+                },
+            },
+            {
+                name: "Forêt côté Salaunes",
+                address: "Route de Saint-Raphaël, 33160 Salaunes",
+                details: "Parking en bord de route proche forêt.",
+
+                parking: {
+                    status: "designated",
+                    address: "Route de Salaunes, 33160 Salaunes",
+                    latitude: 44.956326503022815,
+                    longitude: -0.8112223726868572,
+                    details: "Parking en bord de route proche forêt.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // Sentier de découverte de St-Queyran, Saint-Laurent-Médoc
+    {
+        id: "sentier-decouverte-st-queyran",
+        name: "Sentier de découverte de St-Queyran",
+        commune: "Saint-Laurent-Médoc",
+        postalCode: "33112",
+        description:
+            "Un joli sentier forestier qui traverse l'ancien domaine de Saint-Queyran, au cœur de la forêt médocaine. La promenade emprunte notamment une ancienne allée de parc bordée de magnifiques massifs de rhododendrons, qui offrent un superbe spectacle au printemps, particulièrement en avril et mai. \n\nUne balade agréable pour profiter du calme des sous-bois, avec la posibilité de longer le cours d'eau La Berle.",
+        location: {
+            latitude: 45.10156145985819,
+            longitude:  -0.8639856757906488,
+        },
+        images: {
+            cover: "/images/places/sentier-decouverte-st-queyran.webp",
+            gallery: [
+                "/images/places/sentier-decouverte-st-queyran-gallery-01.jpg",
+                "/images/places/sentier-decouverte-st-queyran-gallery-02.jpg",
+                "/images/places/sentier-decouverte-st-queyran-gallery-03.webp",
+                "/images/places/sentier-decouverte-st-queyran-gallery-04.webp",
+                "/images/places/sentier-decouverte-st-queyran-gallery-05.jpg",
+                "/images/places/sentier-decouverte-st-queyran-gallery-06.png",
+                "/images/places/sentier-decouverte-st-queyran-gallery-07.png",
+            ],
+        },
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Stationnement Sénajou",
+                address: "447R+9HH Saint-Laurent-Médoc",
+                details: "Stationnement au niveau des habitations au départ du sentier (plusieurs chiens se trouvent dans le jardin sur la gauche, ils peuvent beaucoup aboyer à notre passage).",
+
+                parking: {
+                    status: "not_designated",
+                    address: "447R+9HH Saint-Laurent-Médoc",
+                    latitude: 45.1133945778132,
+                    longitude: -0.8584926303161703,
+                    details: "Stationnement au niveau des habitations au départ du sentier (plusieurs chiens se trouvent dans le jardin sur la gauche, ils peuvent beaucoup aboyer à notre passage).",
+                },
+            },
+            {
+                name: "Stationnement Pudos",
+                address: "Pudos, 33112 Saint-Laurent-Médoc",
+                details: "Stationnement au niveau de la piste.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "Pudos, 33112 Saint-Laurent-Médoc",
+                    latitude: 45.07637817425399,
+                    longitude: -0.8464498063805296,
+                    details: "Stationnement au niveau de la piste.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
+
+    // Plaine des Sports la Garosse, Saint-Sauveur (33250)
+    {
+        id: "plaine-des-sports-la-garosse",
+        name: "Plaine des Sports la Garosse",
+        commune: "Saint-Sauveur",
+        postalCode: "33250",
+        description:
+            "Un vaste espace naturel boisé traversé par plusieurs chemins pédestres qui permettent de réaliser différentes boucles de promenade, pour un total d'environ 6 à 7 km selon l'itinéraire choisi. Les sentiers serpentent au milieu des bois et offrent un cadre agréable pour se promener au calme, à l'ombre des arbres. \n\nLe site dispose également d'un parcours de santé, d'aires de jeux et d'espaces de pique-nique.",
+        location: {
+            latitude: 45.20818354821631,
+            longitude:  -0.7977853712907725,
+        },
+        images: {
+            cover: "/images/places/plaine-des-sports-la-garosse.jpg",
+            gallery: [
+                "/images/places/plaine-des-sports-la-garosse-gallery-01.webp",
+                "/images/places/plaine-des-sports-la-garosse-gallery-02.webp",
+                "/images/places/plaine-des-sports-la-garosse-gallery-03.jpg",
+                "/images/places/plaine-des-sports-la-garosse-gallery-04.jpeg",
+            ],
+        },
+        environment: {
+            types: ["forest", "prairie", "park"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
+        },
+        accesses: [
+            {
+                name: "Parking de la Garosse",
+                address: "21 Rte de la Garosse, 33250 Saint-Sauveur",
+                details: "Grand parking de la Garosse entre le Centre de Loisirs et la salle des fêtes.",
+
+                parking: {
+                    status: "designated",
+                    address: "21 Rte de la Garosse, 33250 Saint-Sauveur",
+                    latitude: 45.20625311212219,
+                    longitude: -0.7972793951182221,
+                    details: "Grand parking de la Garosse entre le Centre de Loisirs et la salle des fêtes.",
+                },
+            },
+        ],
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-04",
+    },
 
 ];
