@@ -61,7 +61,7 @@ const mockPlace: Place = {
     },
 
     risks: {
-        processionaryCaterpillars: true,
+        processionaryCaterpillars: false,
         farmAnimals: false,
         cyanobacteria: false,
     },
@@ -78,6 +78,14 @@ const placeWithGallery: Place = {
             ...(mockPlace.images?.gallery ?? []),
             "/images/demoPlaces/lac-lacanau-3.jpg",
         ],
+    },
+};
+
+const placeWithCaterpillarsRisk: Place = {
+    ...mockPlace,
+    risks: {
+        ...mockPlace.risks,
+        processionaryCaterpillars: true,
     },
 };
 
@@ -182,7 +190,7 @@ describe("PlaceBottomSheet", () => {
     });
 
     it("affiche les réglementations et les risques identifiés", () => {
-        renderPlaceBottomSheet();
+        renderPlaceBottomSheet(placeWithCaterpillarsRisk);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Agrandir la fiche" })
@@ -191,14 +199,14 @@ describe("PlaceBottomSheet", () => {
         expect(screen.getByText("Chiens attachés")).toBeInTheDocument();
 
         expect(
-            screen.getByText("Chenilles processionnaires")
+            screen.getByText("Risque de chenilles processionnaires")
         ).toBeInTheDocument();
     });
 
     it("appelle onClose lorsque l'utilisateur ferme la fiche", () => {
         const onClose = vi.fn();
 
-        renderPlaceBottomSheet(mockPlace, onClose);
+        renderPlaceBottomSheet(placeWithCaterpillarsRisk, onClose);
 
         fireEvent.click(
             screen.getByRole("button", { name: "Fermer la fiche" })

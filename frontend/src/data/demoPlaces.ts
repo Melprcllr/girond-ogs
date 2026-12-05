@@ -177,7 +177,7 @@ export const demoPlaces: Place[] = [
         },
 
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
@@ -221,7 +221,7 @@ export const demoPlaces: Place[] = [
         },
 
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: null,
         },

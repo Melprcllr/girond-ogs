@@ -98,7 +98,7 @@ function DesignSystemPage() {
         },
 
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },

@@ -108,7 +108,7 @@ const mockPlaces: Place[] = [
             },
         },
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
@@ -240,6 +240,30 @@ describe("PlacesMap", () => {
 
         expect(marker).toHaveAttribute("data-color", "#315C49");
     });
+
+    it("should display a red marker when the place has a processionary caterpillars risk", () => {
+    const placesWithRisk = [
+        {
+            ...mockPlaces[0],
+            risks: {
+                ...mockPlaces[0].risks,
+                processionaryCaterpillars: true,
+            },
+        },
+    ];
+
+    render(
+        <PlacesMap
+            places={placesWithRisk}
+            onPlaceClick={vi.fn()}
+            distance={5}
+        />
+    );
+
+    const marker = screen.getByTestId("map-marker");
+
+    expect(marker).toHaveAttribute("data-color", "#DC2626");
+});
 
     it("should enable scroll wheel zoom on the map", () => {
         render(
