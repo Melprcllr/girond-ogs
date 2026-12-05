@@ -193,7 +193,8 @@ function PlacesMap({
                             ]}
                             icon={createPlaceIcon(
                                 isSelected,
-                                place.risks.cyanobacteria === true
+                                place.risks.cyanobacteria === true ||
+                                place.risks.processionaryCaterpillars === true
                             )}
                             eventHandlers={{
                                 click: () => onPlaceClick(place.id),

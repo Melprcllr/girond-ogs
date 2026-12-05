@@ -94,6 +94,13 @@ export interface PlaceCyanobacteriaReport {
     photos?: string[];
 }
 
+export interface PlaceProcessionaryCaterpillarsReport {
+    level: "suspected" | "reported";
+    date?: string;
+    description?: string;
+    photos?: string[];
+}
+
 export interface Place {
     id: string;
     name: string;
@@ -122,6 +129,8 @@ export interface Place {
     };
 
     cyanobacteriaReport?: PlaceCyanobacteriaReport;
+
+    processionaryCaterpillarsReport?: PlaceProcessionaryCaterpillarsReport;
 
     sources: PlaceSource[];
     lastVerifiedAt: string | null;

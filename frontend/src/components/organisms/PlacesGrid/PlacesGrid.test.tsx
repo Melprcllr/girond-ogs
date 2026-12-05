@@ -41,7 +41,7 @@ const mockPlaces: Place[] = [
         },
 
         risks: {
-            processionaryCaterpillars: true,
+            processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },

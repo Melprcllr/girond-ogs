@@ -41,7 +41,7 @@ const mockPlace: Place = {
     },
 
     risks: {
-        processionaryCaterpillars: true,
+        processionaryCaterpillars: false,
         farmAnimals: false,
         cyanobacteria: false,
     },
@@ -147,23 +147,31 @@ describe("PlaceCard", () => {
         expect(screen.queryByText("Chiens interdits")).not.toBeInTheDocument();
     });
 
-    it("displays only identified risks", () => {
-        render(
-            <PlaceCard
-                place={mockPlace}
-                isFavorite={false}
-                onToggleFavorite={vi.fn()}
-                onClick={vi.fn()}
-            />
-        );
+it("displays only identified risks", () => {
+    const placeWithCaterpillarsRisk: Place = {
+        ...mockPlace,
+        risks: {
+            ...mockPlace.risks,
+            processionaryCaterpillars: true,
+        },
+    };
 
-        expect(
-            screen.getByText("Chenilles processionnaires")
-        ).toBeInTheDocument();
+    render(
+        <PlaceCard
+            place={placeWithCaterpillarsRisk}
+            isFavorite={false}
+            onToggleFavorite={vi.fn()}
+            onClick={vi.fn()}
+        />
+    );
 
-        expect(screen.queryByText("Animaux d'élevage")).not.toBeInTheDocument();
-        expect(screen.queryByText("Cyanobactéries")).not.toBeInTheDocument();
-    });
+    expect(
+        screen.getByText("Chenilles processionnaires")
+    ).toBeInTheDocument();
+
+    expect(screen.queryByText("Animaux d'élevage")).not.toBeInTheDocument();
+    expect(screen.queryByText("Cyanobactéries")).not.toBeInTheDocument();
+});
 
     it("displays the favorite button with the correct label", () => {
         render(

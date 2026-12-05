@@ -17,6 +17,8 @@ import {
     Images,
     Flag,
     Navigation,
+    Bug,
+    Biohazard,
 } from "lucide-react";
 
 import Button from "../../atoms/Button/Button";
@@ -54,6 +56,9 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         useState<number | null>(null);
 
     const [activeCyanobacteriaPhotoIndex, setActiveCyanobacteriaPhotoIndex] =
+        useState<number | null>(null);
+
+    const [activeCaterpillarsPhotoIndex, setActiveCaterpillarsPhotoIndex] =
         useState<number | null>(null);
 
     const [selectedAccessIndex, setSelectedAccessIndex] =
@@ -134,6 +139,16 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
     const hasCyanobacteriaPhotos = cyanobacteriaPhotos.length > 0;
 
+    // Vérifie si un risque de chenilles processionnaires est actif.
+    const hasCaterpillarsRisk =
+        place.risks.processionaryCaterpillars === true;
+
+    // Photos associées au signalement de chenilles processionnaires.
+    const caterpillarsPhotos =
+        place.processionaryCaterpillarsReport?.photos ?? [];
+
+    const hasCaterpillarsPhotos = caterpillarsPhotos.length > 0;
+
     const openingStatus = place.practicalInformation.hasOpeningHours
         ? getOpeningStatus(place.practicalInformation.openingHours)
         : null;
@@ -163,6 +178,9 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         setSelectedAccessIndex(0);
         setActivePhotoIndex(null);
         setActiveCyanobacteriaPhotoIndex(null);
+        setActiveCaterpillarsPhotoIndex(null);
+        galleryScale.current = 1;
+        touchStartPosition.current = null;
     }, [place.id]);
 
     // Image principale suivie des images de la galerie classique.
@@ -173,6 +191,8 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
     // Navigation dans la galerie des photos de signalement.
     const showPreviousCyanobacteriaPhoto = () => {
+        galleryScale.current = 1;
+
         setActiveCyanobacteriaPhotoIndex((current) =>
             current === null
                 ? 0
@@ -182,6 +202,8 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     };
 
     const showNextCyanobacteriaPhoto = () => {
+        galleryScale.current = 1;
+
         setActiveCyanobacteriaPhotoIndex((current) =>
             current === null
                 ? 0
@@ -189,8 +211,32 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         );
     };
 
+    // Navigation dans la galerie des photos de signalement de chenilles.
+    const showPreviousCaterpillarsPhoto = () => {
+        galleryScale.current = 1;
+
+        setActiveCaterpillarsPhotoIndex((current) =>
+            current === null
+                ? 0
+                : (current - 1 + caterpillarsPhotos.length) %
+                caterpillarsPhotos.length
+        );
+    };
+
+    const showNextCaterpillarsPhoto = () => {
+        galleryScale.current = 1;
+
+        setActiveCaterpillarsPhotoIndex((current) =>
+            current === null
+                ? 0
+                : (current + 1) % caterpillarsPhotos.length
+        );
+    };
+
     // Navigation dans la galerie classique du lieu.
     const showPreviousPhoto = () => {
+        galleryScale.current = 1;
+
         setActivePhotoIndex((current) =>
             current === null
                 ? 0
@@ -200,11 +246,29 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     };
 
     const showNextPhoto = () => {
+        galleryScale.current = 1;
+
         setActivePhotoIndex((current) =>
             current === null
                 ? 0
                 : (current + 1) % galleryImages.length
         );
+    };
+
+    // Ouverture des galeries avec réinitialisation du zoom.
+    const openPlaceGallery = () => {
+        galleryScale.current = 1;
+        setActivePhotoIndex(0);
+    };
+
+    const openCyanobacteriaGallery = () => {
+        galleryScale.current = 1;
+        setActiveCyanobacteriaPhotoIndex(0);
+    };
+
+    const openCaterpillarsGallery = () => {
+        galleryScale.current = 1;
+        setActiveCaterpillarsPhotoIndex(0);
     };
 
     const environmentLabels: Record<PlaceEnvironmentType, string> = {
@@ -238,17 +302,12 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         },
     ].filter(({ key }) =>
         place.environment.features[
-        key as keyof Place["environment"]["features"]
+            key as keyof Place["environment"]["features"]
         ] === true
     );
 
-    // Les cyanobactéries sont affichées dans un bandeau spécifique.
-    // On les retire donc de cette liste de risques classiques.
+    // Les cyanobactéries et les chenilles sont affichées dans des bandeaux spécifiques.
     const identifiedRisks = [
-        {
-            key: "processionaryCaterpillars",
-            label: "Chenilles processionnaires",
-        },
         {
             key: "farmAnimals",
             label: "Animaux d'élevage",
@@ -342,6 +401,9 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                 className={`place-bottom-sheet place-bottom-sheet--${sheetState}${hasCyanobacteriaRisk
                     ? " place-bottom-sheet--cyanobacteria"
                     : ""
+                    }${hasCaterpillarsRisk
+                        ? " place-bottom-sheet--caterpillars"
+                        : ""
                     }`}
                 aria-label={`Fiche du lieu ${place.name}`}
             >
@@ -406,10 +468,39 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                             </p>
                         )}
                     </div>
+
+                    {sheetState === "collapsed" &&
+                        (hasCyanobacteriaRisk || hasCaterpillarsRisk) && (
+                            <div
+                                className="place-bottom-sheet__risk-indicators"
+                                aria-label="Risques signalés sur ce lieu"
+                            >
+                                {hasCaterpillarsRisk && (
+                                    <span
+                                        className="place-bottom-sheet__risk-indicator"
+                                        title="Risque de chenilles processionnaires"
+                                        aria-label="Risque de chenilles processionnaires"
+                                    >
+                                        <Bug size={21} aria-hidden="true" />
+                                    </span>
+                                )}
+
+                                {hasCyanobacteriaRisk && (
+                                    <span
+                                        className="place-bottom-sheet__risk-indicator"
+                                        title="Risque de cyanobactéries"
+                                        aria-label="Risque de cyanobactéries"
+                                    >
+                                        <Biohazard size={21} aria-hidden="true" />
+                                    </span>
+                                )}
+                            </div>
+                        )}
                 </div>
 
-                {/* Bandeau de signalement : visible même lorsque la fiche est réduite. */}
-                {hasCyanobacteriaRisk && (
+                {/* Bandeaux de signalement */}
+
+                {sheetState !== "collapsed" && hasCyanobacteriaRisk && (
                     <div className="place-bottom-sheet__cyanobacteria-alert">
                         <div className="place-bottom-sheet__cyanobacteria-alert-content">
                             <strong>
@@ -455,7 +546,63 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                             {hasCyanobacteriaPhotos && (
                                 <button
                                     type="button"
-                                    onClick={() => setActiveCyanobacteriaPhotoIndex(0)}
+                                    onClick={openCyanobacteriaGallery}
+                                >
+                                    <Images size={16} aria-hidden="true" />
+                                    Voir les photos
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                {sheetState !== "collapsed" && hasCaterpillarsRisk && (
+                    <div className="place-bottom-sheet__caterpillars-alert">
+                        <div className="place-bottom-sheet__caterpillars-alert-content">
+                            <strong>
+                                Risque de chenilles processionnaires
+                            </strong>
+
+                            {place.processionaryCaterpillarsReport?.description && (
+                                <p className="place-bottom-sheet__caterpillars-description">
+                                    {place.processionaryCaterpillarsReport.description}
+                                </p>
+                            )}
+
+                            {place.processionaryCaterpillarsReport?.date && (
+                                <p className="place-bottom-sheet__caterpillars-date">
+                                    Signalement fait le{" "}
+                                    {new Date(
+                                        `${place.processionaryCaterpillarsReport.date}T00:00:00`
+                                    ).toLocaleDateString("fr-FR")}
+                                </p>
+                            )}
+
+                            {place.processionaryCaterpillarsReport?.level === "suspected" && (
+                                <span className="place-bottom-sheet__caterpillars-level">
+                                    Suspicion signalée
+                                </span>
+                            )}
+
+                            {place.processionaryCaterpillarsReport?.level === "reported" && (
+                                <span className="place-bottom-sheet__caterpillars-level">
+                                    Risque signalé
+                                </span>
+                            )}
+                        </div>
+
+                        <div className="place-bottom-sheet__caterpillars-actions">
+                            <button
+                                type="button"
+                                onClick={() => navigate("/alertes#chenilles-processionnaires")}
+                            >
+                                En savoir +
+                            </button>
+
+                            {hasCaterpillarsPhotos && (
+                                <button
+                                    type="button"
+                                    onClick={openCaterpillarsGallery}
                                 >
                                     <Images size={16} aria-hidden="true" />
                                     Voir les photos
@@ -475,7 +622,7 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                             <button
                                 type="button"
                                 className="place-bottom-sheet__gallery-trigger"
-                                onClick={() => setActivePhotoIndex(0)}
+                                onClick={openPlaceGallery}
                             >
                                 <Images size={18} aria-hidden="true" />
                                 <span>
@@ -741,7 +888,7 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                 </div>
             )}
 
-            {/* Galerie indépendante des photos de signalement avec zoom tactile. */}
+            {/* Galerie des photos de signalement de cyanobactéries. */}
             {activeCyanobacteriaPhotoIndex !== null && (
                 <div
                     className="place-gallery"
@@ -814,6 +961,83 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
 
                     <p className="place-gallery__counter">
                         {activeCyanobacteriaPhotoIndex + 1} / {cyanobacteriaPhotos.length}
+                    </p>
+                </div>
+            )}
+
+            {/* Galerie des photos de signalement de chenilles processionnaires. */}
+            {activeCaterpillarsPhotoIndex !== null && (
+                <div
+                    className="place-gallery"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`Photos du signalement de chenilles processionnaires à ${place.name}`}
+                >
+                    <button
+                        type="button"
+                        className="place-gallery__close"
+                        onClick={() => setActiveCaterpillarsPhotoIndex(null)}
+                        aria-label="Fermer la galerie"
+                    >
+                        <X size={26} />
+                    </button>
+
+                    {caterpillarsPhotos.length > 1 && (
+                        <button
+                            type="button"
+                            className="place-gallery__navigation place-gallery__navigation--previous"
+                            onClick={showPreviousCaterpillarsPhoto}
+                            aria-label="Photo précédente"
+                        >
+                            <ChevronLeft size={32} />
+                        </button>
+                    )}
+
+                    <TransformWrapper
+                        key={`caterpillars-photo-${activeCaterpillarsPhotoIndex}`}
+                        initialScale={1}
+                        minScale={1}
+                        maxScale={4}
+                        centerOnInit
+                        doubleClick={{ disabled: true }}
+                        onTransform={(_ref, state) => {
+                            galleryScale.current = state.scale;
+                        }}
+                    >
+                        <TransformComponent
+                            wrapperClass="place-gallery__zoom-wrapper"
+                            contentClass="place-gallery__zoom-content"
+                        >
+                            <img
+                                className="place-gallery__image"
+                                src={caterpillarsPhotos[activeCaterpillarsPhotoIndex]}
+                                alt={`Photo du signalement de chenilles processionnaires à ${place.name} - photo ${activeCaterpillarsPhotoIndex + 1}`}
+                                draggable={false}
+                                onTouchStart={handleGalleryTouchStart}
+                                onTouchEnd={(event) =>
+                                    handleGalleryTouchEnd(
+                                        event,
+                                        showPreviousCaterpillarsPhoto,
+                                        showNextCaterpillarsPhoto
+                                    )
+                                }
+                            />
+                        </TransformComponent>
+                    </TransformWrapper>
+
+                    {caterpillarsPhotos.length > 1 && (
+                        <button
+                            type="button"
+                            className="place-gallery__navigation place-gallery__navigation--next"
+                            onClick={showNextCaterpillarsPhoto}
+                            aria-label="Photo suivante"
+                        >
+                            <ChevronRight size={32} />
+                        </button>
+                    )}
+
+                    <p className="place-gallery__counter">
+                        {activeCaterpillarsPhotoIndex + 1} / {caterpillarsPhotos.length}
                     </p>
                 </div>
             )}
