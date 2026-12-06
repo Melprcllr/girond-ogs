@@ -15,8 +15,11 @@ const mockedSendContactEmail = vi.mocked(sendContactEmail);
 beforeEach(() => {
     vi.clearAllMocks();
 
-    // Par défaut, l'envoi d'e-mail est considéré comme réussi.
-    mockedSendContactEmail.mockResolvedValue(undefined);
+    // Par défaut, les deux envois d'e-mails sont considérés comme réussis.
+    mockedSendContactEmail.mockResolvedValue({
+        notificationEmailId: "email-notification-test",
+        confirmationEmailId: "email-confirmation-test",
+    });
 });
 
 describe("GET /api/health", () => {
