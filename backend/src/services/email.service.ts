@@ -20,7 +20,7 @@ const reportTypeLabels: Record<string, string> = {
     other: "Autre",
 };
 
-// Évite l'injection de HTML dans le contenu des e-mails.
+// Évite l'injection de HTML dans le contenu des e-mails
 const escapeHtml = (value: string): string =>
     value.replace(/[&<>"']/g, (character) => {
         const entities: Record<string, string> = {
@@ -36,7 +36,10 @@ const escapeHtml = (value: string): string =>
 
 export const sendContactEmail = async (
     data: ContactFormData
-): Promise<void> => {
+): Promise<{
+    notificationEmailId: string;
+    confirmationEmailId: string;
+}> => {
     const apiKey = process.env.RESEND_API_KEY;
     const from = process.env.RESEND_FROM_EMAIL;
     const emailMode = process.env.EMAIL_MODE;
@@ -237,4 +240,20 @@ Merci de contribuer à faire vivre Girond'ogs !
             `Échec de l'envoi de la confirmation : ${confirmationResult.error.message}`
         );
     }
+
+
+    const notificationEmailId = adminResult.data?.id;
+const confirmationEmailId = confirmationResult.data?.id;
+
+if (!notificationEmailId || !confirmationEmailId) {
+    throw new Error(
+        "Resend n'a pas retourné les identifiants des deux emails."
+    );
+}
+
+return {
+    notificationEmailId,
+    confirmationEmailId,
+};
+
 };
