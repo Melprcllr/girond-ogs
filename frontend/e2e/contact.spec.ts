@@ -2,6 +2,33 @@
 import { test, expect } from "@playwright/test";
 
 test("un visiteur peut envoyer une demande de contact", async ({ page }) => {
+    // Diagnostic des requêtes réseau
+    page.on("request", (request) => {
+        if (request.url().includes("/api/contact")) {
+            console.log("REQUÊTE API :", request.method(), request.url());
+        }
+    });
+
+    page.on("requestfailed", (request) => {
+        console.log(
+            "REQUÊTE ÉCHOUÉE :",
+            request.url(),
+            request.failure()?.errorText
+        );
+    });
+
+    page.on("response", (response) => {
+        if (response.url().includes("/api/contact")) {
+            console.log("RÉPONSE API :", response.status(), response.url());
+        }
+    });
+
+    page.on("console", (message) => {
+        if (message.type() === "error") {
+            console.log("ERREUR CONSOLE :", message.text());
+        }
+    });
+
     await page.goto("/contact");
 
     // Fermer l'alerte saisonnière si elle apparaît.
