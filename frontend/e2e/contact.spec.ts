@@ -4,6 +4,28 @@ import { test, expect } from "@playwright/test";
 test("un visiteur peut envoyer une demande de contact", async ({ page }) => {
     await page.goto("/contact");
 
+    // Fermer l'alerte saisonnière si elle apparaît.
+    const seasonalAlert = page.getByRole("dialog", {
+        name: "Les précautions actuelles à prendre en Gironde",
+    });
+
+    if (await seasonalAlert.isVisible().catch(() => false)) {
+        await seasonalAlert.getByRole("button", {
+            name: "Fermer la fenêtre",
+        }).click();
+    }
+
+    // Refuser les cookies si la fenêtre de consentement apparaît.
+    const cookieConsent = page.getByRole("dialog", {
+        name: "Respect de votre vie privée",
+    });
+
+    if (await cookieConsent.isVisible().catch(() => false)) {
+        await cookieConsent.getByRole("button", {
+            name: "Tout refuser",
+        }).click();
+    }
+
     await expect(
         page.getByRole("heading", { name: "Contact et signalement" })
     ).toBeVisible();
@@ -29,6 +51,9 @@ test("un visiteur peut envoyer une demande de contact", async ({ page }) => {
     ).toContainText("Votre message a bien été envoyé !");
 
     await expect(
-        page.getByRole("link", { name: "Retour à l'accueil" })
+        page.getByRole("link", {
+            name: "Retour à l'accueil",
+            exact: true,
+        })
     ).toBeVisible();
 });
