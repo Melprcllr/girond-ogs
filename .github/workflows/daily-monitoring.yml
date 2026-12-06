@@ -70,6 +70,22 @@ jobs:
             exit 1
           fi
 
+      - name: Diagnostiquer le POST de contact
+        run: |
+          echo "Test du POST depuis le runner GitHub Actions"
+
+          curl -sS -i \
+            --max-time 20 \
+            -X POST https://api-test.girondogs.fr/api/contact \
+            -H "Origin: https://test.girondogs.fr" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "reason": "question",
+              "firstName": "Test automatisé",
+              "email": "playwright-monitoring@example.com",
+              "message": "Diagnostic quotidien depuis GitHub Actions."
+            }'
+
       - name: Run contact form E2E test
         id: e2e
         continue-on-error: true
@@ -170,8 +186,8 @@ jobs:
           E2E_RESULT: ${{ steps.e2e.outcome || 'not-run' }}
         run: |
           if [ "$SITE_RESULT" != "success" ] || \
-             [ "$API_RESULT" != "success" ] || \
-             [ "$E2E_RESULT" != "success" ]; then
+              [ "$API_RESULT" != "success" ] || \
+              [ "$E2E_RESULT" != "success" ]; then
             echo "At least one monitoring check failed."
             exit 1
           fi
