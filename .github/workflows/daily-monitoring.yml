@@ -1,4 +1,3 @@
-
 name: Daily Girond'ogs monitoring
 
 on:
@@ -72,7 +71,17 @@ jobs:
 
       - name: Diagnostiquer le POST de contact
         run: |
-          echo "Test du POST depuis le runner GitHub Actions"
+          echo "Diagnostic CORS - requête OPTIONS"
+
+          curl -sS -i \
+            --max-time 20 \
+            -X OPTIONS https://api-test.girondogs.fr/api/contact \
+            -H "Origin: https://test.girondogs.fr" \
+            -H "Access-Control-Request-Method: POST" \
+            -H "Access-Control-Request-Headers: content-type"
+
+          echo ""
+          echo "Diagnostic CORS - requête POST"
 
           curl -sS -i \
             --max-time 20 \
@@ -186,8 +195,8 @@ jobs:
           E2E_RESULT: ${{ steps.e2e.outcome || 'not-run' }}
         run: |
           if [ "$SITE_RESULT" != "success" ] || \
-              [ "$API_RESULT" != "success" ] || \
-              [ "$E2E_RESULT" != "success" ]; then
+             [ "$API_RESULT" != "success" ] || \
+             [ "$E2E_RESULT" != "success" ]; then
             echo "At least one monitoring check failed."
             exit 1
           fi
