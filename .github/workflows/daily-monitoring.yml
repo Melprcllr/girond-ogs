@@ -69,7 +69,7 @@ jobs:
             exit 1
           fi
 
-      - name: Diagnostiquer le POST de contact
+      - name: Diagnostiquer le CORS de contact
         run: |
           echo "Diagnostic CORS - requête OPTIONS"
 
@@ -79,21 +79,6 @@ jobs:
             -H "Origin: https://test.girondogs.fr" \
             -H "Access-Control-Request-Method: POST" \
             -H "Access-Control-Request-Headers: content-type"
-
-          echo ""
-          echo "Diagnostic CORS - requête POST"
-
-          curl -sS -i \
-            --max-time 20 \
-            -X POST https://api-test.girondogs.fr/api/contact \
-            -H "Origin: https://test.girondogs.fr" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "reason": "question",
-              "firstName": "Test automatisé",
-              "email": "playwright-monitoring@example.com",
-              "message": "Diagnostic quotidien depuis GitHub Actions."
-            }'
 
       - name: Run contact form E2E test
         id: e2e
