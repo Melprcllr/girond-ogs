@@ -69,16 +69,17 @@ jobs:
             exit 1
           fi
 
-      - name: Diagnostiquer le CORS de contact
+      - name: Diagnostiquer Tiger Protect (POST depuis le runner)
+        continue-on-error: true
         run: |
-          echo "Diagnostic CORS - requête OPTIONS"
-
-          curl -sS -i \
-            --max-time 20 \
-            -X OPTIONS https://api-test.girondogs.fr/api/contact \
+          echo "IP publique du runner :"
+          curl -sS --max-time 10 https://api.ipify.org || true
+          echo
+          echo "---- POST sur l'API de préproduction ----"
+          curl -sS -i --max-time 20 -X POST https://api-test.girondogs.fr/api/contact \
             -H "Origin: https://test.girondogs.fr" \
-            -H "Access-Control-Request-Method: POST" \
-            -H "Access-Control-Request-Headers: content-type"
+            -H "Content-Type: application/json" \
+            -d '{"reason":"question","firstName":"Test","email":"a@example.com","message":"test"}'
 
       - name: Run contact form E2E test
         id: e2e
