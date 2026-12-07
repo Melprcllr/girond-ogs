@@ -1,30 +1,35 @@
-
 import { test, expect } from "@playwright/test";
 
 test("un visiteur peut envoyer une demande de contact", async ({ page }) => {
-    // Diagnostic des requêtes réseau
-page.on("request", (request) => {
-    if (request.url().includes("/api/contact")) {
-        console.log("REQUÊTE API :", {
-            method: request.method(),
-            url: request.url(),
-            headers: request.headers(),
-            body: request.postData(),
-        });
-    }
-});
-
-    page.on("requestfailed", (request) => {
-        console.log(
-            "REQUÊTE ÉCHOUÉE :",
-            request.url(),
-            request.failure()?.errorText
-        );
+    // Diagnostic réseau Playwright
+    page.on("request", (request) => {
+        if (request.url().includes("/api/contact")) {
+            console.log("REQUÊTE PLAYWRIGHT :", {
+                method: request.method(),
+                url: request.url(),
+                headers: request.headers(),
+                body: request.postData(),
+            });
+        }
     });
 
-    page.on("response", (response) => {
+    page.on("response", async (response) => {
         if (response.url().includes("/api/contact")) {
-            console.log("RÉPONSE API :", response.status(), response.url());
+            console.log("RÉPONSE PLAYWRIGHT :", {
+                status: response.status(),
+                url: response.url(),
+                headers: await response.allHeaders(),
+            });
+        }
+    });
+
+    page.on("requestfailed", (request) => {
+        if (request.url().includes("/api/contact")) {
+            console.log("REQUÊTE ÉCHOUÉE :", {
+                method: request.method(),
+                url: request.url(),
+                error: request.failure()?.errorText,
+            });
         }
     });
 
@@ -32,6 +37,58 @@ page.on("request", (request) => {
         if (message.type() === "error") {
             console.log("ERREUR CONSOLE :", message.text());
         }
+    });
+
+    page.on("pageerror", (error) => {
+        console.log("ERREUR JAVASCRIPT :", error.message);
+    });
+
+    // Diagnostic réseau Chromium via Chrome DevTools Protocol
+    const cdp = await page.context().newCDPSession(page);
+
+    await cdp.send("Network.enable");
+
+    cdp.on("Network.requestWillBeSent", (event) => {
+        if (event.request.url.includes("/api/contact")) {
+            console.log("CHROMIUM REQUÊTE :", {
+                method: event.request.method,
+                url: event.request.url,
+                headers: event.request.headers,
+                initiator: event.initiator.type,
+            });
+        }
+    });
+
+    cdp.on("Network.requestWillBeSentExtraInfo", (event) => {
+        console.log("CHROMIUM EN-TÊTES REQUÊTE :", event.headers);
+    });
+
+    cdp.on("Network.responseReceived", (event) => {
+        if (event.response.url.includes("/api/contact")) {
+            console.log("CHROMIUM RÉPONSE :", {
+                status: event.response.status,
+                url: event.response.url,
+                headers: event.response.headers,
+                protocol: event.response.protocol,
+            });
+        }
+    });
+
+    cdp.on("Network.responseReceivedExtraInfo", (event) => {
+        console.log("CHROMIUM EN-TÊTES RÉPONSE :", {
+            statusCode: event.statusCode,
+            headers: event.headers,
+            blockedCookies: event.blockedCookies,
+        });
+    });
+
+    cdp.on("Network.loadingFailed", (event) => {
+        console.log("CHROMIUM ÉCHEC RÉSEAU :", {
+            requestId: event.requestId,
+            errorText: event.errorText,
+            blockedReason: event.blockedReason,
+            corsErrorStatus: event.corsErrorStatus,
+        });
     });
 
     await page.goto("/contact");
@@ -88,4 +145,6 @@ page.on("request", (request) => {
             exact: true,
         })
     ).toBeVisible();
+
+    await cdp.detach();
 });
