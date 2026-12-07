@@ -3,11 +3,16 @@ import { test, expect } from "@playwright/test";
 
 test("un visiteur peut envoyer une demande de contact", async ({ page }) => {
     // Diagnostic des requêtes réseau
-    page.on("request", (request) => {
-        if (request.url().includes("/api/contact")) {
-            console.log("REQUÊTE API :", request.method(), request.url());
-        }
-    });
+page.on("request", (request) => {
+    if (request.url().includes("/api/contact")) {
+        console.log("REQUÊTE API :", {
+            method: request.method(),
+            url: request.url(),
+            headers: request.headers(),
+            body: request.postData(),
+        });
+    }
+});
 
     page.on("requestfailed", (request) => {
         console.log(
