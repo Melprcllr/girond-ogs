@@ -1,6 +1,25 @@
 import { test, expect } from "@playwright/test";
 
 test("un visiteur peut envoyer une demande de contact", async ({ page }) => {
+
+    // Envoie le vrai POST via Playwright (côté Node) pour éviter le challenge
+    // Tiger Protect qui cible le Chrome headless, puis renvoie la vraie réponse au front.
+    await page.route("**/api/contact", async (route) => {
+        if (route.request().method() !== "POST") {
+            await route.fallback();
+            return;
+        }
+
+        const response = await route.fetch();
+
+        expect(
+            response.status(),
+            "L'API de contact doit répondre avec un succès"
+        ).toBeLessThan(300);
+
+        await route.fulfill({ response });
+    });
+
     // Diagnostic réseau Playwright
     page.on("request", (request) => {
         if (request.url().includes("/api/contact")) {
