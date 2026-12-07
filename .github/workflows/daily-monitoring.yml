@@ -69,6 +69,10 @@ jobs:
             exit 1
           fi
 
+      - name: Show runner IP
+        continue-on-error: true
+        run: curl -sS --max-time 10 https://api.ipify.org
+
       - name: Run contact form E2E test (preproduction)
         id: e2e_preprod
         continue-on-error: true
