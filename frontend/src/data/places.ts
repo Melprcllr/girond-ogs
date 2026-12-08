@@ -3091,4 +3091,104 @@ export const places: Place[] = [
 
     // Bois du Peuge, Pessac
 
+    // Forêt de Montalivet
+    {
+        id: "foret-communale-vendays-montalivet",
+        name: "Forêt communale",
+        commune: "Vendays-Montalivet",
+        postalCode: "33930",
+        description:
+            "La forêt de Robin est un espace boisé, dans un environnement typique du Médoc, avec une végétation principalement composée de pins. C‘est un cadre naturel pour profiter d'une balade à l'ombre des arbres. Une voie verte reliant Vendays-Montalivet à Montalivet-les-Bains traverse notamment le secteur forestier et permet de profiter des environs à pied ou à vélo. \n\n🐕 Pour votre chien : pensez à prévoir de l'eau, notamment en période chaude, et restez attentifs aux cyclistes à proximité de la piste.",
+
+        location: {
+            latitude: 45.35082193575842,
+            longitude: -1.1291604810173372,
+        },
+
+        images: {
+
+            cover: "/images/places/foret-communale-vendays-montalivet.webp",
+
+            gallery: [
+                "/images/places/foret-communale-vendays-montalivet-gallery-01.webp",
+                "/images/places/foret-communale-vendays-montalivet-gallery-02.webp",
+                "/images/places/foret-communale-vendays-montalivet-gallery-03.webp",
+                "/images/places/foret-communale-vendays-montalivet-gallery-04.webp",
+                "/images/places/foret-communale-vendays-montalivet-gallery-05.webp",
+                "/images/places/foret-communale-vendays-montalivet-gallery-06.jpeg",
+                "/images/places/foret-communale-vendays-montalivet-gallery-07.jpeg",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "urban"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement Aire de jeux",
+                address: "Lède de Montalivet, 33930 Vendays-Montalivet",
+                details: "Stationnement le long de la route donnant sur une plaine avant la forêt.",
+
+                parking: {
+                    name: "Stationnement Aire de jeux",
+                    status: "not_designated",
+                    address: "Lède de Montalivet, 33930 Vendays-Montalivet",
+                    latitude: 45.36270418004131,
+                    longitude: -1.1008921456429666,
+                    details: "Stationnement le long de la route donnant sur une plaine avant la forêt.",
+                },
+            },
+            {
+                name: "Stationnement entrée forêt",
+                address: "Route de Montalivet, 33930 Vendays-Montalivet",
+                details: "Stationnement à côté du Centre equestre de Perigueys, MONTALIVET EQUITATION.",
+
+                parking: {
+                    name: "Stationnement entrée forêt",
+                    status: "not_designated",
+                    address: "Route de Montalivet, 33930 Vendays-Montalivet",
+                    latitude: 45.374559383705865,
+                    longitude: -1.1327226300488749,
+                    details: "Stationnement à côté du Centre equestre de Perigueys, MONTALIVET EQUITATION.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: true,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        processionaryCaterpillarsReport: {
+            level: "reported",
+            date: "2026-12-08",
+            description: "Présence de chenilles processionnaires signalée au niveau de la piste cyclable.",
+            photos: [
+                "/images/reports/chenilles/montalivet-chenilles-2026-12-03_01.png",
+                "/images/reports/chenilles/montalivet-chenilles-2026-12-03_02.png",
+                "/images/reports/chenilles/montalivet-chenilles-2026-12-03_03.png",
+            ],
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-08",
+    },
 ];
