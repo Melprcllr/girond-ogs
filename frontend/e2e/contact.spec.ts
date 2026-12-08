@@ -176,7 +176,7 @@ test("un visiteur peut envoyer une demande de contact", async ({ page }) => {
 
     await page
         .getByLabel("Adresse e-mail")
-        .fill("playwright-monitoring@example.com");
+        .fill("delivered@resend.dev");
 
     await page
         .getByLabel("Votre message")
