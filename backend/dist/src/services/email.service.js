@@ -15,7 +15,7 @@ const reportTypeLabels = {
     parking: "Stationnement",
     other: "Autre",
 };
-// Évite l'injection de HTML dans le contenu des e-mails.
+// Évite l'injection de HTML dans le contenu des e-mails
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => {
     const entities = {
         "&": "&amp;",
@@ -198,4 +198,13 @@ Merci de contribuer à faire vivre Girond'ogs !
     if (confirmationResult.error) {
         throw new Error(`Échec de l'envoi de la confirmation : ${confirmationResult.error.message}`);
     }
+    const notificationEmailId = adminResult.data?.id;
+    const confirmationEmailId = confirmationResult.data?.id;
+    if (!notificationEmailId || !confirmationEmailId) {
+        throw new Error("Resend n'a pas retourné les identifiants des deux emails.");
+    }
+    return {
+        notificationEmailId,
+        confirmationEmailId,
+    };
 };
