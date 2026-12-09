@@ -89,6 +89,22 @@ function ContactPage() {
                             <ContactForm
                                 onSuccess={() => setIsSubmitted(true)}
                             />
+
+                            <div className="contact-page__email-contact">
+                                <h3>Vous préférez nous écrire directement ?</h3>
+
+                                <p>
+                                    Si vous ne trouvez pas le motif adapté à votre demande, ou si
+                                    vous souhaitez simplement nous contacter par e-mail, vous
+                                    pouvez nous écrire à l'adresse suivante :
+                                </p>
+
+                                <a href="mailto:contact@girondogs.fr">
+                                    contact@girondogs.fr
+                                </a>
+                            </div>
+
+
                         </>
                     )}
                 </section>
