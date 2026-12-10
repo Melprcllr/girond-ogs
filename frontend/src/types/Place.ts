@@ -101,12 +101,18 @@ export interface PlaceProcessionaryCaterpillarsReport {
     photos?: string[];
 }
 
+export interface PlaceSEO {
+    title: string;
+    description: string;
+}
+
 export interface Place {
     id: string;
     name: string;
     commune: string;
     postalCode: string;
     description: string;
+    seo: PlaceSEO;
 
     location: {
         latitude: number;

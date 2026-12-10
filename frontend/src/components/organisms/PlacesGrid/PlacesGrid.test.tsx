@@ -12,6 +12,11 @@ const mockPlaces: Place[] = [
         postalCode: "33680",
         description: "Un espace naturel avec un point d'eau.",
 
+        seo: {
+            title: "Lieu de démonstration | Girond’ogs",
+            description: "Informations sur ce lieu de démonstration pour les promenades avec son chien.",
+        },
+
         location: {
             latitude: 44.988,
             longitude: -1.085,
@@ -55,6 +60,11 @@ const mockPlaces: Place[] = [
         commune: "Le Porge",
         postalCode: "33680",
         description: "Une plage au cœur de la nature.",
+
+        seo: {
+            title: "Lieu de démonstration | Girond’ogs",
+            description: "Informations sur ce lieu de démonstration pour les promenades avec son chien.",
+        },
 
         location: {
             latitude: 44.872,

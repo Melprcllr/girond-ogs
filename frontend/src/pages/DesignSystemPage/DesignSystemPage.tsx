@@ -69,6 +69,12 @@ function DesignSystemPage() {
         description:
             "Un espace naturel agréable avec une forêt ombragée et un point d'eau à proximité.",
 
+        seo: {
+            title: "Lac de Lacanau : balade avec son chien | Girond’ogs",
+            description:
+                "Exemple de fiche de lieu pour présenter les informations pratiques d'une promenade avec son chien.",
+        },
+
         location: {
             latitude: 44.988,
             longitude: -1.085,

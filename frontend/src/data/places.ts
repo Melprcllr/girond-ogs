@@ -13,6 +13,12 @@ TEMPLATE TO COPY WHEN ADDING A NEW LOCATION:
     // Description of the location
     description: "Description du lieu.",
 
+    seo: {
+        title: "Parc du Vigean à Eysines : balade avec son chien | Girond’ogs",
+        description:
+            "Découvrez le parc du Vigean à Eysines pour une promenade avec votre chien. Chemins ombragés, accès et parking : retrouvez les informations pratiques sur Girond’ogs.",
+    },
+
     // GPS COORDINATES
     // Find the coordinates of the main location on Google Maps.
     location: {
@@ -153,7 +159,7 @@ processionaryCaterpillarsReport: {
 // REAL PLACES CATALOGUE
 
 export const places: Place[] = [
-    // Parc du Vigean, Eysines
+// Parc du Vigean, Eysines
     {
         id: "parc-du-vigean",
         name: "Parc du Vigean",
@@ -161,6 +167,12 @@ export const places: Place[] = [
         postalCode: "33320",
         description:
             "Petit parc arboré et paisible, composé de plusieurs chemins de promenade et de zones ombragées.\n",
+
+        seo: {
+            title: "Parc du Vigean à Eysines : balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le parc du Vigean à Eysines pour une promenade avec votre chien. Chemins ombragés, accès et parking : retrouvez les informations pratiques sur Girond’ogs.",
+        },
 
         location: {
             latitude: 44.88759679861753,
@@ -266,7 +278,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-    // Domaine du Pinsan, Eysines
+// Domaine du Pinsan, Eysines
     {
         id: "domaine-du-pinsan",
         name: "Domaine du Pinsan",
@@ -274,6 +286,12 @@ export const places: Place[] = [
         postalCode: "33320",
         description:
             "50 hectares d'espace naturel en plein cœur d'Eysines, dont 22 hectares de boisements. Le domaine offre de nombreux sentiers pédestres traversant les espaces boisés, des pelouses, des aires de pique-nique et des espaces de loisirs.\n\nEntre promenade à l'ombre des arbres et activités sportives, c'est un lieu agréable pour profiter d'un grand espace de verdure en ville. \n\n⚠️ Depuis le 22 janvier 2026, un arrêté municipal de la Ville d’Eysines impose de tenir les chiens en laisse sur l'ensemble du Domaine du Pinsan.\n\n",
+
+        seo: {
+            title: "Domaine du Pinsan à Eysines : balade chien | Girond’ogs",
+            description:
+                "Découvrez le Domaine du Pinsan à Eysines pour une balade avec votre chien. 50 hectares d'espaces naturels, de bois et de chemins, avec plusieurs accès et parkings. Chiens en laisse obligatoire.",
+        },
 
         location: {
             latitude: 44.86991979131604,
@@ -424,7 +442,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Gravière de Saint-Jean-d'Illac
+// Gravière de Saint-Jean-d'Illac
     {
         id: "graviere-saint-jean-d-illac",
         name: "Gravière de Saint-Jean-d'Illac",
@@ -432,10 +450,18 @@ export const places: Place[] = [
         postalCode: "33127",
         description:
             "Un espace en pleine nature agréable pour se promener au milieu des paysages boisés entre la gravière et la Jalle. \n\nLes chemins serpentent à travers la forêt et offrent une belle variété de terrains : larges pistes forestières, sentiers plus étroits, chemins sablonneux et pare-feux. Le parcours présente quelques variations de relief, avec des passages en hauteur qui permettent de prendre du recul et de profiter de jolis points de vue sur la gravière. \n\nIl est possible de faire le tour du plan d'eau, de privilégier les chemins forestiers ou de varier les parcours en alternant entre sous-bois et grands chemins dégagés. Un lieu agréable pour varier les sorties et profiter d'un environnement naturel.",
+
+        seo: {
+            title: "Gravière de Saint-Jean-d'Illac : balade chien | Girond’ogs",
+            description:
+                "Explorez la gravière de Saint-Jean-d'Illac avec votre chien : chemins forestiers, sentiers sablonneux et balade autour du plan d'eau. Retrouvez les accès et parkings sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.822387305352876,
             longitude: -0.7736134532378431,
         },
+
         images: {
             cover: "/images/places/graviere-saint-jean-d-illac.jpg",
             gallery: [
@@ -451,6 +477,7 @@ export const places: Place[] = [
                 "/images/places/graviere-saint-jean-d-illac-gallery-11.jpg",
             ],
         },
+
         environment: {
             types: ["forest", "lake"],
             features: {
@@ -459,6 +486,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking accès forêt",
@@ -487,6 +515,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -496,17 +525,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
         sources: [],
 
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Bois de Tanaïs
+// Bois de Tanaïs
     {
         id: "bois-de-tanais",
         name: "Bois de Tanaïs",
@@ -514,10 +545,18 @@ export const places: Place[] = [
         postalCode: "33290",
         description:
             "Le Bois de Tanaïs offre un bel espace de promenade composé d'une partie aménagée en parc et de nombreux chemins qui se prolongent dans les bois et les espaces environnants. \n\nAvec ses différents itinéraires et ses paysages variés, chacun peut profiter d'une balade à son rythme.\n\nSitué à proximité d'un centre équestre et de plusieurs pâtures, le bois permet également de croiser des chevaux au cours de la promenade. \n\nLe lieu est particulièrement fréquenté le week-end, avec de nombreuses familles et des propriétaires de chiens.",
-        location: {
+
+        seo: {
+            title: "Bois de Tanaïs à Blanquefort : balade chien | Girond’ogs",
+            description:
+                "Envie de promener votre chien à Blanquefort ? Découvrez le Bois de Tanaïs, entre parc aménagé, chemins forestiers et pâtures. Consultez les accès, parkings et points de vigilance sur Girond’ogs.",
+        },
+
+            location: {
             latitude: 44.92933889217298,
             longitude: -0.6560676459570883,
         },
+
         images: {
             cover: "/images/places/bois-de-tanais.jpg",
             gallery: [
@@ -531,6 +570,7 @@ export const places: Place[] = [
                 "/images/places/bois-de-tanais-gallery-08.jpeg",
             ],
         },
+
         environment: {
             types: ["vineyard", "forest", "pond"],
             features: {
@@ -539,6 +579,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking principal Tanaïs",
@@ -565,6 +606,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -574,6 +616,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -584,7 +627,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // La forêt de Migelane, Martillac
+// La forêt de Migelane, Martillac
     {
         id: "foret-de-migelane",
         name: "Foret Départementale de Migelane",
@@ -592,10 +635,18 @@ export const places: Place[] = [
         postalCode: "33650",
         description:
             "La forêt de Migelane est un vaste espace naturel de 268 hectares entre chemins forestiers et clairières, ses différents sentiers traversent des paysages variés. Avec quatre boucles de 1,4km à 6,5km, elle offre plusieurs possibilités de promenades, pour une sortie tranquille ou une balade plus longue avec son chien. Ce cadre naturel permet de profiter d'une balade au calme, entre sous-bois espaces plus ouverts, un des itinéraires mène aussi à une petite gravière.",
-        location: {
+
+        seo: {
+            title: "Forêt de Migelane à Martillac : balade chien | Girond’ogs",
+            description:
+                "Découvrez la forêt départementale de Migelane à Martillac pour une balade avec votre chien. 268 hectares de nature, quatre boucles de 1,4 à 6,5 km et des chemins forestiers. Accès et parking sur Girond’ogs.",
+        },
+
+            location: {
             latitude: 44.700735494262524,
             longitude: -0.5781310342481588,
         },
+
         images: {
             cover: "/images/places/foret-de-migelane.jpg",
             gallery: [
@@ -661,7 +712,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-05",
     },
 
-    // Le Bourgailh, Pessac
+// Le Bourgailh, Pessac
     {
         id: "le-bourgailh",
         name: "Le Bourgailh",
@@ -669,10 +720,18 @@ export const places: Place[] = [
         postalCode: "33600",
         description:
             "La forêt du Bourgailh est un vaste espace naturel de 110 hectares situé à Pessac, qui offre un cadre agréable pour les promenades au cœur de la nature. \nComposée de différents espaces paysagers, elle propose une belle diversité de décors entre chemins forestiers, allées aménagées et zones plus ouvertes. \nIl y a plusieurs chemins permettant de varier les itinéraires. Au fil de la balade, on découvre différents aménagements en bois, des passerelles et plusieurs belvédères qui offrent des points de vue sur la forêt et ses paysages. \nTrès fréquentée par les familles, les promeneurs et les sportifs, notamment le week-end, la forêt du Bourgailh permet de profiter d'une grande diversité d'activités dans un environnement boisé, à proximité de la ville.",
+
+        seo: {
+            title: "Forêt du Bourgailh à Pessac : balade chien | Girond’ogs",
+            description:
+                "Promenez votre chien dans la forêt du Bourgailh à Pessac, un espace naturel de 110 hectares entre chemins boisés, passerelles et belvédères. Retrouvez les accès et parkings. Chiens en laisse.",
+        },
+
         location: {
             latitude: 44.802499053248134,
             longitude: -0.6886524770721357,
         },
+
         images: {
             cover: "/images/places/foret-du-bourgailh.webp",
             gallery: [
@@ -741,6 +800,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -750,6 +810,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -760,7 +821,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Mussonville, Bègles
+// Mussonville, Bègles
     {
         id: "mussonville",
         name: "Mussonville",
@@ -768,10 +829,18 @@ export const places: Place[] = [
         postalCode: "33130",
         description:
             "Le parc de Mussonville est un vaste espace naturel situé à Bègles, facilement accessible en tram. \nIl offre un cadre agréable pour les promenades, entre espaces boisés, plaines et cours d'eau. \nC'est un parc fréquenté, en fonction de l'horaire, on peut y croiser de nombreux congénères. La partie située du côté de l'entrée tram est davantage aménagée et les chiens doivent être attachés. Dans la partie forêt, les chiens sont tolérés détachés toujours en partageant l'espace avec les autres usagers.",
+
+        seo: {
+            title: "Parc de Mussonville à Bègles : balade chien | Girond’ogs",
+            description:
+                "Découvrez le parc de Mussonville à Bègles pour une promenade avec votre chien, entre bois, plaines et cours d'eau. Retrouvez les différents accès et parkings ainsi que les règles concernant la laisse.",
+        },
+
         location: {
             latitude: 44.79305657456625,
             longitude: -0.5603066463739168,
         },
+
         images: {
             cover: "/images/places/mussonville.webp",
             gallery: [
@@ -801,6 +870,7 @@ export const places: Place[] = [
                 "/images/places/mussonville-gallery-24.jpeg",
             ],
         },
+
         environment: {
             types: ["forest", "park"],
             features: {
@@ -809,6 +879,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Stationnement proche tram",
@@ -850,6 +921,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -859,16 +931,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
         sources: [],
+
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Gravières bleues, Arsac
+// Gravières bleues, Arsac
     {
         id: "gravieres-bleues-arsac",
         name: "Gravières bleues",
@@ -876,10 +951,18 @@ export const places: Place[] = [
         postalCode: "33460",
         description:
             "Les Gravières bleues d'Arsac offrent un cadre agréable de divers chemins forestiers, sous-bois et plans d'eau. \n\n Une multitude d'itinéraires permet de varier les promenades, en alternant passages ombragés en forêt et chemins ouverts avec une vue dégagée. Les sentiers sablonneux sont agréables à parcourir et permettent de profiter d'une sortie au calme, au cœur des paysages du Médoc.",
+
+        seo: {
+            title: "Gravières bleues à Arsac : balade chien en Gironde | Girond’ogs",
+            description:
+                "Découvrez les Gravières bleues à Arsac pour une balade avec votre chien. Explorez les chemins forestiers, les sentiers sablonneux et les abords des plans d'eau. Retrouvez les accès et parkings sur Girond’ogs.",
+        },
+
         location: {
             latitude: 45.00585955330243,
             longitude: -0.7051969263276138,
         },
+
         images: {
             cover: "/images/places/gravieres-bleues-arsac.webp",
             gallery: [
@@ -902,6 +985,7 @@ export const places: Place[] = [
                 "/images/places/gravieres-bleues-arsac-gallery-17.jpg",
             ],
         },
+
         environment: {
             types: ["lake", "forest", "vineyard"],
             features: {
@@ -910,6 +994,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Entrée Chemin du Pin",
@@ -938,6 +1023,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -947,6 +1033,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -958,7 +1045,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Les Sources, Cestas
+// Les Sources, Cestas
     {
         id: "les-sources-cestas",
         name: "Les Sources Ferrugineuses",
@@ -966,10 +1053,18 @@ export const places: Place[] = [
         postalCode: "33610",
         description:
             "Les Sources de Cestas proposent un riche environnement boisé : les chemins traversent des sous-bois et longent de petits cours d'eau. \n\nLe secteur permet de profiter d'une balade au calme et à l'ombre des arbres, particulièrement appréciable pendant les journées chaudes. Plusieurs chemins permettent de parcourir les espaces naturels et de prolonger la sortie dans les bois environnants.",
+
+        seo: {
+            title: "Les Sources Ferrugineuses à Cestas : balade chien | Girond’ogs",
+            description:
+                "Envie d'une promenade avec votre chien à Cestas ? Découvrez les Sources Ferrugineuses et leurs chemins ombragés entre sous-bois et petits cours d'eau. Consultez les différents accès et parkings sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.758847463566106,
             longitude: -0.7071085653010255,
         },
+
         images: {
             cover: "/images/places/les-sources-cestas.jpeg",
             gallery: [
@@ -993,6 +1088,7 @@ export const places: Place[] = [
                 "/images/places/les-sources-cestas-gallery-18.jpeg",
             ],
         },
+
         environment: {
             types: ["forest", "prairie"],
             features: {
@@ -1001,6 +1097,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking des Sources",
@@ -1052,16 +1149,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
         sources: [],
+
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Domaine de la Burthe, Floirac
+// Domaine de la Burthe, Floirac
     {
         id: "la-burthe",
         name: "Domaine de la Burthe",
@@ -1069,10 +1169,18 @@ export const places: Place[] = [
         postalCode: "33270",
         description:
             "Le Domaine de la Burthe offre des chemins majoritairement boisées sur les hauteurs de la rive droite. \n\nLe domaine possède plusieurs itinéraires et un parcours santé qui permettent de varier les sorties. C'est un lieu fréquenté par les promeneurs et les sportifs notamment pour les trails. \n\nPrésence d'un centre équestre et de chevaux dans des prés. \n\n 200m D+ et attention les chemins peuvent être glissants et boueux.",
+
+        seo: {
+            title: "Domaine de la Burthe à Floirac : balade chien | Girond’ogs",
+            description:
+                "Découvrez le Domaine de la Burthe à Floirac pour une balade avec votre chien sur les hauteurs de la rive droite. Chemins boisés, parcours vallonnés et présence de chevaux : préparez votre sortie avec les informations pratiques de Girond’ogs.",
+        },
+
         location: {
             latitude: 44.8332229494398,
             longitude: -0.504595704044235,
         },
+
         images: {
             cover: "/images/places/la-burthe.png",
             gallery: [
@@ -1096,6 +1204,7 @@ export const places: Place[] = [
                 "/images/places/la-burthe-gallery-18.webp",
             ],
         },
+
         environment: {
             types: ["forest", "prairie"],
             features: {
@@ -1104,6 +1213,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking installations sportives",
@@ -1119,6 +1229,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -1128,6 +1239,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -1139,7 +1251,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Monsalut, Cestas
+// Monsalut, Cestas
     {
         id: "monsalut",
         name: "Monsalut",
@@ -1147,10 +1259,18 @@ export const places: Place[] = [
         postalCode: "33610",
         description:
             "Le parc de Monsalut est un espace naturel spacieux apprécié pour ses deux étangs et ses chemins de promenade. Les deux étangs amènent une forte activité de pêche, l'espace doit être partagé. Sur ce lieu on trouve des sous-bois ombragés, des étendues vertes et des chemins le long des plans d'eau. \n\nUne boucle permet de faire le tour des étangs entre plaine et forêt, avec la possibilité de prolonger les chemins forestiers environnants en direction des Sources.",
+
+        seo: {
+            title: "Parc de Monsalut à Cestas : balade chien | Girond’ogs",
+            description:
+                "Promenez votre chien au parc de Monsalut à Cestas, entre deux étangs, sous-bois ombragés et chemins forestiers. Découvrez les différents accès et parkings pour organiser votre balade sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.76497522365304,
             longitude: -0.7030696117474455,
         },
+
         images: {
             cover: "/images/places/monsalut.jpg",
             gallery: [
@@ -1166,6 +1286,7 @@ export const places: Place[] = [
                 "/images/places/monsalut-gallery-10.webp",
             ],
         },
+
         environment: {
             types: ["forest", "prairie", "lake"],
             features: {
@@ -1174,12 +1295,12 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Entrée Chemin des Étangs",
                 address: "Chemin de lou Labat, 33610 Cestas",
                 details: "Cette entrée traverse la forêt jusqu'aux gravières.",
-
 
                 parking: {
                     status: "designated",
@@ -1193,7 +1314,6 @@ export const places: Place[] = [
                 name: "Entrée Chemin de Caussat",
                 address: "7 Chemin de Caussat, 33610 Cestas",
                 details: "Stationnement le long de la route, accès forêt avant de rejoindre les gravières.",
-
 
                 parking: {
                     status: "not_designated",
@@ -1217,6 +1337,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -1226,16 +1347,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
         sources: [],
+
         lastVerifiedAt: "2026-11-22",
     },
 
-    // Paloumey, Ludon-Médoc
+// Paloumey, Ludon-Médoc
     {
         id: "paloumey",
         name: "Étang de Paloumey",
@@ -1243,10 +1367,18 @@ export const places: Place[] = [
         postalCode: "33290",
         description:
             "L'étang de Paloumey est une ancienne gravière devenue un espace naturel de promenade et de pêche à Ludon-Médoc. Entouré de bosquets et de végétation, il offre un cadre agréable au bord de l'eau et dans une petite forêt. \n\nLa signalisation sur place indique que les chiens doivent impérativement être attachés et l'accès à l'eau leur est interdit.",
+
+        seo: {
+            title: "Étang de Paloumey à Ludon-Médoc : balade chien | Girond’ogs",
+            description:
+                "Découvrez l'étang de Paloumey à Ludon-Médoc pour une promenade avec votre chien entre plan d'eau et petits espaces boisés. Attention, les chiens doivent être tenus en laisse et l'accès à l'eau leur est interdit. Accès et parkings sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.984275458780544,
             longitude: -0.6251403105983353,
         },
+
         images: {
             cover: "/images/places/paloumey.webp",
             gallery: [
@@ -1278,6 +1410,7 @@ export const places: Place[] = [
                 "/images/places/paloumey-gallery-26.jpeg",
             ],
         },
+
         environment: {
             types: ["vineyard", "forest", "lake", "prairie"],
             features: {
@@ -1286,6 +1419,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Entrée principale de Paloumey",
@@ -1314,6 +1448,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -1323,16 +1458,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
             cyanobacteria: false,
         },
+
         sources: [],
+
         lastVerifiedAt: "2026-11-27",
     },
 
-    // La forêt du Taillan, Le Taillan-Médoc
+// La forêt du Taillan, Le Taillan-Médoc
     {
         id: "foret-du-taillan",
         name: "Forêt du Taillan",
@@ -1340,10 +1478,18 @@ export const places: Place[] = [
         postalCode: "33320",
         description:
             "La forêt du Taillan offre un vaste réseau d'allées permettant de profiter d'une promenade au calme entre petits sentiers et plus larges chemins sabloneux.",
+
+        seo: {
+            title: "Forêt du Taillan au Taillan-Médoc : balade chien | Girond’ogs",
+            description:
+                "À la recherche d'une forêt où promener votre chien près de Bordeaux ? Découvrez la forêt du Taillan et ses nombreux chemins, entre petits sentiers et larges pistes sablonneuses. Retrouvez les différents accès et parkings sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.91547179116187,
             longitude: -0.7017470966410057,
         },
+
         images: {
             cover: "/images/places/foret-du-taillan.webp",
             gallery: [
@@ -1355,6 +1501,7 @@ export const places: Place[] = [
                 "/images/places/foret-du-taillan-gallery-06.png",
             ],
         },
+
         environment: {
             types: ["forest"],
             features: {
@@ -1363,6 +1510,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking chemin de Pradigna",
@@ -1404,6 +1552,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -1413,17 +1562,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
         sources: [],
 
         lastVerifiedAt: "2026-11-28",
     },
 
-    // Plaine des Biges, Saint-Médard-en-Jalles
+// Plaine des Biges, Saint-Médard-en-Jalles
     {
         id: "plaine-des-biges",
         name: "La Plaine des Biges",
@@ -1431,10 +1582,18 @@ export const places: Place[] = [
         postalCode: "33160",
         description:
             "La plaine des Biges est un coin de nature agréable entre espaces ouverts, chemins boisés et abords de la Jalle. Les sentiers permettent de profiter d'une balade dans un environnement verdoyant, avec quelques passages ombragés et une ambiance paisible loin des grands axes. Le secteur se prête aussi bien à une petite sortie qu'à une promenade plus longue en suivant les chemins qui longent le cours d'eau.",
+
+        seo: {
+            title: "Plaine des Biges à Saint-Médard-en-Jalles : balade chien | Girond’ogs",
+            description:
+                "Découvrez la Plaine des Biges à Saint-Médard-en-Jalles pour une balade avec votre chien. Profitez d'un environnement verdoyant entre espaces ouverts, chemins boisés et abords de la Jalle. Accès et parking disponibles sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.887110425164614,
             longitude: -0.7465048812103997,
         },
+
         images: {
             cover: "/images/places/plaine-des-biges.jpg",
             gallery: [
@@ -1462,6 +1621,7 @@ export const places: Place[] = [
                 "/images/places/plaine-des-biges-gallery-22.jpg",
             ],
         },
+
         environment: {
             types: ["forest"],
             features: {
@@ -1470,9 +1630,9 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
-
                 name: "Entrée terrains de sports",
                 address: "Allée Jules Védrines, 33160 Saint-Médard-en-Jalles",
                 details: "Grand parking face aux terrains de sport donnant accès à différents sentiers.",
@@ -1495,17 +1655,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
         sources: [],
 
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Lagune de Berlotte, Saint-Médard-en-Jalles
+// Lagune de Berlotte, Saint-Médard-en-Jalles
     {
         id: "lagune-de-berlotte",
         name: "Lagune de Berlotte",
@@ -1513,10 +1675,18 @@ export const places: Place[] = [
         postalCode: "33160",
         description:
             "La lagune de Berlotte est un petit espace naturel typique des Landes girondines qui offre un cadre paisible au cœur de la nature. \n\nCes longs et larges sentiers forestiers permettent une vue dégagée dans ce lieu peu fréquenté. \n\nAttention à respecter la tranquilité des animaux de ferme.",
+
+        seo: {
+            title: "Lagune de Berlotte à Saint-Médard-en-Jalles : balade chien | Girond’ogs",
+            description:
+                "Explorez la Lagune de Berlotte à Saint-Médard-en-Jalles avec votre chien. Découvrez ses longues allées forestières et son cadre naturel paisible. Des animaux de ferme sont présents à proximité : retrouvez les points de vigilance et l'accès sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.90168281044878,
             longitude: -0.7689815854203713,
         },
+
         images: {
             cover: "/images/places/lagune-de-berlotte.jpeg",
             gallery: [
@@ -1531,6 +1701,7 @@ export const places: Place[] = [
                 "/images/places/lagune-de-berlotte-gallery-09.jpg",
             ],
         },
+
         environment: {
             types: ["forest"],
             features: {
@@ -1539,6 +1710,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Entrée enclos animaux",
@@ -1554,6 +1726,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -1563,17 +1736,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
             cyanobacteria: false,
         },
+
         sources: [],
 
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Parc Floral - La Réserve écologique des Barails, Bordeaux
+// Parc Floral - La Réserve écologique des Barails, Bordeaux
     {
         id: "parc-floral",
         name: "Réserve Écologique des Barails",
@@ -1581,10 +1756,18 @@ export const places: Place[] = [
         postalCode: "33300",
         description:
             "La Réserve écologique des Barails, premier parc naturel et agricole de la Métropole, est issue de la fusion du parc floral et du Bois de Bordeaux. S’étendant au nord du quartier Bordeaux maritime, cette réserve naturelle s'étendant sur 6 000 hectares est un véritable refuge pour la biodiversité. \n\nDans le respect de cet espace naturel préservé les chiens doivent être attachés. \n\nLa réserve se compose d'un bois, de prairies, de zones humides et de plans d'eaux. \n\nOn peut observer des animaux présents dans les espaces d'écopâturage et souvent des vaches au niveau du parking.",
+
+        seo: {
+            title: "Réserve écologique des Barails à Bordeaux : balade chien | Girond’ogs",
+            description:
+                "Découvrez la Réserve écologique des Barails à Bordeaux pour une promenade avec votre chien entre bois, prairies et zones humides. Un espace naturel préservé où les chiens doivent être tenus en laisse. Retrouvez les entrées et parkings sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.90401772082344,
             longitude: -0.5611762138302415,
         },
+
         images: {
             cover: "/images/places/parc-floral.webp",
             gallery: [
@@ -1617,6 +1800,7 @@ export const places: Place[] = [
                 "/images/places/parc-floral-gallery-26.jpeg",
             ],
         },
+
         environment: {
             types: ["forest", "prairie", "natureReserve"],
             features: {
@@ -1625,6 +1809,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Entrée Barail/Floralie",
@@ -1644,7 +1829,6 @@ export const places: Place[] = [
                 address: "Allée du Bois, 33300 Bordeaux",
                 details: "Entrée côté Bois de Bordeaux avant la fusion avec le Parc Floral.",
 
-
                 parking: {
                     status: "designated",
                     address: "Allée du Bois, 33300 Bordeaux",
@@ -1658,7 +1842,6 @@ export const places: Place[] = [
                 address: "Cours Jules Ladoumègue, 33300 Bordeaux",
                 details: "Lors des matchs ou événements au stade l'entrée sud peut être fermée au profit de l'entrée nord.",
 
-
                 parking: {
                     status: "not_designated",
                     address: "Cours Jules Ladoumègue, 33300 Bordeaux",
@@ -1668,6 +1851,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: true,
@@ -1856,16 +2040,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
             cyanobacteria: false,
         },
+
         sources: [],
+
         lastVerifiedAt: "2026-11-23",
     },
 
-    // Domaine de Certes et Graveyron, Audenge
+// Domaine de Certes et Graveyron, Audenge
     {
         id: "domaine-de-certes",
         name: "Domaine de Certes et Graveyron",
@@ -1873,10 +2060,18 @@ export const places: Place[] = [
         postalCode: "33980",
         description:
             "Le Domaine de Certes est un magnifique espace naturel du Bassin d'Arcachon, proposant plusieurs circuits de promenade au milieu des paysages de marais, de prairies humides et de bassins. \n\nLes chemins et les digues sont exposés au soleil et traversent une faune particulièrement riche, notamment de nombreux oiseaux. \n\nPlusieurs itinéraires permettent de profiter du domaine à son rythme, dans un environnement calme et dépaysant. Une belle sortie nature, la signalisation indique que les chiens doivent être attachés, il faut aussi veiller à rester sur les chemins et à ne pas déranger les animaux sauvages.",
+
+        seo: {
+            title: "Domaine de Certes à Audenge : balade chien sur le Bassin | Girond’ogs",
+            description:
+                "Découvrez le Domaine de Certes et Graveyron à Audenge pour une promenade avec votre chien sur le Bassin d'Arcachon. Parcourez les digues, les marais et les paysages naturels du domaine. Chiens en laisse obligatoire : retrouvez les accès et parkings sur Girond’ogs.",
+        },
+
         location: {
             latitude: 44.6926673927193,
             longitude: -1.0219753187686735,
         },
+
         images: {
             cover: "/images/places/domaine-de-certes.webp",
             gallery: [
@@ -1894,6 +2089,7 @@ export const places: Place[] = [
                 "/images/places/domaine-de-certes-gallery-11.jpg",
             ],
         },
+
         environment: {
             types: ["beach", "pond"],
             features: {
@@ -1902,6 +2098,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking au départ du Château de Certes",
@@ -1943,6 +2140,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -1952,6 +2150,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -1963,7 +2162,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Citadelle de Blaye, Blaye
+// Citadelle de Blaye, Blaye
     {
         id: "citadelle-de-blaye",
         name: "Citadelle de Blaye",
@@ -1971,10 +2170,18 @@ export const places: Place[] = [
         postalCode: "33390",
         description:
             "La Citadelle de Blaye offre un cadre original pour une promenade au cœur d'un ensemble historique dominant l'estuaire de la Gironde. On peut flâner dans les ruelles pavées, découvrir les remparts et profiter de beaux panoramas sur l'estuaire et les paysages environnants. La balade permet d'associer découverte du patrimoine et sortie en plein air, avec plusieurs espaces ouverts à parcourir librement. Le site est fréquenté par divers visiteurs et comprend des passages pavés comme une sortie semi-urbaine. \n\nLa Citadelle est accessible toute l'année, 24h/24 pour la promenade sur le site et les remparts.",
+
+        seo: {
+            title: "Citadelle de Blaye : promenade avec son chien en Gironde | Girond’ogs",
+            description:
+                "Envie d'une balade originale avec votre chien en Gironde ? Découvrez la Citadelle de Blaye, ses ruelles pavées, ses remparts et ses panoramas sur l'estuaire. Retrouvez les accès et les informations pratiques pour préparer votre visite sur Girond’ogs.",
+        },
+
         location: {
             latitude: 45.12941491034799,
             longitude: -0.666099145727996,
         },
+
         images: {
             cover: "/images/places/citadelle-de-blaye.jpg",
             gallery: [
@@ -2004,6 +2211,7 @@ export const places: Place[] = [
                 "/images/places/citadelle-de-blaye-gallery-23.jpg",
             ],
         },
+
         environment: {
             types: ["urban", "prairie"],
             features: {
@@ -2012,6 +2220,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Entrée Porte principale",
@@ -2040,6 +2249,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -2049,6 +2259,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -2060,7 +2271,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Bois du Bouscat, Le Bouscat
+// Bois du Bouscat, Le Bouscat
     {
         id: "bois-du-bouscat",
         name: "Bois du Bouscat",
@@ -2068,10 +2279,18 @@ export const places: Place[] = [
         postalCode: "33310",
         description:
             "Espace boisé urbain avec des sentiers aménagés, des sous-bois, une clairière, et quelques installations artistiques. On peut profiter d'une balade à travers le bois, la boucle pédestre autour de l’hippodrome est interdite aux chiens même attachés (post Facebook ville du Bouscat du 21/11/26).",
+
+        seo: {
+            title: "Bois du Bouscat : balade avec son chien au Bouscat | Girond’ogs",
+            description:
+                "Découvrez le Bois du Bouscat pour une promenade avec votre chien. Sentiers boisés, zones ombragées et accès pratiques. Attention, certains secteurs sont interdits aux chiens.",
+        },
+
         location: {
             latitude: 44.87372657077126,
             longitude: -0.6205383084633089,
         },
+
         images: {
             cover: "/images/places/bois-du-bouscat.webp",
             gallery: [
@@ -2098,6 +2317,7 @@ export const places: Place[] = [
                 "/images/places/bois-du-bouscat-gallery-20.webp",
             ],
         },
+
         environment: {
             types: ["park", "forest"],
             features: {
@@ -2106,6 +2326,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Entrée Lyautey",
@@ -2248,16 +2469,19 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
             cyanobacteria: false,
         },
+
         sources: [],
+
         lastVerifiedAt: "2026-11-22",
     },
 
-    // Forêt communale de Canéjan, Canéjan
+// Forêt communale de Canéjan, Canéjan
     {
         id: "foret-communale-de-canejan",
         name: "Forêt communale de Canéjan",
@@ -2265,6 +2489,13 @@ export const places: Place[] = [
         postalCode: "33610",
         description:
             "Au cœur d'un environnement boisé composé de pins et de chênes, la Forêt Communale ou Bois de Canéjan se compose de chemins forestiers de terre et de sable, et de sentiers en sous-bois traversés ou bordés par la rivière de l'Eau Bourde. Plusieurs itinéraires permettent de profiter de belles balades à l'ombre, loin de l'agitation urbaine.",
+
+        seo: {
+            title: "Forêt de Canéjan : balade avec son chien | Girond’ogs",
+            description:
+                "Explorez la forêt communale de Canéjan avec votre chien. Chemins de terre et de sable, sous-bois ombragés et sentiers près de l'Eau Bourde : découvrez les accès.",
+        },
+
         location: {
             latitude: 44.75560299067902,
             longitude: -0.6513948600027837,
@@ -2357,6 +2588,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -2366,6 +2598,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -2377,7 +2610,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Lac Vert, Canéjan
+// Lac Vert, Canéjan
     {
         id: "lac-vert-canejan",
         name: "Le Lac vert",
@@ -2385,10 +2618,18 @@ export const places: Place[] = [
         postalCode: "33610",
         description:
             "Le Lac Vert de Canéjan est un agréable espace de promenade aménagé autour d'un ancien site de carrière. Avec son plan d'eau de 12 hectares et son chemin qui en fait le tour (environ 1,4 km), il offre un cadre paisible pour une balade au bord de l'eau. \n\nAu niveau des berges il faut rester vigilant par rapport à la profondeur du lac.",
+
+        seo: {
+            title: "Lac Vert à Canéjan : promenade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le Lac Vert de Canéjan pour une balade avec votre chien. Un sentier d'environ 1,4 km fait le tour du plan d'eau. Retrouvez les accès et parkings.",
+        },
+
         location: {
             latitude: 44.74384302885449,
             longitude: -0.651877467719123,
         },
+
         images: {
             cover: "/images/places/lac-vert-canejan.webp",
             gallery: [
@@ -2413,6 +2654,7 @@ export const places: Place[] = [
                 "/images/places/lac-vert-canejan-gallery-19.webp",
             ],
         },
+
         environment: {
             types: ["forest", "lake"],
             features: {
@@ -2421,6 +2663,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking du Lac Vert",
@@ -2449,6 +2692,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -2458,6 +2702,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -2469,7 +2714,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Tiquetorte, Moulis-en-Médoc
+// Tiquetorte, Moulis-en-Médoc
     {
         id: "tiquetorte",
         name: "Tiquetorte",
@@ -2477,10 +2722,18 @@ export const places: Place[] = [
         postalCode: "33480",
         description:
             "Situé dans un cadre naturel entre forêt et cours d'eau, le Moulin de Tiquetorte offre 2 itinéraires de balade. Côté moulin, une boucle permet de découvrir les chemins forestiers et les sentiers en sous-bois. De l'autre côté, au départ de l'aire de pique-nique, un chemin longe la Jalle de Tiquetorte pour une promenade au fil de l'eau. Ces deux itinéraires offrent des ambiances différentes pour profiter d'une balade en pleine nature.",
+
+        seo: {
+            title: "Tiquetorte à Moulis-en-Médoc : balade chien | Girond’ogs",
+            description:
+                "Découvrez Tiquetorte avec votre chien : deux itinéraires entre chemins forestiers, sous-bois et bords de la Jalle. Retrouvez les points de départ et parkings.",
+        },
+
         location: {
             latitude: 45.05242344300828,
             longitude: -0.7556048034287505,
         },
+
         images: {
             cover: "/images/places/tiquetorte.webp",
             gallery: [
@@ -2500,6 +2753,7 @@ export const places: Place[] = [
                 "/images/places/tiquetorte-gallery-14.jpeg",
             ],
         },
+
         environment: {
             types: ["forest"],
             features: {
@@ -2508,6 +2762,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking Aire de pique-nique",
@@ -2536,6 +2791,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -2545,6 +2801,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -2556,7 +2813,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-    // Parc de Majolan, Blanquefort 
+// Parc de Majolan, Blanquefort
     {
         id: "majolan",
         name: "Majolan",
@@ -2564,10 +2821,18 @@ export const places: Place[] = [
         postalCode: "33290",
         description:
             "Le parc de Majolan est un magnifique espace de verdure situé à Blanquefort, réputé pour son atmosphère romantique et ses paysages dignes d'un décor de conte de fées. \n\nCe parc paysager s'étend sur une vingtaine d'hectares autour d'un grand lac de 4 hectares. On y découvre de nombreux ponts, des grottes artificielles, des cascades, des fausses ruines et de petits sentiers sinueux qui serpentent au milieu d'une végétation luxuriante. \n\nSes allées ombragées et ses paysages variés en font un lieu agréable pour se promener, profiter du calme et découvrir un patrimoine naturel et historique remarquable.",
+
+        seo: {
+            title: "Parc de Majolan à Blanquefort : balade chien | Girond’ogs",
+            description:
+                "Promenez votre chien au parc de Majolan à Blanquefort, entre allées ombragées, lac, ponts et jardins paysagers. Chiens en laisse : consultez les accès et horaires.",
+        },
+
         location: {
             latitude: 44.89953848841332,
             longitude: -0.6434206779991262,
         },
+
         images: {
             cover: "/images/places/majolan.jpeg",
             gallery: [
@@ -2594,6 +2859,7 @@ export const places: Place[] = [
                 "/images/places/majolan-gallery-20.webp",
             ],
         },
+
         environment: {
             types: ["forest", "park", "prairie"],
             features: {
@@ -2602,6 +2868,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Entrée principale",
@@ -2630,6 +2897,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
             hasOpeningHours: true,
 
@@ -2713,7 +2981,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-29",
     },
 
-    // Mandavit, Gradignan
+// Mandavit, Gradignan
     {
         id: "manadavit",
         name: "Mandavit",
@@ -2721,10 +2989,18 @@ export const places: Place[] = [
         postalCode: "33170",
         description:
             "Le parc de Mandavit est un vaste espace naturel situé à Gradignan, composé de grandes prairies et de zones boisées. \n\nIdéal pour profiter de la nature ou faire une pause au calme, il propose de nombreux chemins à travers les bois et des espaces ouverts. On y trouve également des parcours sportifs et de nombreuses installations de sports et de loisirs.",
+
+        seo: {
+            title: "Parc de Mandavit à Gradignan : balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le parc de Mandavit à Gradignan avec votre chien. Bois, prairies et nombreux chemins permettent de varier les promenades. Plusieurs parkings sont disponibles.",
+        },
+
         location: {
             latitude: 44.76728433547764,
             longitude: -0.6072656126680935,
         },
+
         images: {
             cover: "/images/places/mandavit.webp",
             gallery: [
@@ -2746,6 +3022,7 @@ export const places: Place[] = [
                 "/images/places/mandavit-gallery-15.webp",
             ],
         },
+
         environment: {
             types: ["forest", "park", "prairie"],
             features: {
@@ -2754,6 +3031,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking Tennis de table",
@@ -2834,6 +3112,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -2843,6 +3122,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -2854,7 +3134,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-    // Site naturel du Moron, Prignac-et-Marcamps
+// Site naturel du Moron, Prignac-et-Marcamps
     {
         id: "moron-prignac-et-marcamps",
         name: "Site naturel du Moron",
@@ -2862,10 +3142,18 @@ export const places: Place[] = [
         postalCode: "33710",
         description:
             "Le site naturel du Moron est un magnifique espace naturel de plus de 90 hectares composé de plans d’eau, de marais et de zones boisées. Idéal pour une balade au calme. \n\nLe site dispose de chemins de promenade et d’espaces de pique-nique et également d’un parcours de santé. Une belle escapade pour profiter de la nature et se ressourcer au bord de l’eau !",
+
+        seo: {
+            title: "Site naturel du Moron : balade chien en Gironde | Girond’ogs",
+            description:
+                "Explorez le site naturel du Moron avec votre chien : plans d'eau, marais, bois et chemins de promenade. Chiens en laisse : retrouvez les accès et le parking.",
+        },
+
         location: {
             latitude: 45.041695349063644,
             longitude: -0.49176782741941877,
         },
+
         images: {
             cover: "/images/places/moron-prignac-et-marcamps.jpg",
             gallery: [
@@ -2936,7 +3224,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-    // Forêt de Cadaujac, Cadaujac
+// Forêt de Cadaujac, Cadaujac
     {
         id: "foret-de-cadaujac",
         name: "Forêt de Cadaujac",
@@ -2944,10 +3232,18 @@ export const places: Place[] = [
         postalCode: "33140",
         description:
             "Espace boisé situé à proximité du parc du Château et des bords de Garonne. \nCette forêt offre un cadre naturel agréable pour se promener où plusieurs itinéraires sont possibles. Tout en profitant de l'ombre des arbres et en s'éloignant un peu de l'agitation du centre-ville. \nSes chemins permettent de profiter d'une balade au calme dans un environnement verdoyant, à proximité du fleuve. Un petit coin de nature idéal pour prendre l'air!",
+
+        seo: {
+            title: "Forêt de Cadaujac : promenade avec son chien | Girond’ogs",
+            description:
+                "Découvrez la forêt de Cadaujac pour une balade avec votre chien, entre chemins boisés, espaces naturels et proximité des bords de Garonne. Consultez les accès.",
+        },
+
         location: {
             latitude: 44.750837581233185,
             longitude: -0.5222963817090506,
         },
+
         images: {
             cover: "/images/places/foret-cadaujac.jpg",
             gallery: [
@@ -2967,6 +3263,7 @@ export const places: Place[] = [
                 "/images/places/foret-cadaujac-gallery-14.jpeg",
             ],
         },
+
         environment: {
             types: ["forest", "prairie"],
             features: {
@@ -2975,6 +3272,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking Collège",
@@ -3003,6 +3301,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3012,6 +3311,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -3023,7 +3323,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-    // Parc du Château, Cadaujac
+// Parc du Château, Cadaujac
     {
         id: "parc-du-chateau-cadaujac",
         name: "Parc du Château",
@@ -3031,10 +3331,18 @@ export const places: Place[] = [
         postalCode: "33140",
         description:
             "Le Parc du Château, également appelé parc du Château de Saige, est un espace vert municipal de 11 hectares situé au cœur de la commune. Le parc dispose de nombreux équipements de loisirs, une aire de jeux pour enfants, un citystade, un terrain multisports et un pumptrack. Avec ses espaces ouverts et ses aménagements, c'est un lieu convivial pour une balade, différents accès permettent facilement de rejoindre la forêt toute proche. Plusieurs évènements tout au long de l'année sont organisés dans le parc (animations médiévales, fête forraine). \n\n⚠ Lieu indentifié comme ‘‘sans pin‘‘ car il n'y en a qu'un seul au milieu du parc.",
+
+        seo: {
+            title: "Parc du Château à Cadaujac : balade chien | Girond’ogs",
+            description:
+                "Découvrez le parc du Château à Cadaujac avec votre chien. Espaces ouverts, équipements de loisirs et accès vers la forêt voisine : préparez votre promenade.",
+        },
+
         location: {
             latitude: 44.752953849201724,
             longitude: -0.5289978466184041,
         },
+
         images: {
             cover: "/images/places/parc-du-chateau-cadaujac.jpg",
             gallery: [
@@ -3047,6 +3355,7 @@ export const places: Place[] = [
                 "/images/places/parc-du-chateau-cadaujac-gallery-07.jpeg",
             ],
         },
+
         environment: {
             types: ["park", "forest", "prairie", "urban"],
             features: {
@@ -3055,6 +3364,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking salle des fêtes",
@@ -3096,6 +3406,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3105,6 +3416,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -3116,7 +3428,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-    // La Lac de Bègles, Bègles
+// La Lac de Bègles, Bègles
     {
         id: "lac-begles",
         name: "Le Lac de Bègles",
@@ -3124,10 +3436,18 @@ export const places: Place[] = [
         postalCode: "33130",
         description:
             "Situé au cœur du Delta Vert, entre le parc des Berges et le parc de Mussonville, le lac de Bègles est un espace de loisirs. \n\nCe site de 7 hectares propose une plage de sable, de grandes pelouses, des espaces de pique-nique et des équipements de loisirs. En été, une zone de baignade surveillée est aménagée. C'est aussi un endroit agréable pour se promener et profiter d'un cadre naturel à proximité de la ville. \n\nLa baignade est interdite du 1er septembre 2026 à juin 2027.",
+
+        seo: {
+            title: "Lac de Bègles : promenade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le lac de Bègles avec votre chien, entre plage, pelouses et espaces de promenade. Chiens en laisse et vigilance particulière en cas de risque de cyanobactéries.",
+        },
+
         location: {
             latitude: 44.80414677130046,
             longitude: -0.5381835559176357,
         },
+
         images: {
             cover: "/images/places/lac-begles.png",
             gallery: [
@@ -3147,6 +3467,7 @@ export const places: Place[] = [
                 "/images/places/lac-begles-gallery-18.webp",
             ],
         },
+
         environment: {
             types: ["park", "urban", "beach"],
             features: {
@@ -3155,6 +3476,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking Bègles Plage",
@@ -3170,6 +3492,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3179,6 +3502,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -3199,7 +3523,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-    // Étang des Jaugas et la gravière Bronturon, Avensan
+// Étang des Jaugas et la gravière Bronturon, Avensan
     {
         id: "graviere-bronturon",
         name: "Étang des Jaugas et Gravière Bronturon",
@@ -3207,10 +3531,18 @@ export const places: Place[] = [
         postalCode: "33480",
         description:
             "Ancienne gravière aujourd’hui devenue un joli plan d’eau entouré de verdure, l'Étang des Jaugas offre un cadre paisible pour une balade au bord de l’eau. Un sentier permet d'en faire le tour sur environ 1,3 km, avec des possibilités de rejoindre les autres étangs d’Avensan. \n\nLe site est également apprécié pour la pêche.",
+
+        seo: {
+            title: "Étang des Jaugas à Avensan : balade chien | Girond’ogs",
+            description:
+                "Découvrez l'étang des Jaugas et la gravière Bronturon à Avensan. Un sentier d'environ 1,3 km longe le plan d'eau pour une promenade avec votre chien.",
+        },
+
         location: {
             latitude: 45.04504529537905,
             longitude: -0.7341333177829662,
         },
+
         images: {
             cover: "/images/places/graviere-bronturon.webp",
             gallery: [
@@ -3230,6 +3562,7 @@ export const places: Place[] = [
                 "/images/places/graviere-bronturon-gallery-14.webp",
             ],
         },
+
         environment: {
             types: ["forest", "lake"],
             features: {
@@ -3238,6 +3571,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking Gravière Bronturon",
@@ -3253,6 +3587,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3262,6 +3597,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -3273,7 +3609,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Le skate-park, le Pian-Médoc 
+// Le skate-park, le Pian-Médoc
     {
         id: "skate-park-pian-medoc",
         name: "Forêt du Parc naturel communal du Pian-Médoc",
@@ -3281,10 +3617,18 @@ export const places: Place[] = [
         postalCode: "33290",
         description:
             "Un espace naturel composé de larges pare-feux offrant de belles allées dégagées pour se promener, ainsi que de zones plus densément boisées pour profiter de l'ombre et du calme de la forêt. \n\nSitué à proximité de l'étang et du skatepark, ce lieu permet de varier les ambiances au fil de la balade.",
+
+        seo: {
+            title: "Forêt du Pian-Médoc : balade avec son chien | Girond’ogs",
+            description:
+                "Explorez la forêt du parc naturel communal du Pian-Médoc avec votre chien. Larges allées dégagées, sentiers boisés et proximité de l'étang : découvrez les accès.",
+        },
+
         location: {
             latitude: 44.97236356008935,
             longitude: -0.6562156158349656,
         },
+
         images: {
             cover: "/images/places/skate-park-pian-medoc.webp",
             gallery: [
@@ -3298,6 +3642,7 @@ export const places: Place[] = [
                 "/images/places/skate-park-pian-medoc-gallery-08.jpg",
             ],
         },
+
         environment: {
             types: ["forest", "pond", "lake", "prairie"],
             features: {
@@ -3306,6 +3651,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking Étang",
@@ -3334,6 +3680,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3343,6 +3690,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -3354,7 +3702,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // La forêt communale de Castelnau, Castelnau-Médoc
+// La forêt communale de Castelnau, Castelnau-Médoc
     {
         id: "foret-communale-castelnau",
         name: "Forêt communale de Castelnau",
@@ -3362,10 +3710,18 @@ export const places: Place[] = [
         postalCode: "33480",
         description:
             "Une belle étendue de forêt médocaine située autour des Écuries de Landriole, au lieu-dit Les Lamberts. Elle offre un cadre naturel et paisible, avec de nombreux chemins forestiers permettant de profiter de longues balades au milieu des bois. Cette forêt est traversée par la Jalle de Castelnau qui est accessible depuis différents chemins. \n\nLe secteur est également fréquenté par des cavaliers.",
+
+        seo: {
+            title: "Forêt de Castelnau-Médoc : balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez la forêt communale de Castelnau-Médoc avec votre chien. Profitez des chemins forestiers et des abords de la Jalle pour une promenade au calme.",
+        },
+
         location: {
             latitude: 45.01764661298546,
             longitude: -0.8293439166191777,
         },
+
         images: {
             cover: "/images/places/foret-communale-castelnau.jpg",
             gallery: [
@@ -3376,6 +3732,7 @@ export const places: Place[] = [
                 "/images/places/foret-communale-castelnau-gallery-05.jpg",
             ],
         },
+
         environment: {
             types: ["forest"],
             features: {
@@ -3384,6 +3741,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Stationnement proche Centre de Castelnau",
@@ -3393,7 +3751,7 @@ export const places: Place[] = [
                 parking: {
                     status: "not_designated",
                     address: "82 rue de Campet, 33480 Castelnau-Médoc",
-                    latitude: 45.025973538194606, 
+                    latitude: 45.025973538194606,
                     longitude: -0.814584559029526,
                     details: "Stationnement dans la rue, puis pour rejoindre la forêt il faut traverser le pont et dépasser les maisons.",
                 },
@@ -3412,6 +3770,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3421,6 +3780,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -3432,7 +3792,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Les Marais de Labarde, Labarde
+// Les Marais de Labarde, Labarde
     {
         id: "marais-de-labarde",
         name: "Marais de Labarde",
@@ -3440,10 +3800,18 @@ export const places: Place[] = [
         postalCode: "33460",
         description:
             "Un joli parcours nature qui alterne entre chemins au cœur des marais, zones boisées et paysages de vignes. La balade permet de découvrir la végétation humide composée de saules, frênes et peupliers, avant de longer les vignobles et de passer à proximité du prestigieux Château Giscours (⚠️ présence de moutons au niveau du château). \n\nUn cadre varié qui mêle nature et patrimoine viticole médocain.",
+
+        seo: {
+            title: "Marais de Labarde : balade avec son chien en Médoc | Girond’ogs",
+            description:
+                "Explorez les marais de Labarde avec votre chien, entre chemins humides, boisements et paysages de vignes. Attention à la présence de moutons près du Château Giscours.",
+        },
+
         location: {
             latitude: 45.01584917175145,
             longitude: -0.6514749796869503,
         },
+
         images: {
             cover: "/images/places/marais-de-labarde.webp",
             gallery: [
@@ -3458,6 +3826,7 @@ export const places: Place[] = [
                 "/images/places/marais-de-labarde-gallery-10.webp",
             ],
         },
+
         environment: {
             types: ["forest", "pond", 'vineyard'],
             features: {
@@ -3466,6 +3835,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking du marais",
@@ -3475,7 +3845,7 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "Chemin du Château, 33460 Labarde",
-                    latitude: 45.02167456232416, 
+                    latitude: 45.02167456232416,
                     longitude: -0.6419389128879086,
                     details: "Parking de terre blanche au départ des sentiers du Marais de Labarde.",
                 },
@@ -3487,12 +3857,13 @@ export const places: Place[] = [
                 parking: {
                     status: "not_designated",
                     address: "Avenue de Ligondras, 33460 Arsac",
-                    latitude: 45.01222537085025, 
+                    latitude: 45.01222537085025,
                     longitude: -0.6795120558282631,
                     details: "Stationnement à côté des vignes Château du Tertre (attention de ne pas gêner le passage des viticulteurs).",
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3502,6 +3873,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -3513,7 +3885,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Les Marais d'Arcins-Soussans, Soussans
+// Les Marais d'Arcins-Soussans, Soussans
     {
         id: "marais-soussans",
         name: "Les Marais d'Arcins-Soussans",
@@ -3521,6 +3893,13 @@ export const places: Place[] = [
         postalCode: "33460",
         description:
             "Un vaste espace naturel préservé au cœur du Médoc, composé de prairies humides, de boisements, et de vignes. \n\nPlusieurs sentiers permettent de découvrir ces paysages variés du Médoc.",
+
+        seo: {
+            title: "Marais d'Arcins-Soussans : balade chien en Médoc | Girond’ogs",
+            description:
+                "Découvrez les marais d'Arcins-Soussans avec votre chien. Prairies humides, boisements et paysages viticoles composent cette promenade nature au cœur du Médoc.",
+        },
+
         location: {
             latitude: 45.069728642016905,
             longitude: -0.7044828063248926,
@@ -3545,6 +3924,7 @@ export const places: Place[] = [
                 "/images/places/marais-soussans-gallery-15.jpeg",
             ],
         },
+
         environment: {
             types: ["forest", "pond", 'vineyard'],
             features: {
@@ -3553,6 +3933,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking pont",
@@ -3562,7 +3943,7 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "Chemin du Grand Soussans, 33460 Soussans",
-                    latitude: 45.065168814630866, 
+                    latitude: 45.065168814630866,
                     longitude: -0.7028414061068008,
                     details: "Stationnement juste avant le pont, proche des vignes (la route pour y accéder est en mauvais état).",
                 },
@@ -3574,12 +3955,13 @@ export const places: Place[] = [
                 parking: {
                     status: "not_designated",
                     address: "Chemin du Marais, 33460 Arcins",
-                    latitude: 45.07546947537928, 
+                    latitude: 45.07546947537928,
                     longitude: -0.7050816115317171,
                     details: "Stationnement à l'intersection de plusieurs chemins à l'entrée du Marais.",
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3589,6 +3971,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -3600,7 +3983,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Parc des deux Jalles, Castelnau-Médoc
+// Parc des deux Jalles, Castelnau-Médoc
     {
         id: "parc-des-deux-jalles-castelnau",
         name: "Parc des deux Jalles",
@@ -3608,6 +3991,13 @@ export const places: Place[] = [
         postalCode: "33480",
         description:
             "Un agréable parc arboré au cœur de Castelnau-de-Médoc, traversé par deux petits cours d’eau, les Jalles. On y trouve des chemins de promenade, des zones ombragées, des passerelles et de beaux espaces de verdure pour profiter d'une balade au calme entre nature et urbain. \n\nLe parc dispose également de nombreux équipements de loisirs : aire de jeux, pumptrack, skatepark, city-stade et tables de pique-nique.",
+
+        seo: {
+            title: "Parc des deux Jalles : balade chien à Castelnau | Girond’ogs",
+            description:
+                "Promenez votre chien au parc des deux Jalles à Castelnau-de-Médoc. Chemins, cours d'eau, passerelles et espaces verts : retrouvez les accès et parkings.",
+        },
+
         location: {
             latitude: 45.02562718891534,
             longitude:  -0.7981729760419807,
@@ -3633,6 +4023,7 @@ export const places: Place[] = [
 
             ],
         },
+
         environment: {
             types: ["park", "prairie", "urban"],
             features: {
@@ -3641,6 +4032,7 @@ export const places: Place[] = [
                 pineTrees: false,
             },
         },
+
         accesses: [
             {
                 name: "Parking de la Mairie",
@@ -3650,7 +4042,7 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "D212, 33480 Castelnau-de-Médoc",
-                    latitude: 45.025692501972046, 
+                    latitude: 45.025692501972046,
                     longitude: -0.797357611374686,
                     details: "Parking face au parc et la Mairie de Castelnau.",
                 },
@@ -3663,7 +4055,7 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "Place de l'Église, 33480 Castelnau-de-Médoc",
-                    latitude: 45.02632451719775, 
+                    latitude: 45.02632451719775,
                     longitude: -0.7988079646406245,
                     details: "Parking de l'Église de Castelnau.",
                 },
@@ -3682,6 +4074,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3691,6 +4084,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -3702,7 +4096,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-05",
     },
 
-    // La Gracieuse, Carcans 
+// La Gracieuse, Carcans
     {
         id: "la-gracieuse-carcans",
         name: "La Gracieuse",
@@ -3710,10 +4104,18 @@ export const places: Place[] = [
         postalCode: "33990",
         description:
             "Une longue balade au cœur de la forêt domaniale de Bombannes, en suivant principalement l'ancienne piste cyclable de la Gracieuse. Ce chemin traverse une vaste pinède et mène jusqu'à la maison forestière, puis à la plage sauvage de la Gracieuse, au bord du lac de Carcans-Hourtin. \n\nUn itinéraire agréable pour profiter du calme de la forêt et terminer la promenade avec un joli point de vue sur le lac.",
+
+        seo: {
+            title: "La Gracieuse à Carcans : balade chien en forêt | Girond’ogs",
+            description:
+                "Découvrez la Gracieuse à Carcans avec votre chien. Une promenade en forêt de pins sur l'ancienne piste cyclable mène jusqu'à une plage sauvage du lac.",
+        },
+
         location: {
             latitude: 45.13009336430455,
             longitude:  -1.1399758858410463,
         },
+
         images: {
             cover: "/images/places/la-gracieuse-carcans.webp",
             gallery: [
@@ -3732,6 +4134,7 @@ export const places: Place[] = [
                 "/images/places/la-gracieuse-carcans-gallery-13.jpg",
             ],
         },
+
         environment: {
             types: ["beach", "lake", "forest"],
             features: {
@@ -3740,6 +4143,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Parking de la Gracieuse",
@@ -3749,12 +4153,13 @@ export const places: Place[] = [
                 parking: {
                     status: "designated",
                     address: "33121, La Gracieuse, 33990 Carcans",
-                    latitude: 45.106857812348665, 
+                    latitude: 45.106857812348665,
                     longitude: -1.1405194863111472,
                     details: "Parking sous les pins tout proche du lac.",
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3764,6 +4169,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -3775,7 +4181,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Forêt communale de Saint-Aubin, Saint-Aubin-de-Médoc
+// Forêt communale de Saint-Aubin, Saint-Aubin-de-Médoc
     {
         id: "foret-communale-saint-aubin",
         name: "Forêt Communale de Saint Aubin",
@@ -3783,10 +4189,18 @@ export const places: Place[] = [
         postalCode: "33160",
         description:
             "Une forêt principalement composée de très larges pare-feux qui offrent de longues allées dégagées pour se promener. Au milieu des pins, de petits sentiers traversants permettent de s'enfoncer dans les sous-bois et de rejoindre les différents pare-feux. On y trouve également quelques petits points d'eau qui viennent agrémenter les balades. \n\nPlusieurs itinéraires sont possibles, permettant de varier les parcours et la durée des promenades.",
+
+        seo: {
+            title: "Forêt de Saint-Aubin-de-Médoc : balade chien | Girond’ogs",
+            description:
+                "Explorez la forêt communale de Saint-Aubin-de-Médoc avec votre chien. Larges pare-feux, sentiers sous les pins et petits points d'eau permettent plusieurs itinéraires.",
+        },
+
         location: {
             latitude: 44.9403431138758,
             longitude:  -0.7763505763135111,
         },
+
         images: {
             cover: "/images/places/foret-communale-saint-aubin.jpg",
             gallery: [
@@ -3797,6 +4211,7 @@ export const places: Place[] = [
                 "/images/places/foret-communale-saint-aubin-gallery-05.webp",
             ],
         },
+
         environment: {
             types: ["forest", "pond"],
             features: {
@@ -3805,6 +4220,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Route de Salaunes",
@@ -3846,6 +4262,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3855,6 +4272,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: false,
@@ -3866,7 +4284,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Sentier de découverte de St-Queyran, Saint-Laurent-Médoc
+// Sentier de découverte de St-Queyran, Saint-Laurent-Médoc
     {
         id: "sentier-decouverte-st-queyran",
         name: "Sentier de découverte de St-Queyran",
@@ -3874,6 +4292,13 @@ export const places: Place[] = [
         postalCode: "33112",
         description:
             "Un joli sentier forestier qui traverse l'ancien domaine de Saint-Queyran, au cœur de la forêt médocaine. La promenade emprunte notamment une ancienne allée de parc bordée de magnifiques massifs de rhododendrons, qui offrent un superbe spectacle au printemps, particulièrement en avril et mai. \n\nUne balade agréable pour profiter du calme des sous-bois, avec la posibilité de longer le cours d'eau La Berle.",
+
+        seo: {
+            title: "Sentier de Saint-Queyran : balade chien en Médoc | Girond’ogs",
+            description:
+                "Découvrez le sentier de Saint-Queyran à Saint-Laurent-Médoc avec votre chien. Sous-bois, ancienne allée bordée de rhododendrons et proximité du cours d'eau La Berle.",
+        },
+
         location: {
             latitude: 45.10156145985819,
             longitude:  -0.8639856757906488,
@@ -3890,6 +4315,7 @@ export const places: Place[] = [
                 "/images/places/sentier-decouverte-st-queyran-gallery-07.png",
             ],
         },
+
         environment: {
             types: ["forest"],
             features: {
@@ -3898,6 +4324,7 @@ export const places: Place[] = [
                 pineTrees: true,
             },
         },
+
         accesses: [
             {
                 name: "Stationnement Sénajou",
@@ -3926,6 +4353,7 @@ export const places: Place[] = [
                 },
             },
         ],
+
         practicalInformation: {
 
             hasOpeningHours: false,
@@ -3935,6 +4363,7 @@ export const places: Place[] = [
                 dogsProhibited: false,
             },
         },
+
         risks: {
             processionaryCaterpillars: false,
             farmAnimals: true,
@@ -3946,7 +4375,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Plaine des Sports la Garosse, Saint-Sauveur (33250)
+// Plaine des Sports la Garosse, Saint-Sauveur (33250)
     {
         id: "plaine-des-sports-la-garosse",
         name: "Plaine des Sports la Garosse",
@@ -3954,6 +4383,13 @@ export const places: Place[] = [
         postalCode: "33250",
         description:
             "Un vaste espace naturel boisé traversé par plusieurs chemins pédestres qui permettent de réaliser différentes boucles de promenade, pour un total d'environ 6 à 7 km selon l'itinéraire choisi. Les sentiers serpentent au milieu des bois et offrent un cadre agréable pour se promener au calme, à l'ombre des arbres. \n\nLe site dispose également d'un parcours de santé, d'aires de jeux et d'espaces de pique-nique.",
+
+        seo: {
+            title: "Plaine des Sports la Garosse : balade chien | Girond’ogs",
+            description:
+                "Découvrez la Plaine des Sports la Garosse à Saint-Sauveur avec votre chien. Plusieurs boucles forestières totalisant 6 à 7 km, avec parcours de santé et espaces de pique-nique.",
+        },
+
         location: {
             latitude: 45.20818354821631,
             longitude:  -0.7977853712907725,
@@ -4010,7 +4446,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-    // Forêt de Montalivet
+// Forêt de Montalivet
     {
         id: "foret-communale-vendays-montalivet",
         name: "Forêt communale",
@@ -4018,6 +4454,12 @@ export const places: Place[] = [
         postalCode: "33930",
         description:
             "La forêt de Robin est un espace boisé, dans un environnement typique du Médoc, avec une végétation principalement composée de pins. C‘est un cadre naturel pour profiter d'une balade à l'ombre des arbres. Une voie verte reliant Vendays-Montalivet à Montalivet-les-Bains traverse notamment le secteur forestier et permet de profiter des environs à pied ou à vélo. \n\n🐕 Pour votre chien : pensez à prévoir de l'eau, notamment en période chaude, et restez attentifs aux cyclistes à proximité de la piste.",
+
+        seo: {
+            title: "Forêt de Robin à Vendays-Montalivet : balade chien | Girond’ogs",
+            description:
+                "Découvrez la forêt de Robin à Vendays-Montalivet avec votre chien. Pins, chemins forestiers et voie verte traversant le secteur. Attention aux chenilles processionnaires signalées.",
+        },
 
         location: {
             latitude: 45.35082193575842,
