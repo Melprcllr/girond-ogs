@@ -8,6 +8,13 @@ import type { Place } from "../types/Place";
  * The coordinates are provisional and should not be used as a reference
  * for distances or the actual location of the sites.
  */
+
+const demoSEO = {
+    title: "Lieu de démonstration | Girond’ogs",
+    description:
+        "Découvrez ce lieu de démonstration et ses informations pratiques pour les promenades avec votre chien.",
+};
+
 export const demoPlaces: Place[] = [
     {
         id: "lac-lacanau",
@@ -15,6 +22,8 @@ export const demoPlaces: Place[] = [
         commune: "Lacanau",
         postalCode: "33680",
         description: "Un espace naturel avec forêt ombragée et point d'eau.",
+
+        seo: demoSEO,
 
         location: {
             latitude: 44.988,
@@ -60,6 +69,8 @@ export const demoPlaces: Place[] = [
         postalCode: "33680",
         description: "Un environnement naturel entre océan et forêt.",
 
+        seo: demoSEO,
+
         location: {
             latitude: 44.988,
             longitude: -1.085,
@@ -103,6 +114,8 @@ export const demoPlaces: Place[] = [
         commune: "Pauillac",
         postalCode: "33250",
         description: "Un paysage viticole ouvert au cœur du Médoc.",
+
+        seo: demoSEO,
 
         location: {
             latitude: 44.988,
@@ -148,6 +161,8 @@ export const demoPlaces: Place[] = [
         postalCode: "33260",
         description: "Un environnement forestier avec de nombreuses zones ombragées.",
 
+        seo: demoSEO,
+
         location: {
             latitude: 44.988,
             longitude: -1.085,
@@ -191,6 +206,8 @@ export const demoPlaces: Place[] = [
         commune: "Hourtin",
         postalCode: "33990",
         description: "Lieu de démonstration avec un environnement naturel et des espaces boisés.",
+
+        seo: demoSEO,
 
         location: {
             latitude: 45.19,
@@ -236,6 +253,8 @@ export const demoPlaces: Place[] = [
         postalCode: "33000",
         description: "Lieu de démonstration situé dans un environnement urbain et végétalisé.",
 
+        seo: demoSEO,
+
         location: {
             latitude: 44.85,
             longitude: -0.58,
@@ -280,6 +299,8 @@ export const demoPlaces: Place[] = [
         postalCode: "33330",
         description: "Lieu de démonstration au cœur d'un paysage viticole.",
 
+        seo: demoSEO,
+
         location: {
             latitude: 44.89,
             longitude: -0.16,
@@ -322,6 +343,8 @@ export const demoPlaces: Place[] = [
         commune: "Blasimon",
         postalCode: "33540",
         description: "Lieu de démonstration avec des espaces naturels et un point d'eau.",
+
+        seo: demoSEO,
 
         location: {
             latitude: 44.75,

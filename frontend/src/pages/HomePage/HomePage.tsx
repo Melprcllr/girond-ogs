@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 import PlacesMap from "../../components/organisms/PlacesMap/PlacesMap";
 import MapFilterPanel from "../../components/molecules/MapFilterPanel/MapFilterPanel";
@@ -72,9 +73,10 @@ const regulationOptions = [
 ];
 
 function HomePage() {
-    const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(
-        null
-    );
+    const navigate = useNavigate();
+    const { placeId } = useParams<{ placeId: string }>();
+
+    const selectedPlaceId = placeId ?? null;
 
     const [selectedTown, setSelectedTown] = useState<Town | null>(null);
 
@@ -128,7 +130,7 @@ function HomePage() {
     const searchRef = useRef<HTMLDivElement>(null);
 
     const handlePlaceClick = (placeId: string) => {
-        setSelectedPlaceId(placeId);
+        navigate(`/lieux/${placeId}`);
     };
 
     const handleFilterToggle = (filter: FilterType) => {
@@ -169,18 +171,27 @@ function HomePage() {
         };
     }, [activeFilter]);
 
-    const selectedPlace = filteredPlaces.find(
+    const selectedPlace = places.find(
         (place) => place.id === selectedPlaceId
     );
 
     useEffect(() => {
-        if (
-            selectedPlaceId &&
-            !filteredPlaces.some((place) => place.id === selectedPlaceId)
-        ) {
-            setSelectedPlaceId(null);
+        if (!selectedPlaceId) {
+            return;
         }
-    }, [filteredPlaces, selectedPlaceId]);
+
+        const placeExists = places.some(
+            (place) => place.id === selectedPlaceId
+        );
+
+        const placeIsVisible = filteredPlaces.some(
+            (place) => place.id === selectedPlaceId
+        );
+
+        if (!placeExists || !placeIsVisible) {
+            navigate("/");
+        }
+    }, [selectedPlaceId, filteredPlaces, navigate]);
 
     return (
         <main className="home-page">
@@ -195,7 +206,7 @@ function HomePage() {
                         onSelect={(town) => {
                             setSelectedTown(town);
                             setDistance(5);
-                            setSelectedPlaceId(null);
+                            navigate("/");
                             setActiveFilter(null);
                         }}
                         onClear={() => setSelectedTown(null)}
@@ -332,7 +343,7 @@ function HomePage() {
                 {selectedPlace && (
                     <PlaceBottomSheet
                         place={selectedPlace}
-                        onClose={() => setSelectedPlaceId(null)}
+                        onClose={() => navigate("/")}
                     />
                 )}
             </section>
