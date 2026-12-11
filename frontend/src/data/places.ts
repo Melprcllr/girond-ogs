@@ -4552,4 +4552,685 @@ export const places: Place[] = [
 
         lastVerifiedAt: "2026-12-08",
     },
+
+// Forêt de Sadirac
+    {
+        id: "foret-pimpine-sadirac",
+        name: "Forêt de la Pimpine",
+        commune: "Sadirac",
+        postalCode: "33670",
+        description:
+            "Située derrière la Maison du Patrimoine Naturel du Créonnais à Sadirac, cette balade permet de profiter d'un cadre verdoyant et ombragé au cœur de la vallée de la Pimpine. \n\nDes chemins traversent les bois et longent par endroits la rivière La Pimpine, offrant un environnement agréable pour se promener. La piste cyclable Roger Lapébie passe également à proximité et permet de prolonger la sortie.",
+
+        seo: {
+            title: "Forêt alluviale de Sadirac : balade avec son chien en Gironde | Girond’ogs",
+            description:
+                "Découvrez la forêt alluviale de Sadirac, une balade ombragée avec votre chien le long de la Pimpine, près de la piste cyclable Roger Lapébie.",
+        },
+
+        location: {
+            latitude: 44.779685850269836,
+            longitude: -0.4050150292896671,
+        },
+
+        images: {
+            cover: "/images/places/foret-pimpine-sadirac.webp",
+            gallery: [
+                "/images/places/foret-pimpine-sadirac-gallery-01.jpg",
+                "/images/places/foret-pimpine-sadirac-gallery-02.jpg",
+                "/images/places/foret-pimpine-sadirac-gallery-03.webp",
+                "/images/places/foret-pimpine-sadirac-gallery-04.webp",
+                "/images/places/foret-pimpine-sadirac-gallery-05.webp",
+                "/images/places/foret-pimpine-sadirac-gallery-06.jpg",
+                "/images/places/foret-pimpine-sadirac-gallery-07.webp",
+                "/images/places/foret-pimpine-sadirac-gallery-08.webp",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "urban"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking Maison du Patrimoine",
+                address: "23 Route de Créon 33670 Sadirac",
+                details: "Parking devant la Maison du Patrimoine Naturel du Créonnais.",
+
+                parking: {
+                    name: "Parking Maison du Patrimoine",
+                    status: "designated",
+                    address: "23 Route de Créon 33670 Sadirac",
+                    latitude: 44.78093426748676,
+                    longitude: -0.4059420731702655,
+                    details: "Parking devant la Maison du Patrimoine Naturel du Créonnais.",
+                },
+            },
+            {
+                name: "Stationnement côté forêt",
+                address: "13 D115E8, 33670 Sadirac",
+                details: "Stationnement en bord de route de Créon à l'entrée de la forêt de Sadirac.",
+
+                parking: {
+                    name: "Stationnement côté forêt",
+                    status: "designated",
+                    address: "13 D115E8, 33670 Sadirac",
+                    latitude: 44.78117317600825,
+                    longitude: -0.40813745066366797,
+                    details: "Stationnement en bord de route de Créon à l'entrée de la forêt de Sadirac.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-10",
+    },
+
+// Parc de la Mairie, Artigues-près-de-Bordeaux
+    {
+        id: "parc-de-la-mairie-artigues",
+        name: "Parc de la Mairie",
+        commune: "Artigues-près-Bordeaux",
+        postalCode: "33370",
+        description:
+            "Le parc de la Mairie est un vaste espace vert situé à Artigues-près-Bordeaux, avec ses grandes pelouses, ses allées arborées et ses espaces boisés, il offre un cadre agréable entre nature et ville. Le parc abrite également un petit étang de pêche, traversé par le ruisseau du Desclaux, ainsi que de beaux arbres anciens. Plusieurs cheminements permettent de se promener et de profiter des différents espaces du parc.",
+
+        seo: {
+            title: "Parc de la Mairie à Artigues : balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le parc de la Mairie à Artigues-près-Bordeaux : un grand espace vert avec étang, bois et allées arborées pour une promenade avec votre chien.",
+        },
+
+        location: {
+            latitude: 44.85990455689936,
+            longitude: -0.49505615789841056,
+        },
+
+        images: {
+            cover: "/images/places/parc-de-la-mairie-artigues.jpg",
+            gallery: [
+                "/images/places/parc-de-la-mairie-artigues-gallery-01.jpeg",
+                "/images/places/parc-de-la-mairie-artigues-gallery-02.jpeg",
+                "/images/places/parc-de-la-mairie-artigues-gallery-03.jpg",
+                "/images/places/parc-de-la-mairie-artigues-gallery-04.jpg",
+                "/images/places/parc-de-la-mairie-artigues-gallery-05.jpg",
+                "/images/places/parc-de-la-mairie-artigues-gallery-06.jpeg",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "urban", "park", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking de l'Église",
+                address: "Allée Betailhe 33370 Artigues-près-Bordeaux",
+                details: "Parking au niveau des Jardins de l'Église Romane et de l'Église Saint-Seurin.",
+
+                parking: {
+                    name: "Parking de l'Église",
+                    status: "designated",
+                    address: "Allée Betailhe 33370 Artigues-près-Bordeaux",
+                    latitude: 44.85894846995998,
+                    longitude: -0.49798785089142644,
+                    details: "Parking au niveau des Jardins de l'Église Romane et de l'Église Saint-Seurin.",
+                },
+            },
+            {
+                name: "Parking espaces scolaires et périscolaires",
+                address: "Allée du Parc 33370 Artigues-près-Bordeaux",
+                details: "Plusieurs parkings au centre des espaces scolaires (Ecole Maternelle de la Plaine, Ecole Elémentaire du Parc) et périscolaires (ALPE, Société de Jeunesse d'Artigues).",
+
+                parking: {
+                    name: "Parking espaces scolaires et périscolaires",
+                    status: "designated",
+                    address: "Allée du Parc 33370 Artigues-près-Bordeaux",
+                    latitude: 44.863686811830455,
+                    longitude: -0.4916396630136301,
+                    details: "Plusieurs parkings au centre des espaces scolaires (Ecole Maternelle de la Plaine, Ecole Elémentaire du Parc) et périscolaires (ALPE, Société de Jeunesse d'Artigues).",
+                },
+            },
+            {
+                name: "Parking Pont du Ruisseau",
+                address: "34-36 Avenue de l'Église Romanec 33370 Artigues-près-Bordeaux",
+                details: "Parking de terre blanche au niveau du Pont au-dessus du ruisseau Desclaux.",
+
+                parking: {
+                    name: "Parking Pont du Ruisseau",
+                    status: "designated",
+                    address: "34-36 Avenue de l'Église Romane 33370 Artigues-près-Bordeaux",
+                    latitude: 44.863309956251285,
+                    longitude: -0.49702956356400135,
+                    details: "Parking de terre blanche au niveau du Pont au-dessus du ruisseau Desclaux.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-10",
+    },
+
+// Bois de Loc Boué, Bouliac
+    {
+        id: "bois-loc-boue",
+        name: "Bois De Loc Boué",
+        commune: "Bouliac",
+        postalCode: "33270",
+        description:
+            "Le bois de Loc Boué est un vaste espace naturel situé à Bouliac, sa forêt très variée offre de nombreux chemins et sentiers à explorer, avec des paysages qui changent au fil de la promenade. \n\nLe terrain est vallonné et certaines portions montent bien ! Au fil des chemins, vous pourrez également apercevoir des prairies où pâturent des vaches ou des chevaux. Plusieurs accès à des points d'eau sont présents dans le secteur. \n\nAprès plusieurs jours de pluie, les chemins peuvent devenir très boueux et glissants.",
+
+        seo: {
+            title: "Bois de Loc Boué à Bouliac : balade avec son chien | Girond’ogs",
+            description:
+                "Explorez le bois de Loc Boué à Bouliac avec votre chien : sentiers forestiers, chemins vallonnés, points d'eau et prairies avec animaux.",
+        },
+
+        location: {
+            latitude: 44.81354694048851,
+            longitude: -0.4949527805552054,
+        },
+
+        images: {
+            cover: "/images/places/bois-loc-boue.webp",
+            gallery: [
+                "/images/places/bois-loc-boue-gallery-01.webp",
+                "/images/places/bois-loc-boue-gallery-02.webp",
+                "/images/places/bois-loc-boue-gallery-03.webp",
+                "/images/places/bois-loc-boue-gallery-04.webp",
+                "/images/places/bois-loc-boue-gallery-05.webp",
+                "/images/places/bois-loc-boue-gallery-06.webp",
+                "/images/places/bois-loc-boue-gallery-07.webp",
+                "/images/places/bois-loc-boue-gallery-08.webp",
+                "/images/places/bois-loc-boue-gallery-09.webp",
+                "/images/places/bois-loc-boue-gallery-10.webp",
+                "/images/places/bois-loc-boue-gallery-11.webp",
+                "/images/places/bois-loc-boue-gallery-12.webp",
+                "/images/places/bois-loc-boue-gallery-13.webp",
+                "/images/places/bois-loc-boue-gallery-14.webp",
+                "/images/places/bois-loc-boue-gallery-15.webp",
+                "/images/places/bois-loc-boue-gallery-16.webp",
+                "/images/places/bois-loc-boue-gallery-17.webp",
+                "/images/places/bois-loc-boue-gallery-18.webp",
+                "/images/places/bois-loc-boue-gallery-19.webp",
+                "/images/places/bois-loc-boue-gallery-20.webp",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement Rue Boris Vian",
+                address: "Rue Boris Vian 33270 Bouliac",
+                details: "Entrée via le pont en bois donnant sur la plaine.",
+
+                parking: {
+                    name: "Stationnement Rue Boris Vian",
+                    status: "designated",
+                    address: "Rue Boris Vian 33270 Bouliac",
+                    latitude: 44.81271699241669,
+                    longitude: -0.49585761081584806,
+                    details: "Rue Boris Vian 33270 Bouliac.",
+                },
+            },
+            {
+                name: "Entrée côté forêt limite Carignan",
+                address: "14 allée du ruisseau 33270 Bouliac",
+                details: "Parking dans le lotissement.",
+
+                parking: {
+                    name: "Entrée côté forêt limite Carignan",
+                    status: "designated",
+                    address: "14 allée du ruisseau 33270 Bouliac",
+                    latitude: 44.822212574557824, 
+                    longitude: -0.48007256545974025,
+                    details: "Parking dans le lotissement.",
+                },
+            },
+            {
+                name: "Parking côté Carignan",
+                address: "11-7 Av. de Cassiopée, 33360 Carignan-de-Bordeaux",
+                details: "Parking à côté du cimetière avec petit passage rejoignant le Parcours de Santé.",
+
+                parking: {
+                    name: "Parking côté Carignan",
+                    status: "designated",
+                    address: "11-7 Av. de Cassiopée, 33360 Carignan-de-Bordeaux",
+                    latitude: 44.82002275923881, 
+                    longitude: -0.47619267949193017,
+                    details: "Parking à côté du cimetière avec petit passage rejoignant le Parcours de Santé.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-10",
+    },
+
+// Lac de la Blanche, Ambarès-la-Grave
+    {
+        id: "lac-de-la-blanche-ambares",
+        name: "Lac de la Blanche",
+        commune: "Ambarès-la-Grave",
+        postalCode: "33440",
+        description:
+            "Le lac de la Blanche est un vaste espace naturel composé de plusieurs étangs entourés de zones boisées et de prairies. C'est un endroit agréable pour profiter d'une balade au bord de l'eau, dans un environnement ouvert où la nature occupe une place importante. \n\n Plusieurs chemins permettent de longer les étangs et de profiter de différents points de vue sur l'eau. Les rives enherbées, les arbres et les espaces de pique-nique offrent plusieurs possibilités pour faire une pause et explorer les environs. \n\nLe lieu est fréquenté par des pêcheurs, des promeneurs, des joggeurs et des cyclistes.",
+
+        seo: {
+            title: "Lac de la Blanche à Ambarès : balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le lac de la Blanche à Ambarès-et-Lagrave : une balade avec votre chien entre étangs, chemins boisés et espaces naturels près de Bordeaux.",
+        },
+
+        location: {
+            latitude: 44.943052357420164,
+            longitude: -0.5143187402626367,
+        },
+
+        images: {
+            cover: "/images/places/lac-de-la-blanche-ambares.jpg",
+            gallery: [
+                "/images/places/lac-de-la-blanche-ambares-gallery-01.jpg",
+                "/images/places/lac-de-la-blanche-ambares-gallery-02.jpg",
+                "/images/places/lac-de-la-blanche-ambares-gallery-03.jpg",
+                "/images/places/lac-de-la-blanche-ambares-gallery-04.jpg",
+                "/images/places/lac-de-la-blanche-ambares-gallery-05.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-06.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-07.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-08.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-09.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-10.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-11.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-12.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-13.webp",
+                "/images/places/lac-de-la-blanche-ambares-gallery-14.jpg",
+                "/images/places/lac-de-la-blanche-ambares-gallery-15.jpg",
+                "/images/places/lac-de-la-blanche-ambares-gallery-16.jpg",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "prairie", "urban"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement sentier Lac de la Blanche",
+                address: "Chemin de la Palue de la Blanche, 33440 Ambarès-et-Lagrave",
+                details: "Stationnement devant la barrière qui donne sur le sentier pour la boucle du Lac de la Blanche.",
+
+                parking: {
+                    name: "Stationnement sentier Lac de la Blanche",
+                    status: "not_designated",
+                    address: "Chemin de la Palue de la Blanche, 33440 Ambarès-et-Lagrave",
+                    latitude: 44.9428624700071,
+                    longitude: -0.5143564534842427,
+                    details: "Stationnement devant la barrière qui donne sur le sentier pour la boucle du Lac de la Blanche.",
+                },
+            },
+            {
+                name: "Parking au centre du Lac de la Blanche",
+                address: "Chemin de Beaujet, 33440 Ambarès-et-Lagrave",
+                details: "Parking au nord traversant entre les différents plans d'eau.",
+
+                parking: {
+                    name: "Parking au centre du Lac de la Blanche",
+                    status: "designated",
+                    address: "Chemin de Beaujet, 33440 Ambarès-et-Lagrave",
+                    latitude: 44.947578149818646,
+                    longitude: -0.5172970663040882,
+                    details: "Parking au nord traversant entre les différents plans d'eau.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-10",
+    },
+
+
+// La Ceinture Verte, Pompignac
+    {
+        id: "ceinture-verte-pompignac",
+        name: "La Ceinture Verte",
+        commune: "Pompignac",
+        postalCode: "33370",
+        description:
+            "Cette balade permet de profiter des chemins boisés de Pompignac, dans un environnement naturel faisant partie de la Ceinture Verte, un itinéraire qui entoure le village et alterne entre forêt et campagne. \n\nDe nombreux chemins permettent de se promener au milieu de la forêt et de profiter d'un cadre verdoyant, à proximité du parc de Cadouin (Attention celui-ci, avec son aire de jeux et ses espaces aménagés, est interdit aux chiens).",
+
+        seo: {
+            title: "Forêt de Pompignac appelée La Ceinture Verte / La découVerte : balade avec son chien en Gironde | Girond’ogs",
+            description:
+                "Découvrez les chemins boisés de la Ceinture Verte à Pompignac pour une balade avec votre chien, entre forêt et campagne, près de Bordeaux.",
+        },
+
+        location: {
+            latitude: 44.8541656302928,
+            longitude: -0.43712234459922417,
+        },
+
+        images: {
+            cover: "/images/places/ceinture-verte-pompignac.jpg",
+            gallery: [
+                "/images/places/ceinture-verte-pompignac-gallery-01.jpg",
+                "/images/places/ceinture-verte-pompignac-gallery-02.jpg",
+                "/images/places/ceinture-verte-pompignac-gallery-03.jpg",
+                "/images/places/ceinture-verte-pompignac-gallery-04.jpg",
+                "/images/places/ceinture-verte-pompignac-gallery-05.jpg",
+                "/images/places/ceinture-verte-pompignac-gallery-06.jpg",
+                "/images/places/ceinture-verte-pompignac-gallery-07.webp",
+            
+            ],
+        },
+
+        environment: {
+            types: ["forest", "prairie", "urban"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement côté plaine",
+                address: "Lot. le Parc Saint-Martin, 33370 Pompignac",
+                details: "Stationnement devant un petit sentier au niveau du panneau Parc communal.",
+
+                parking: {
+                    name: "Stationnement côté plaine",
+                    status: "not_designated",
+                    address: "Lot. le Parc Saint-Martin, 33370 Pompignac",
+                    latitude: 44.8541656302928,
+                    longitude: -0.43712234459922417,
+                    details: "Stationnement devant un petit sentier au niveau du panneau Parc communal.",
+                },
+            }
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-11",
+    },
+
+
+// Vignes du Château Pey La Tour Sallboeuf
+    {
+        id: "vignes-chateau-pey-la-tour-sallboeuf",
+        name: "Boucle des vignes du Château Pey La Tour",
+        commune: "Salleboeuf",
+        postalCode: "33370",
+        description:
+            "Cette balade permet de découvrir les paysages viticoles de l'Entre-deux-Mers. Le parcours traverse notamment les vignes du Château Pey La Tour et offre de jolies vues sur les domaines viticoles et la campagne environnante. \n\nLe chemin alterne entre passages au milieu des vignes, petites routes et sentiers boisés, avec quelques portions vallonnées. Une promenade agréable pour changer des balades en forêt et profiter de paysages ouverts.",
+
+        seo: {
+            title: "Balade dans les vignes à Sallebœuf avec son chien | Girond’ogs",
+            description:
+                "Découvrez une balade au départ du cimetière de Sallebœuf, entre les vignes du Château Pey La Tour, chemins boisés et paysages vallonnés.",
+        },
+
+        location: {
+            latitude: 44.84717430378,
+            longitude: -0.39224512814316637,
+        },
+
+        images: {
+            cover: "/images/places/vignes-chateau-pey-la-tour-salleboeuf.jpg",
+            gallery: [
+                "/images/places/vignes-chateau-pey-la-tour-salleboeuf-gallery-01.webp",
+                "/images/places/vignes-chateau-pey-la-tour-salleboeuf-gallery-02.webp",
+                "/images/places/vignes-chateau-pey-la-tour-salleboeuf-gallery-03.jpg",
+                "/images/places/vignes-chateau-pey-la-tour-salleboeuf-gallery-04.jpg",
+        
+            ],
+        },
+
+        environment: {
+            types: ["vineyard", "forest"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking du cimetière",
+                address: "8 Rue des Carbouneires, 33370 Sallebœuf",
+                details: "Parking au niveau du cimetière de Salleboeuf donnant accès aux vignes.",
+
+                parking: {
+                    name: "Parking du cimetière",
+                    status: "designated",
+                    address: "8 Rue des Carbouneires, 33370 Sallebœuf",
+                    latitude: 44.842676990997994,
+                    longitude: -0.39388177955357756,
+                    details: "Parking au niveau du cimetière de Salleboeuf donnant accès aux vignes.",
+                },
+            }
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-11",
+    },
+
+// Étang des Sources, Cénac
+    {
+        id: "etang-des-sources-cenac",
+        name: "Étang des Sources",
+        commune: "Cénac",
+        postalCode: "33360",
+        description:
+            "L'étang des Sources est un joli coin de nature situé à proximité de Cénac et de Latresne, au bord du ruisseau de la Pimpine. Ce long plan d'eau, entouré de végétation, offre un cadre paisible pour une petite balade au calme. \n\nUn chemin permet de profiter des abords de l'étang, le site est également apprécié des pêcheurs et dispose d'espaces pour pique-niquer. \n\nAttention à la faune présente sur l'étang et aux pêcheurs installés sur les berges. La qualité de l'eau n'est pas garantie.",
+
+        seo: {
+            title: "Étang des Sources à Cénac : balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez l'étang des Sources à Cénac, un coin de nature paisible pour une balade avec votre chien entre eau, végétation et faune locale.",
+        },
+
+        location: {
+            latitude: 44.785033601612646,
+            longitude: -0.48105082785818715,
+        },
+
+        images: {
+            cover: "/images/places/etang-des-sources-cenac.webp",
+            gallery: [
+                "/images/places/etang-des-sources-cenac-gallery-01.jpeg",
+                "/images/places/etang-des-sources-cenac-gallery-02.jpeg",
+                "/images/places/etang-des-sources-cenac-gallery-03.jpg",
+                "/images/places/etang-des-sources-cenac-gallery-04.jpeg",
+                "/images/places/etang-des-sources-cenac-gallery-05.webp",
+                "/images/places/etang-des-sources-cenac-gallery-06.webp",
+                "/images/places/etang-des-sources-cenac-gallery-07.webp",
+                "/images/places/etang-des-sources-cenac-gallery-08.webp",
+                "/images/places/etang-des-sources-cenac-gallery-09.webp",
+            ],
+        },
+
+        environment: {
+            types: ["urban", "forest", "pond", "vineyard"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking de l'Étang des Sources",
+                address: "Allée Bernadotte, 33360 Cénac",
+                details: "Parking au départ de l'étang et de la piste cyclable. ⚠️ Hauteur de parking de 2m.",
+
+                parking: {
+                    name: "Parking de l'Étang des Sources",
+                    status: "designated",
+                    address: "Allée Bernadotte, 33360 Cénac",
+                    latitude: 44.785837822033834,
+                    longitude: -0.4777379388594988,
+                    details: "Parking au départ de l'étang et de la piste cyclable. ⚠️ Hauteur de parking de 2m.",
+                },
+            }
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-11",
+    },
+
+// Carignan-de-Bordeaux
+// Cenac piste le long des grottes
+// Parc de l'Ermitage, Lormont
+// La Laurence, Saint-Loubès
+
 ];
