@@ -22,7 +22,9 @@ function SiteNavigation() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const isHomePage = location.pathname === "/";
+    const isHomePage =
+    location.pathname === "/" ||
+    location.pathname.startsWith("/lieux/");
     const showCompactHeader = !isHomePage && isScrolled;
 
     // Affichage du bandeau après 100 px de défilement
