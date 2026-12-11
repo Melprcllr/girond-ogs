@@ -5228,9 +5228,121 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-11",
     },
 
-// Carignan-de-Bordeaux
-// Cenac piste le long des grottes
 // Parc de l'Ermitage, Lormont
-// La Laurence, Saint-Loubès
+    {
+        id: "parc-ermitage-lormont",
+        name: "Parc de l'Ermitage",
+        commune: "Lormont",
+        postalCode: "33310",
+        description:
+            "Le parc de l’Ermitage est un vaste espace naturel situé sur les coteaux de Lormont, offrant de superbes points de vue sur Bordeaux et la Garonne. \n\nLe parc propose un environnement varié mêlant bois, sentiers, prairies, zones humides et grand lac. Ses chemins permettent de profiter de jolis panoramas tout au long du parcours. \n\nLe relief est assez marqué : certains chemins présentent des montées et des passages en pente.",
+
+        seo: {
+            title:
+            "Parc de l’Ermitage à Lormont : balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le parc de l’Ermitage à Lormont avec votre chien : sentiers boisés, lac, nature et magnifiques points de vue sur Bordeaux et la Garonne.",
+        },
+
+        location: {
+            latitude: 44.87237674813685,
+            longitude: -0.5343616142255307,
+        },
+
+        images: {
+            cover: "/images/places/parc-ermitage-lormont.jpeg",
+            gallery: [
+                "/images/places/parc-ermitage-lormont-gallery-01.jpg",
+                "/images/places/parc-ermitage-lormont-gallery-02.webp",
+                "/images/places/parc-ermitage-lormont-gallery-03.jpeg",
+                "/images/places/parc-ermitage-lormont-gallery-04.jpeg",
+                "/images/places/parc-ermitage-lormont-gallery-05.jpg",
+                "/images/places/parc-ermitage-lormont-gallery-06.png",
+                "/images/places/parc-ermitage-lormont-gallery-07.webp",
+                "/images/places/parc-ermitage-lormont-gallery-08.webp",
+                "/images/places/parc-ermitage-lormont-gallery-09.webp",
+                "/images/places/parc-ermitage-lormont-gallery-10.webp",
+                "/images/places/parc-ermitage-lormont-gallery-11.webp",
+                "/images/places/parc-ermitage-lormont-gallery-12.webp",
+                "/images/places/parc-ermitage-lormont-gallery-13.webp",
+                "/images/places/parc-ermitage-lormont-gallery-14.webp",
+            ],
+        },
+
+        environment: {
+            types: ["urban", "forest"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Entrée Impasse",
+                address: "11-1 Impasse de Lescalle, 33310 Lormont",
+                details: "Stationnement au début de l'impasse de Lescalle qui rejoint une entrée du parc via un sentier.",
+
+                parking: {
+                    name: "Entrée Impasse",
+                    status: "not_designated",
+                    address: "11-1 Impasse de Lescalle, 33310 Lormont",
+                    latitude: 44.872160432175725,
+                    longitude: -0.5288653003062141,
+                    details: "Stationnement au début de l'impasse de Lescalle qui rejoint une entrée du parc via un sentier.",
+                },
+            },
+            {
+                name: "Parking Ferme des Iris",
+                address: "7 Rue de la Verdière, 33310 Lormont",
+                details: "Parking au niveau de la Ferme des Iris et des installations sportives.",
+
+                parking: {
+                    name: "Parking Ferme des Iris",
+                    status: "designated",
+                    address: "7 Rue de la Verdière, 33310 Lormont",
+                    latitude: 44.86850775853604,
+                    longitude: -0.5307301274794952,
+                    details: "Parking au niveau de la Ferme des Iris et des installations sportives.",
+                },
+            },
+            {
+                name: "Entrée Buttinière",
+                address: "VF8G+6CQ Lormont",
+                details: "Entrée sentier ‘‘Zzz‘‘ qui rejoint le Parc de l'Ermitage.",
+
+                parking: {
+                    name: "Entrée Buttinière",
+                    status: "not_designated",
+                    address: "VF8G+6CQ Lormont",
+                    latitude: 44.86559039715879,
+                    longitude: -0.5238586277403833,
+                    details: "Entrée sentier ‘‘Zzz‘‘ qui rejoint le Parc de l'Ermitage.",
+                },
+            }
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-11",
+    },
 
 ];
