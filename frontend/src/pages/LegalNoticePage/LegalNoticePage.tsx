@@ -21,7 +21,7 @@ function LegalNoticePage() {
                     <h2>1. Édition du site</h2>
                     <p>
                         Le site Girond'ogs, accessible à l'adresse
-                        https://test.girondogs.fr, est un projet personnel
+                        https://girondogs.fr, est un projet personnel
                         non professionnel, édité à titre gratuit.
                     </p>
                     <p>

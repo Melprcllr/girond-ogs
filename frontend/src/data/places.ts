@@ -1,5 +1,5 @@
 
-import type { Place } from "../types/Place";
+import type { Place } from "../types/Place.js";
 
 /*
 TEMPLATE TO COPY WHEN ADDING A NEW LOCATION:
