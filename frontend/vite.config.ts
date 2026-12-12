@@ -1,85 +1,161 @@
+
 import { defineConfig, configDefaults } from "vitest/config";
+import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { places } from "./src/data/places.js";
 
-export default defineConfig({
-    plugins: [
-        react(),
+const seoFilesPlugin = (
+    siteUrl: string,
+    isStaging: boolean,
+): Plugin => ({
+    name: "girondogs-seo-files",
+    apply: "build",
 
-        VitePWA({
-            registerType: "autoUpdate",
+    generateBundle() {
+        const staticPages = [
+            "/",
+            "/alertes",
+            "/a-propos",
+            "/contact",
+            "/mentions-legales",
+            "/politique-confidentialite",
+            "/faq",
+        ];
 
-            manifest: {
-                id: "/",
-                name: "Girond'ogs",
-                short_name: "Girond'ogs",
-                description:
-                    "Découvre les lieux de promenade accessibles aux chiens en Gironde.",
+        const placePages = places.map(
+            (place) => `/lieux/${encodeURIComponent(place.id)}`,
+        );
 
-                lang: "fr",
-                start_url: "/",
-                scope: "/",
-                display: "standalone",
+        const allPages = [...staticPages, ...placePages];
 
-                background_color: "#F3EFE5",
-                theme_color: "#F3EFE5",
+        const sitemap = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            ...allPages.map(
+                (page) => [
+                    "    <url>",
+                    `        <loc>${siteUrl}${page}</loc>`,
+                    "    </url>",
+                ].join("\n"),
+            ),
+            "</urlset>",
+        ].join("\n") + "\n";
 
-                icons: [
-                    {
-                        src: "/pwa/pwa-192x192.png",
-                        sizes: "192x192",
-                        type: "image/png",
-                    },
-                    {
-                        src: "/pwa/pwa-512x512.png",
-                        sizes: "512x512",
-                        type: "image/png",
-                    },
-                ],
-            },
+        this.emitFile({
+            type: "asset",
+            fileName: "sitemap.xml",
+            source: sitemap,
+        });
 
-            workbox: {
-                globPatterns: [
-                    "**/*.{js,css,html,ico,png,svg,webp,woff2}",
-                ],
+        const robots = isStaging
+            ? [
+                "User-agent: *",
+                "Disallow: /",
+            ].join("\n")
+            : [
+                "User-agent: *",
+                "Allow: /",
+                "",
+                `Sitemap: ${siteUrl}/sitemap.xml`,
+            ].join("\n") + "\n";
 
-                globIgnores: [
-                    "**/images/**",
-                ],
+        this.emitFile({
+            type: "asset",
+            fileName: "robots.txt",
+            source: robots,
+        });
+    },
+});
 
-                runtimeCaching: [
-                    {
-                        urlPattern: ({ request }) =>
-                            request.destination === "image",
+export default defineConfig(({ mode }) => {
+    const isStaging = mode === "staging";
 
-                        handler: "CacheFirst",
+    const siteUrl = isStaging
+        ? "https://test.girondogs.fr"
+        : "https://girondogs.fr";
 
-                        options: {
-                            cacheName: "girondogs-images",
+    return {
+        plugins: [
+            react(),
 
-                            expiration: {
-                                maxEntries: 80,
-                                maxAgeSeconds: 30 * 24 * 60 * 60,
-                            },
+            VitePWA({
+                registerType: "autoUpdate",
 
-                            cacheableResponse: {
-                                statuses: [0, 200],
+                manifest: {
+                    id: "/",
+                    name: "Girond'ogs",
+                    short_name: "Girond'ogs",
+                    description:
+                        "Découvre les lieux de promenade accessibles aux chiens en Gironde.",
+
+                    lang: "fr",
+                    start_url: "/",
+                    scope: "/",
+                    display: "standalone",
+
+                    background_color: "#F3EFE5",
+                    theme_color: "#F3EFE5",
+
+                    icons: [
+                        {
+                            src: "/pwa/pwa-192x192.png",
+                            sizes: "192x192",
+                            type: "image/png",
+                        },
+                        {
+                            src: "/pwa/pwa-512x512.png",
+                            sizes: "512x512",
+                            type: "image/png",
+                        },
+                    ],
+                },
+
+                workbox: {
+                    globPatterns: [
+                        "**/*.{js,css,html,ico,png,svg,webp,woff2}",
+                    ],
+
+                    globIgnores: [
+                        "**/images/**",
+                    ],
+
+                    runtimeCaching: [
+                        {
+                            urlPattern: ({ request }) =>
+                                request.destination === "image",
+
+                            handler: "CacheFirst",
+
+                            options: {
+                                cacheName: "girondogs-images",
+
+                                expiration: {
+                                    maxEntries: 80,
+                                    maxAgeSeconds: 30 * 24 * 60 * 60,
+                                },
+
+                                cacheableResponse: {
+                                    statuses: [0, 200],
+                                },
                             },
                         },
-                    },
-                ],
+                    ],
 
-                cleanupOutdatedCaches: true,
-                clientsClaim: true,
-                skipWaiting: true,
-            },
-        }),
-    ],
+                    cleanupOutdatedCaches: true,
+                    clientsClaim: true,
+                    skipWaiting: true,
+                },
+            }),
 
-    test: {
-        environment: "jsdom",
-        globals: true,
-        setupFiles: "./src/test/setup.ts",
-        exclude: [...configDefaults.exclude, "e2e/**"],
-    },
+            seoFilesPlugin(siteUrl, isStaging),
+        ],
+
+        test: {
+            environment: "jsdom",
+            globals: true,
+            setupFiles: "./src/test/setup.ts",
+            exclude: [...configDefaults.exclude, "e2e/**"],
+        },
+    };
 });
