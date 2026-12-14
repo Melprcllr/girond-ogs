@@ -15,6 +15,7 @@ import PWAInstallPrompt from "./components/organisms/PWAInstallPrompt/PWAInstall
 import FAQPage from "./pages/FAQPage/FAQPage";
 import ScrollToTop from "./utils/ScrollToTop/ScrollToTop";
 import SeasonalAlertModal from "./components/organisms/SeasonalAlertModal/SeasonalAlertModal";
+import BaladesChienGirondePage from "./pages/BaladesChienGirondePage/BaladesChienGirondePage";
 
 function App() {
     return (
@@ -29,6 +30,10 @@ function App() {
                 <Route path="/lieux/:placeId" element={<HomePage />} />
                 <Route path="/alertes" element={<AlertsPage />} />
                 <Route path="/a-propos" element={<AboutPage />} />
+                <Route
+                    path="/balades-chien-gironde"
+                    element={<BaladesChienGirondePage />}
+                />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/design-system" element={<DesignSystemPage />} />
                 <Route path="/mentions-legales" element={<LegalNoticePage />} />

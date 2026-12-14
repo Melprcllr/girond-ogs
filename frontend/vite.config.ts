@@ -17,6 +17,7 @@ const seoFilesPlugin = (
             "/",
             "/alertes",
             "/a-propos",
+            "/balades-chien-gironde",
             "/contact",
             "/mentions-legales",
             "/politique-confidentialite",
