@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import SiteNavigation from "../../components/organisms/SiteNavigation/SiteNavigation";
 import "./AboutPage.scss";
@@ -241,7 +242,30 @@ function AboutPage() {
                     <Link to="/" className="about-community__button">
                         Trouver maintenant la balade idéale
                     </Link>
+                </section>
 
+                {/* Guide des balades en Gironde */}
+                <section className="about-guide">
+                    <span className="about-guide__eyebrow">
+                        POUR ALLER PLUS LOIN
+                    </span>
+
+                    <h2>Envie de nouvelles idées de balades ?</h2>
+
+                    <p>
+                        Forêts, parcs, plans d'eau, espaces naturels…
+                        Découvrez notre guide pour trouver des idées de
+                        promenades avec votre chien en Gironde et préparer
+                        vos prochaines sorties.
+                    </p>
+
+                    <Link
+                        to="/balades-chien-gironde"
+                        className="about-guide__link"
+                    >
+                        Découvrir le guide des balades canines
+                        <span aria-hidden="true">→</span>
+                    </Link>
                 </section>
             </div>
         </main>

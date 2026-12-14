@@ -4982,7 +4982,6 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-10",
     },
 
-
 // La Ceinture Verte, Pompignac
     {
         id: "ceinture-verte-pompignac",
@@ -5065,10 +5064,9 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-11",
     },
 
-
-// Vignes du Château Pey La Tour Sallboeuf
+// Vignes du Château Pey La Tour Salleboeuf
     {
-        id: "vignes-chateau-pey-la-tour-sallboeuf",
+        id: "vignes-chateau-pey-la-tour-salleboeuf",
         name: "Boucle des vignes du Château Pey La Tour",
         commune: "Salleboeuf",
         postalCode: "33370",

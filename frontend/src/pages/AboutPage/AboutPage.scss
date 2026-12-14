@@ -265,6 +265,60 @@
 
 }
 
+
+.about-guide {
+    margin-top: 56px;
+    padding: 38px 32px;
+    border-radius: 22px;
+    background: #e8e4d8;
+    text-align: center;
+
+    &__eyebrow {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: #d98758;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+    }
+
+    h2 {
+        margin: 0 0 16px;
+        color: #315c49;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    p {
+        max-width: 680px;
+        margin: 0 auto;
+        color: #526b5b;
+        line-height: 1.8;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 24px;
+        color: #315c49;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: #d98758;
+        }
+    }
+}
+
+@media (max-width: 520px) {
+    .about-guide {
+        padding: 30px 20px;
+    }
+}
+
+
 /* RESPONSIVE - TABLETTE */
 
 @media (max-width: 800px) {
