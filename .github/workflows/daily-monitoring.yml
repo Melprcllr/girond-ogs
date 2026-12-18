@@ -163,7 +163,7 @@ jobs:
             },
             body: JSON.stringify({
               from: process.env.RESEND_FROM_EMAIL,
-              to: ["melissaparceiller@gmail.com"],
+              to: ["contact@girondogs.fr"],
               subject: `Girond'ogs – Surveillance quotidienne : ${statusLabel}`,
               html,
             }),
