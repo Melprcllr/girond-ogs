@@ -159,7 +159,7 @@ processionaryCaterpillarsReport: {
 // REAL PLACES CATALOGUE
 
 export const places: Place[] = [
-// Parc du Vigean, Eysines
+    // Parc du Vigean, Eysines
     {
         id: "parc-du-vigean",
         name: "Parc du Vigean",
@@ -278,7 +278,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-// Domaine du Pinsan, Eysines
+    // Domaine du Pinsan, Eysines
     {
         id: "domaine-du-pinsan",
         name: "Domaine du Pinsan",
@@ -442,7 +442,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Gravière de Saint-Jean-d'Illac
+    // Gravière de Saint-Jean-d'Illac
     {
         id: "graviere-saint-jean-d-illac",
         name: "Gravière de Saint-Jean-d'Illac",
@@ -537,7 +537,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Bois de Tanaïs
+    // Bois de Tanaïs
     {
         id: "bois-de-tanais",
         name: "Bois de Tanaïs",
@@ -552,7 +552,7 @@ export const places: Place[] = [
                 "Envie de promener votre chien à Blanquefort ? Découvrez le Bois de Tanaïs, entre parc aménagé, chemins forestiers et pâtures. Consultez les accès, parkings et points de vigilance sur Girond’ogs.",
         },
 
-            location: {
+        location: {
             latitude: 44.92933889217298,
             longitude: -0.6560676459570883,
         },
@@ -627,7 +627,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// La forêt de Migelane, Martillac
+    // La forêt de Migelane, Martillac
     {
         id: "foret-de-migelane",
         name: "Foret Départementale de Migelane",
@@ -642,7 +642,7 @@ export const places: Place[] = [
                 "Découvrez la forêt départementale de Migelane à Martillac pour une balade avec votre chien. 268 hectares de nature, quatre boucles de 1,4 à 6,5 km et des chemins forestiers. Accès et parking sur Girond’ogs.",
         },
 
-            location: {
+        location: {
             latitude: 44.700735494262524,
             longitude: -0.5781310342481588,
         },
@@ -712,7 +712,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-05",
     },
 
-// Le Bourgailh, Pessac
+    // Le Bourgailh, Pessac
     {
         id: "le-bourgailh",
         name: "Le Bourgailh",
@@ -821,7 +821,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Mussonville, Bègles
+    // Mussonville, Bègles
     {
         id: "mussonville",
         name: "Mussonville",
@@ -943,7 +943,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Gravières bleues, Arsac
+    // Gravières bleues, Arsac
     {
         id: "gravieres-bleues-arsac",
         name: "Gravières bleues",
@@ -1045,7 +1045,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Les Sources, Cestas
+    // Les Sources, Cestas
     {
         id: "les-sources-cestas",
         name: "Les Sources Ferrugineuses",
@@ -1161,7 +1161,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Domaine de la Burthe, Floirac
+    // Domaine de la Burthe, Floirac
     {
         id: "la-burthe",
         name: "Domaine de la Burthe",
@@ -1251,7 +1251,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Monsalut, Cestas
+    // Monsalut, Cestas
     {
         id: "monsalut",
         name: "Monsalut",
@@ -1359,7 +1359,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-22",
     },
 
-// Paloumey, Ludon-Médoc
+    // Paloumey, Ludon-Médoc
     {
         id: "paloumey",
         name: "Étang de Paloumey",
@@ -1470,7 +1470,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// La forêt du Taillan, Le Taillan-Médoc
+    // La forêt du Taillan, Le Taillan-Médoc
     {
         id: "foret-du-taillan",
         name: "Forêt du Taillan",
@@ -1574,7 +1574,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-28",
     },
 
-// Plaine des Biges, Saint-Médard-en-Jalles
+    // Plaine des Biges, Saint-Médard-en-Jalles
     {
         id: "plaine-des-biges",
         name: "La Plaine des Biges",
@@ -1667,7 +1667,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Lagune de Berlotte, Saint-Médard-en-Jalles
+    // Lagune de Berlotte, Saint-Médard-en-Jalles
     {
         id: "lagune-de-berlotte",
         name: "Lagune de Berlotte",
@@ -1748,7 +1748,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Parc Floral - La Réserve écologique des Barails, Bordeaux
+    // Parc Floral - La Réserve écologique des Barails, Bordeaux
     {
         id: "parc-floral",
         name: "Réserve Écologique des Barails",
@@ -2052,7 +2052,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-23",
     },
 
-// Domaine de Certes et Graveyron, Audenge
+    // Domaine de Certes et Graveyron, Audenge
     {
         id: "domaine-de-certes",
         name: "Domaine de Certes et Graveyron",
@@ -2162,7 +2162,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Citadelle de Blaye, Blaye
+    // Citadelle de Blaye, Blaye
     {
         id: "citadelle-de-blaye",
         name: "Citadelle de Blaye",
@@ -2271,7 +2271,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Bois du Bouscat, Le Bouscat
+    // Bois du Bouscat, Le Bouscat
     {
         id: "bois-du-bouscat",
         name: "Bois du Bouscat",
@@ -2481,7 +2481,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-22",
     },
 
-// Forêt communale de Canéjan, Canéjan
+    // Forêt communale de Canéjan, Canéjan
     {
         id: "foret-communale-de-canejan",
         name: "Forêt communale de Canéjan",
@@ -2610,7 +2610,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Lac Vert, Canéjan
+    // Lac Vert, Canéjan
     {
         id: "lac-vert-canejan",
         name: "Le Lac vert",
@@ -2714,7 +2714,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Tiquetorte, Moulis-en-Médoc
+    // Tiquetorte, Moulis-en-Médoc
     {
         id: "tiquetorte",
         name: "Tiquetorte",
@@ -2813,7 +2813,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-27",
     },
 
-// Parc de Majolan, Blanquefort
+    // Parc de Majolan, Blanquefort
     {
         id: "majolan",
         name: "Majolan",
@@ -2981,7 +2981,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-11-29",
     },
 
-// Mandavit, Gradignan
+    // Mandavit, Gradignan
     {
         id: "manadavit",
         name: "Mandavit",
@@ -3134,7 +3134,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-// Site naturel du Moron, Prignac-et-Marcamps
+    // Site naturel du Moron, Prignac-et-Marcamps
     {
         id: "moron-prignac-et-marcamps",
         name: "Site naturel du Moron",
@@ -3224,7 +3224,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-// Forêt de Cadaujac, Cadaujac
+    // Forêt de Cadaujac, Cadaujac
     {
         id: "foret-de-cadaujac",
         name: "Forêt de Cadaujac",
@@ -3323,7 +3323,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-// Parc du Château, Cadaujac
+    // Parc du Château, Cadaujac
     {
         id: "parc-du-chateau-cadaujac",
         name: "Parc du Château",
@@ -3428,7 +3428,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-// La Lac de Bègles, Bègles
+    // La Lac de Bègles, Bègles
     {
         id: "lac-begles",
         name: "Le Lac de Bègles",
@@ -3523,7 +3523,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-01",
     },
 
-// Étang des Jaugas et la gravière Bronturon, Avensan
+    // Étang des Jaugas et la gravière Bronturon, Avensan
     {
         id: "graviere-bronturon",
         name: "Étang des Jaugas et Gravière Bronturon",
@@ -3609,7 +3609,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Le skate-park, le Pian-Médoc
+    // Le skate-park, le Pian-Médoc
     {
         id: "skate-park-pian-medoc",
         name: "Forêt du Parc naturel communal du Pian-Médoc",
@@ -3702,7 +3702,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// La forêt communale de Castelnau, Castelnau-Médoc
+    // La forêt communale de Castelnau, Castelnau-Médoc
     {
         id: "foret-communale-castelnau",
         name: "Forêt communale de Castelnau",
@@ -3792,7 +3792,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Les Marais de Labarde, Labarde
+    // Les Marais de Labarde, Labarde
     {
         id: "marais-de-labarde",
         name: "Marais de Labarde",
@@ -3885,7 +3885,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Les Marais d'Arcins-Soussans, Soussans
+    // Les Marais d'Arcins-Soussans, Soussans
     {
         id: "marais-soussans",
         name: "Les Marais d'Arcins-Soussans",
@@ -3983,7 +3983,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Parc des deux Jalles, Castelnau-Médoc
+    // Parc des deux Jalles, Castelnau-Médoc
     {
         id: "parc-des-deux-jalles-castelnau",
         name: "Parc des deux Jalles",
@@ -4000,7 +4000,7 @@ export const places: Place[] = [
 
         location: {
             latitude: 45.02562718891534,
-            longitude:  -0.7981729760419807,
+            longitude: -0.7981729760419807,
         },
         images: {
             cover: "/images/places/parc-des-deux-jalles-castelnau.webp",
@@ -4096,7 +4096,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-05",
     },
 
-// La Gracieuse, Carcans
+    // La Gracieuse, Carcans
     {
         id: "la-gracieuse-carcans",
         name: "La Gracieuse",
@@ -4113,7 +4113,7 @@ export const places: Place[] = [
 
         location: {
             latitude: 45.13009336430455,
-            longitude:  -1.1399758858410463,
+            longitude: -1.1399758858410463,
         },
 
         images: {
@@ -4181,7 +4181,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Forêt communale de Saint-Aubin, Saint-Aubin-de-Médoc
+    // Forêt communale de Saint-Aubin, Saint-Aubin-de-Médoc
     {
         id: "foret-communale-saint-aubin",
         name: "Forêt Communale de Saint Aubin",
@@ -4198,7 +4198,7 @@ export const places: Place[] = [
 
         location: {
             latitude: 44.9403431138758,
-            longitude:  -0.7763505763135111,
+            longitude: -0.7763505763135111,
         },
 
         images: {
@@ -4231,7 +4231,7 @@ export const places: Place[] = [
                     status: "designated",
                     address: "Route de Salaunes, 33160 Salaunes",
                     latitude: 44.931877481833624,
-                    longitude: -0.7697598075395259 ,
+                    longitude: -0.7697598075395259,
                     details: "Petit parking en bord de route.",
                 },
             },
@@ -4284,7 +4284,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Sentier de découverte de St-Queyran, Saint-Laurent-Médoc
+    // Sentier de découverte de St-Queyran, Saint-Laurent-Médoc
     {
         id: "sentier-decouverte-st-queyran",
         name: "Sentier de découverte de St-Queyran",
@@ -4301,7 +4301,7 @@ export const places: Place[] = [
 
         location: {
             latitude: 45.10156145985819,
-            longitude:  -0.8639856757906488,
+            longitude: -0.8639856757906488,
         },
         images: {
             cover: "/images/places/sentier-decouverte-st-queyran.webp",
@@ -4375,7 +4375,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Plaine des Sports la Garosse, Saint-Sauveur (33250)
+    // Plaine des Sports la Garosse, Saint-Sauveur (33250)
     {
         id: "plaine-des-sports-la-garosse",
         name: "Plaine des Sports la Garosse",
@@ -4392,7 +4392,7 @@ export const places: Place[] = [
 
         location: {
             latitude: 45.20818354821631,
-            longitude:  -0.7977853712907725,
+            longitude: -0.7977853712907725,
         },
         images: {
             cover: "/images/places/plaine-des-sports-la-garosse.jpg",
@@ -4446,7 +4446,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-04",
     },
 
-// Forêt de Montalivet
+    // Forêt de Montalivet
     {
         id: "foret-communale-vendays-montalivet",
         name: "Forêt communale",
@@ -4553,7 +4553,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-08",
     },
 
-// Forêt de Sadirac
+    // Forêt de Sadirac
     {
         id: "foret-pimpine-sadirac",
         name: "Forêt de la Pimpine",
@@ -4648,7 +4648,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-10",
     },
 
-// Parc de la Mairie, Artigues-près-de-Bordeaux
+    // Parc de la Mairie, Artigues-près-de-Bordeaux
     {
         id: "parc-de-la-mairie-artigues",
         name: "Parc de la Mairie",
@@ -4756,7 +4756,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-10",
     },
 
-// Bois de Loc Boué, Bouliac
+    // Bois de Loc Boué, Bouliac
     {
         id: "bois-loc-boue",
         name: "Bois De Loc Boué",
@@ -4835,7 +4835,7 @@ export const places: Place[] = [
                     name: "Entrée côté forêt limite Carignan",
                     status: "designated",
                     address: "14 allée du ruisseau 33270 Bouliac",
-                    latitude: 44.822212574557824, 
+                    latitude: 44.822212574557824,
                     longitude: -0.48007256545974025,
                     details: "Parking dans le lotissement.",
                 },
@@ -4849,7 +4849,7 @@ export const places: Place[] = [
                     name: "Parking côté Carignan",
                     status: "designated",
                     address: "11-7 Av. de Cassiopée, 33360 Carignan-de-Bordeaux",
-                    latitude: 44.82002275923881, 
+                    latitude: 44.82002275923881,
                     longitude: -0.47619267949193017,
                     details: "Parking à côté du cimetière avec petit passage rejoignant le Parcours de Santé.",
                 },
@@ -4878,7 +4878,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-10",
     },
 
-// Lac de la Blanche, Ambarès-la-Grave
+    // Lac de la Blanche, Ambarès-la-Grave
     {
         id: "lac-de-la-blanche-ambares",
         name: "Lac de la Blanche",
@@ -4982,7 +4982,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-10",
     },
 
-// La Ceinture Verte, Pompignac
+    // La Ceinture Verte, Pompignac
     {
         id: "ceinture-verte-pompignac",
         name: "La Ceinture Verte",
@@ -5012,7 +5012,7 @@ export const places: Place[] = [
                 "/images/places/ceinture-verte-pompignac-gallery-05.jpg",
                 "/images/places/ceinture-verte-pompignac-gallery-06.jpg",
                 "/images/places/ceinture-verte-pompignac-gallery-07.webp",
-            
+
             ],
         },
 
@@ -5064,7 +5064,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-11",
     },
 
-// Vignes du Château Pey La Tour Salleboeuf
+    // Vignes du Château Pey La Tour Salleboeuf
     {
         id: "vignes-chateau-pey-la-tour-salleboeuf",
         name: "Boucle des vignes du Château Pey La Tour",
@@ -5091,7 +5091,7 @@ export const places: Place[] = [
                 "/images/places/vignes-chateau-pey-la-tour-salleboeuf-gallery-02.webp",
                 "/images/places/vignes-chateau-pey-la-tour-salleboeuf-gallery-03.jpg",
                 "/images/places/vignes-chateau-pey-la-tour-salleboeuf-gallery-04.jpg",
-        
+
             ],
         },
 
@@ -5143,7 +5143,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-11",
     },
 
-// Étang des Sources, Cénac
+    // Étang des Sources, Cénac
     {
         id: "etang-des-sources-cenac",
         name: "Étang des Sources",
@@ -5226,7 +5226,7 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-11",
     },
 
-// Parc de l'Ermitage, Lormont
+    // Parc de l'Ermitage, Lormont
     {
         id: "parc-ermitage-lormont",
         name: "Parc de l'Ermitage",
@@ -5237,7 +5237,7 @@ export const places: Place[] = [
 
         seo: {
             title:
-            "Parc de l’Ermitage à Lormont : balade avec son chien | Girond’ogs",
+                "Parc de l’Ermitage à Lormont : balade avec son chien | Girond’ogs",
             description:
                 "Découvrez le parc de l’Ermitage à Lormont avec votre chien : sentiers boisés, lac, nature et magnifiques points de vue sur Bordeaux et la Garonne.",
         },
@@ -5343,4 +5343,120 @@ export const places: Place[] = [
         lastVerifiedAt: "2026-12-11",
     },
 
+    // Lac de Lamothe, Hostens
+    {
+        id: "lac_hostens",
+        name: "Lac de Lamothe",
+        commune: "Hostens",
+        postalCode: "33125",
+        description:
+            "Situé à 45 km au sud de Bordeaux, le domaine de loisirs d'Hostens en pleine forêt des Landes girondines, offre un espace naturel de 730 hectares comprenant 5 lacs. \n\n Le site accueille également une base nautique et une plage aménagée pour la baignade. Le domaine est ouvert toute l’année. Entrée et parkings gratuits.",
+
+        seo: {
+            title: "Forêt des Fontanelles à Cestas – Balade en forêt avec son chien | Girond’ogs",
+            description:
+                "Découvrez la forêt des Fontanelles à Cestas : chemins forestiers, sous-bois, petits cours d'eau saisonniers et grands espaces au coeur d'un environnement naturel.",
+        },
+
+        location: {
+            latitude: 44.50038477817079,
+            longitude: -0.6514259192164994,
+        },
+
+        images: {
+            cover: "/images/places/lac_hostens.webp",
+            gallery: [
+                "/images/places/lac_hostens-gallery-01.jpeg",
+
+            ],
+        },
+
+        environment: {
+            types: ["forest", "lake"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement Fontanelles",
+                address: "Chemin des Fontanelles, 33610 Cestas",
+                details: "Le long de la route côté plaine, le long des barrières en bois, à proximité d'un bâtiment abandonné.",
+
+                parking: {
+                    name: "Stationnement Fontanelles",
+                    status: "not_designated",
+                    address: "Chemin des Fontanelles, 33610 Cestas",
+                    latitude: 44.754724212321946,
+                    longitude: -0.710723833358104,
+                    details: "Le long de la route côté plaine, le long des barrières en bois, à proximité d'un bâtiment abandonné.",
+                },
+            }
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+            temporaryConditions: [
+
+                // 2. Événement organisé sur le lieu
+                {
+                    id: "triathlon-2027",
+                    type: "event",
+                    name: "Triathlon",
+                    startDate: "2027-06-15",
+                    description: "Événement sportif organisé sur le site.",
+                },
+
+                // 3. Fermetures exceptionnelles pour régulation des sangliers
+                // 3. Fermetures exceptionnelles pour régulation des sangliers
+                {
+                    id: "regulation-sangliers-2026-2027",
+                    type: "scheduled-closure",
+                    dates: [
+                        {
+                            date: "2026-12-01",
+                            startTime: "08:00",
+                            endTime: "16:00",
+                        },
+                        {
+                            date: "2027-01-05",
+                            startTime: "08:00",
+                            endTime: "16:00",
+                        },
+                        {
+                            date: "2027-02-09",
+                            startTime: "08:00",
+                            endTime: "16:00",
+                        },
+                    ],
+                    reason: "Fermeture exceptionnelle du site pour réguler la population des sangliers.",
+                    source: {
+                        name: "Source officielle",
+                        // Remplacer par le lien de l'avis officiel
+                    },
+                },
+
+            ],
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-16",
+    },
 ];
