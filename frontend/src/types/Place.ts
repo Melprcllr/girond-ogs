@@ -76,16 +76,62 @@ export interface OpeningHoursSchedule {
     periods: OpeningHoursPeriod[];
 }
 
-// Informations pratiques
+// CONDITIONS TEMPORAIRES D'ACCÈS ET ÉVÉNEMENTS
+
+// Interdiction d'accès au public sur une période définie
+export interface PlaceAccessBan {
+    id: string;
+    type: "access-ban";
+    startDate: string; // YYYY-MM-DD
+    endDate: string; // YYYY-MM-DD
+    description?: string;
+    source?: PlaceSource;
+}
+
+// Événement organisé sur le lieu
+export interface PlaceEvent {
+    id: string;
+    type: "event";
+    name: string;
+    startDate: string; // YYYY-MM-DD
+    endDate?: string; // YYYY-MM-DD si plusieurs jours
+    description?: string;
+    source?: PlaceSource;
+}
+
+// Fermetures exceptionnelles à des dates précises
+export interface PlaceScheduledClosure {
+    id: string;
+    type: "scheduled-closure";
+    dates: {
+        date: string; // YYYY-MM-DD
+        startTime?: string; // HH:mm
+        endTime?: string; // HH:mm
+    }[];
+    reason?: string;
+    source?: PlaceSource;
+}
+
+// Regroupement des trois types de conditions
+export type PlaceTemporaryCondition =
+    | PlaceAccessBan
+    | PlaceEvent
+    | PlaceScheduledClosure;
+
+// INFORMATIONS PRATIQUES
+
 export interface PlacePracticalInformation {
     hasOpeningHours: boolean;
     openingHours?: OpeningHoursSchedule;
+    temporaryConditions?: PlaceTemporaryCondition[];
 
     regulations: {
         dogsOnLeash: PlaceAttribute;
         dogsProhibited: PlaceAttribute;
     };
 }
+
+// SIGNALEMENTS CYANOBACTÉRIES
 
 export interface PlaceCyanobacteriaReport {
     level: "suspected" | "reported";
@@ -94,6 +140,8 @@ export interface PlaceCyanobacteriaReport {
     photos?: string[];
 }
 
+// SIGNALEMENTS CHENILLES PROCESSIONNAIRES
+
 export interface PlaceProcessionaryCaterpillarsReport {
     level: "suspected" | "reported";
     date?: string;
@@ -101,10 +149,14 @@ export interface PlaceProcessionaryCaterpillarsReport {
     photos?: string[];
 }
 
+// RÉFÉRENCEMENT SEO
+
 export interface PlaceSEO {
     title: string;
     description: string;
 }
+
+// LIEU
 
 export interface Place {
     id: string;

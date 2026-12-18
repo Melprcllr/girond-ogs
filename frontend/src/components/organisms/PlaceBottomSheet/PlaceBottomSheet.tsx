@@ -34,6 +34,9 @@ import type {
     PlaceEnvironmentType,
 } from "../../../types/Place";
 
+import TemporaryConditionsSection from
+    "../../molecules/TemporaryConditionsSection/TemporaryConditionsSection";
+
 import "./PlaceBottomSheet.scss";
 
 interface PlaceBottomSheetProps {
@@ -302,7 +305,7 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         },
     ].filter(({ key }) =>
         place.environment.features[
-            key as keyof Place["environment"]["features"]
+        key as keyof Place["environment"]["features"]
         ] === true
     );
 
@@ -617,6 +620,10 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                         <p className="place-bottom-sheet__description">
                             {place.description}
                         </p>
+
+                        <TemporaryConditionsSection
+                            conditions={place.practicalInformation.temporaryConditions}
+                        />
 
                         {galleryImages.length > 1 && (
                             <button
