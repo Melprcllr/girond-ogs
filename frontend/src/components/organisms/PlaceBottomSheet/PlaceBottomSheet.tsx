@@ -79,6 +79,12 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     // lorsque l'image est zoomée.
     const galleryScale = useRef(1);
 
+    // Élément défilant de la fiche.
+    const sheetRef = useRef<HTMLElement | null>(null);
+
+    // Position de départ du geste vertical sur la poignée.
+    const sheetTouchStartY = useRef<number | null>(null);
+
     const handleGalleryTouchStart = (
         event: TouchEvent<HTMLImageElement>
     ) => {
@@ -201,6 +207,13 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         setActiveCaterpillarsPhotoIndex(null);
         galleryScale.current = 1;
         touchStartPosition.current = null;
+
+        if (sheetRef.current) {
+            sheetRef.current.scrollTop = 0;
+        }
+
+        sheetTouchStartY.current = null;
+
     }, [place.id]);
 
     // Image principale suivie des images de la galerie classique.
@@ -463,6 +476,56 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         });
     };
 
+    const handleSheetTouchStart = (
+        event: TouchEvent<HTMLDivElement>
+    ) => {
+        if (event.touches.length !== 1) {
+            sheetTouchStartY.current = null;
+            return;
+        }
+
+        sheetTouchStartY.current = event.touches[0].clientY;
+    };
+
+    const handleSheetTouchEnd = (
+        event: TouchEvent<HTMLDivElement>
+    ) => {
+        const startY = sheetTouchStartY.current;
+        sheetTouchStartY.current = null;
+
+        if (startY === null || !event.changedTouches[0]) {
+            return;
+        }
+
+        const deltaY = event.changedTouches[0].clientY - startY;
+
+        // Ignore les mouvements trop courts.
+        if (Math.abs(deltaY) < 50) {
+            return;
+        }
+
+        if (isVeryLargeScreen) {
+            setSheetState(deltaY < 0 ? "expanded" : "collapsed");
+            return;
+        }
+
+        if (deltaY < 0) {
+            // Glissement vers le haut.
+            setSheetState((current) => {
+                if (current === "collapsed") return "intermediate";
+                if (current === "intermediate") return "expanded";
+                return "expanded";
+            });
+        } else {
+            // Glissement vers le bas.
+            setSheetState((current) => {
+                if (current === "expanded") return "intermediate";
+                if (current === "intermediate") return "collapsed";
+                return "collapsed";
+            });
+        }
+    };
+
     const handleReport = () => {
         navigate("/contact", {
             state: {
@@ -476,6 +539,7 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
     return (
         <>
             <section
+                ref={sheetRef}
                 className={`place-bottom-sheet place-bottom-sheet--${sheetState}${hasCyanobacteriaRisk
                     ? " place-bottom-sheet--cyanobacteria"
                     : ""
@@ -485,7 +549,11 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                     }`}
                 aria-label={`Fiche du lieu ${place.name}`}
             >
-                <div className="place-bottom-sheet__handle-area">
+                <div
+                    className="place-bottom-sheet__handle-area"
+                    onTouchStart={handleSheetTouchStart}
+                    onTouchEnd={handleSheetTouchEnd}
+                >
                     <button
                         type="button"
                         className="place-bottom-sheet__handle"

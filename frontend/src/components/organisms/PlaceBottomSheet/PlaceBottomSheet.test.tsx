@@ -512,4 +512,133 @@ describe("PlaceBottomSheet", () => {
             "/images/demoPlaces/lac-lacanau.jpg"
         );
     });
+
+
+it("agrandit la fiche lors d'un glissement vers le haut", () => {
+    const { container } = renderPlaceBottomSheet();
+
+    const handleArea = container.querySelector(
+        ".place-bottom-sheet__handle-area"
+    )!;
+
+    fireEvent.touchStart(handleArea, {
+        touches: [{ clientY: 200 }],
+    });
+
+    fireEvent.touchEnd(handleArea, {
+        changedTouches: [{ clientY: 100 }],
+    });
+
+    expect(
+        container.querySelector(".place-bottom-sheet--intermediate")
+    ).toBeInTheDocument();
+
+    fireEvent.touchStart(handleArea, {
+        touches: [{ clientY: 200 }],
+    });
+
+    fireEvent.touchEnd(handleArea, {
+        changedTouches: [{ clientY: 100 }],
+    });
+
+    expect(
+        container.querySelector(".place-bottom-sheet--expanded")
+    ).toBeInTheDocument();
+});
+
+it("réduit la fiche lors d'un glissement vers le bas", () => {
+    const { container } = renderPlaceBottomSheet();
+
+    const handleArea = container.querySelector(
+        ".place-bottom-sheet__handle-area"
+    )!;
+
+    // On passe d'abord à l'état déployé.
+    fireEvent.click(
+        screen.getByRole("button", { name: "Agrandir la fiche" })
+    );
+
+    fireEvent.click(
+        screen.getByRole("button", { name: "Agrandir la fiche" })
+    );
+
+    fireEvent.touchStart(handleArea, {
+        touches: [{ clientY: 100 }],
+    });
+
+    fireEvent.touchEnd(handleArea, {
+        changedTouches: [{ clientY: 200 }],
+    });
+
+    expect(
+        container.querySelector(".place-bottom-sheet--intermediate")
+    ).toBeInTheDocument();
+
+    fireEvent.touchStart(handleArea, {
+        touches: [{ clientY: 100 }],
+    });
+
+    fireEvent.touchEnd(handleArea, {
+        changedTouches: [{ clientY: 200 }],
+    });
+
+    expect(
+        container.querySelector(".place-bottom-sheet--collapsed")
+    ).toBeInTheDocument();
+});
+
+it("ignore les petits mouvements sur la poignée", () => {
+    const { container } = renderPlaceBottomSheet();
+
+    const handleArea = container.querySelector(
+        ".place-bottom-sheet__handle-area"
+    )!;
+
+    fireEvent.touchStart(handleArea, {
+        touches: [{ clientY: 150 }],
+    });
+
+    fireEvent.touchEnd(handleArea, {
+        changedTouches: [{ clientY: 130 }],
+    });
+
+    expect(
+        container.querySelector(".place-bottom-sheet--collapsed")
+    ).toBeInTheDocument();
+});
+
+it("remet le défilement en haut lorsque le lieu change", () => {
+    const { container, rerender } = render(
+        <MemoryRouter>
+            <PlaceBottomSheet
+                place={mockPlace}
+                onClose={vi.fn()}
+            />
+        </MemoryRouter>
+    );
+
+    const sheet = container.querySelector(
+        ".place-bottom-sheet"
+    ) as HTMLElement;
+
+    sheet.scrollTop = 300;
+
+    const anotherPlace: Place = {
+        ...mockPlace,
+        id: "autre-lieu",
+        name: "Autre lieu",
+    };
+
+    rerender(
+        <MemoryRouter>
+            <PlaceBottomSheet
+                place={anotherPlace}
+                onClose={vi.fn()}
+            />
+        </MemoryRouter>
+    );
+
+    expect(sheet.scrollTop).toBe(0);
+});
+
 });
