@@ -514,6 +514,19 @@ export const places: Place[] = [
                     details: "Petit parking donnant accès à la gravière.",
                 },
             },
+            {
+                name: "Accès Le Pas Bougès",
+                address: "1519 avenue de Bordeaux, 33127 Saint-Jean-d'Illac",
+                details: "Stationnement au bord de la D211.",
+
+                parking: {
+                    status: "not_designated",
+                    address: "1519 avenue de Bordeaux, 33127 Saint-Jean-d'Illac",
+                    latitude: 44.810390801445,
+                    longitude: -0.7629965510912556,
+                    details: "Petit parking donnant accès à la gravière.",
+                },
+            },
         ],
 
         practicalInformation: {
@@ -6026,7 +6039,7 @@ export const places: Place[] = [
         },
 
         images: {
-            cover: "/images/places/lac-croix-dhins-marcheprime.webp",
+            cover: "/images/places/lac-croix-dhins-marcheprime.jpg",
             gallery: [
                 "/images/places/lac-croix-dhins-marcheprime-gallery-01.jpg",
                 "/images/places/lac-croix-dhins-marcheprime-gallery-02.jpg",
@@ -6250,8 +6263,8 @@ export const places: Place[] = [
                     name: "Vignes Château La Garde",
                     status: "not_designated",
                     address: "Chemin la Tour, 33650 Martillac",
-                    latitude: 44.605143791607546,
-                    longitude: -0.9422426387232726,
+                    latitude: 44.7083498801464,
+                    longitude: -0.5388548677498523,
                     details: "Parking du côté du Château La Garde.",
                 },
             },
