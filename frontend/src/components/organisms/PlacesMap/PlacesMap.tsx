@@ -12,6 +12,9 @@ import L from "leaflet";
 import type { Place } from "../../../types/Place";
 import type { Town } from "../../../data/towns";
 
+import { isPlaceUnavailable } from
+    "../../../utils/TemporaryConditions/temporaryConditions";
+
 import "./PlacesMap.scss";
 
 interface PlacesMapProps {
@@ -56,6 +59,7 @@ function getSearchBounds(
 function createPlaceIcon(
     isSelected: boolean,
     hasCyanobacteriaRisk: boolean,
+    isUnavailable: boolean,
 ) {
     const color = hasCyanobacteriaRisk
         ? "#DC2626"
@@ -79,7 +83,33 @@ function createPlaceIcon(
                     stroke="#FFFFFF"
                     stroke-width="2"
                 />
-                <circle cx="20" cy="20" r="6" fill="#FFFFFF" />
+
+                ${
+                    isUnavailable
+                        ? `
+                            <circle
+                                cx="20"
+                                cy="20"
+                                r="9"
+                                fill="#FFFFFF"
+                            />
+
+                            <path
+                                d="M16 16L24 24M24 16L16 24"
+                                stroke="#DC2626"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+                        `
+                        : `
+                            <circle
+                                cx="20"
+                                cy="20"
+                                r="6"
+                                fill="#FFFFFF"
+                            />
+                        `
+                }
             </svg>
         `,
         iconSize: [40, 48],
@@ -184,6 +214,11 @@ function PlacesMap({
                 {places.map((place) => {
                     const isSelected = place.id === selectedPlaceId;
 
+                    const isUnavailable = isPlaceUnavailable(
+                        place.practicalInformation.temporaryConditions ?? [],
+                        place.practicalInformation.regulations.dogsProhibited === true
+                    );
+
                     return (
                         <Marker
                             key={place.id}
@@ -194,7 +229,8 @@ function PlacesMap({
                             icon={createPlaceIcon(
                                 isSelected,
                                 place.risks.cyanobacteria === true ||
-                                place.risks.processionaryCaterpillars === true
+                                place.risks.processionaryCaterpillars === true,
+                                isUnavailable
                             )}
                             eventHandlers={{
                                 click: () => onPlaceClick(place.id),
