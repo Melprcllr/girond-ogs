@@ -10,6 +10,9 @@
         <loc>https://test.girondogs.fr/a-propos</loc>
     </url>
     <url>
+        <loc>https://test.girondogs.fr/balades-chien-gironde</loc>
+    </url>
+    <url>
         <loc>https://test.girondogs.fr/contact</loc>
     </url>
     <url>
@@ -154,12 +157,45 @@
         <loc>https://test.girondogs.fr/lieux/ceinture-verte-pompignac</loc>
     </url>
     <url>
-        <loc>https://test.girondogs.fr/lieux/vignes-chateau-pey-la-tour-sallboeuf</loc>
+        <loc>https://test.girondogs.fr/lieux/vignes-chateau-pey-la-tour-salleboeuf</loc>
     </url>
     <url>
         <loc>https://test.girondogs.fr/lieux/etang-des-sources-cenac</loc>
     </url>
     <url>
         <loc>https://test.girondogs.fr/lieux/parc-ermitage-lormont</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/lac_hostens</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/bois-du-peugue-pessac</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/foret-des-fontanelles-cestas</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/lac-bleu-leognan</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/bois-thouars-talence</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/bois-cotor-gradignan</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/lac-croix-dhins-marcheprime</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/parc-birabeille-mios</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/vignes-saint-medard-eyrans</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/bois-guillambeau-leognan</loc>
+    </url>
+    <url>
+        <loc>https://test.girondogs.fr/lieux/la-louviere-leognan</loc>
     </url>
 </urlset>
