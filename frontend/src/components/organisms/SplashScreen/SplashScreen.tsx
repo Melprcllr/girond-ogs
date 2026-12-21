@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./SplashScreen.scss";
 
@@ -18,9 +17,10 @@ function SplashScreen() {
     useEffect(() => {
         if (!isVisible) return;
 
+        // Durée maximale de l'écran de chargement : 4 secondes.
         const timeout = window.setTimeout(() => {
             setIsVisible(false);
-        }, 10000);
+        }, 2000);
 
         return () => window.clearTimeout(timeout);
     }, [isVisible]);
