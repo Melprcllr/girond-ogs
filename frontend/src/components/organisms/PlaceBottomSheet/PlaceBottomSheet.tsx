@@ -156,6 +156,23 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         ? getOpeningStatus(place.practicalInformation.openingHours)
         : null;
 
+    // Vérifie si une interdiction d'accès est actuellement active.
+    const today = new Date();
+
+    const todayDate = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    const hasActiveAccessBan =
+        place.practicalInformation.temporaryConditions?.some(
+            (condition) =>
+                condition.type === "access-ban" &&
+                todayDate >= condition.startDate &&
+                todayDate <= condition.endDate
+        ) ?? false;
+
     useEffect(() => {
         if (typeof window.matchMedia !== "function") {
             setIsVeryLargeScreen(false);
@@ -273,6 +290,64 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
         galleryScale.current = 1;
         setActiveCaterpillarsPhotoIndex(0);
     };
+
+    // Navigation dans les galeries avec les flèches du clavier.
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            // Ignore les touches si l'utilisateur écrit dans un champ.
+            const target = event.target as HTMLElement | null;
+
+            if (
+                target?.isContentEditable ||
+                ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "")
+            ) {
+                return;
+            }
+
+            // Aucune galerie ouverte : aucune action.
+            if (
+                activePhotoIndex === null &&
+                activeCyanobacteriaPhotoIndex === null &&
+                activeCaterpillarsPhotoIndex === null
+            ) {
+                return;
+            }
+
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+
+                if (activePhotoIndex !== null) {
+                    showPreviousPhoto();
+                } else if (activeCyanobacteriaPhotoIndex !== null) {
+                    showPreviousCyanobacteriaPhoto();
+                } else if (activeCaterpillarsPhotoIndex !== null) {
+                    showPreviousCaterpillarsPhoto();
+                }
+            }
+
+            if (event.key === "ArrowRight") {
+                event.preventDefault();
+
+                if (activePhotoIndex !== null) {
+                    showNextPhoto();
+                } else if (activeCyanobacteriaPhotoIndex !== null) {
+                    showNextCyanobacteriaPhoto();
+                } else if (activeCaterpillarsPhotoIndex !== null) {
+                    showNextCaterpillarsPhoto();
+                }
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [
+        activePhotoIndex,
+        activeCyanobacteriaPhotoIndex,
+        activeCaterpillarsPhotoIndex,
+    ]);
 
     const environmentLabels: Record<PlaceEnvironmentType, string> = {
         forest: "Forêt",
@@ -470,6 +545,20 @@ function PlaceBottomSheet({ place, onClose }: PlaceBottomSheetProps) {
                                 {openingStatus.message}
                             </p>
                         )}
+
+                        {hasActiveAccessBan && (
+                            <p
+                                className="place-bottom-sheet__opening-status place-bottom-sheet__opening-status--closed"
+                                role="status"
+                            >
+                                <span
+                                    className="place-bottom-sheet__opening-indicator"
+                                    aria-hidden="true"
+                                />
+                                Accès interdit
+                            </p>
+                        )}
+
                     </div>
 
                     {sheetState === "collapsed" &&
