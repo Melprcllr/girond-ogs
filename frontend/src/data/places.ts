@@ -1061,8 +1061,8 @@ export const places: Place[] = [
         },
 
         location: {
-            latitude: 44.758847463566106,
-            longitude: -0.7071085653010255,
+            latitude: 44.75855122588211,
+            longitude: -0.7076077673152797,
         },
 
         images: {
@@ -2209,6 +2209,13 @@ export const places: Place[] = [
                 "/images/places/citadelle-de-blaye-gallery-21.webp",
                 "/images/places/citadelle-de-blaye-gallery-22.jpg",
                 "/images/places/citadelle-de-blaye-gallery-23.jpg",
+                "/images/places/citadelle-de-blaye-gallery-24.jpeg",
+                "/images/places/citadelle-de-blaye-gallery-25.jpeg",
+                "/images/places/citadelle-de-blaye-gallery-26.jpeg",
+                "/images/places/citadelle-de-blaye-gallery-27.jpeg",
+                "/images/places/citadelle-de-blaye-gallery-28.jpeg",
+                "/images/places/citadelle-de-blaye-gallery-29.jpeg",
+                "/images/places/citadelle-de-blaye-gallery-30.jpeg",
             ],
         },
 
@@ -2751,6 +2758,12 @@ export const places: Place[] = [
                 "/images/places/tiquetorte-gallery-12.jpg",
                 "/images/places/tiquetorte-gallery-13.jpg",
                 "/images/places/tiquetorte-gallery-14.jpeg",
+                "/images/places/tiquetorte-gallery-15.jpeg",
+                "/images/places/tiquetorte-gallery-16.jpeg",
+                "/images/places/tiquetorte-gallery-17.jpeg",
+                "/images/places/tiquetorte-gallery-18.jpeg",
+                "/images/places/tiquetorte-gallery-19.jpeg",
+                "/images/places/tiquetorte-gallery-20.jpeg",
             ],
         },
 
@@ -5129,6 +5142,24 @@ export const places: Place[] = [
                 dogsOnLeash: false,
                 dogsProhibited: false,
             },
+
+            temporaryConditions: [
+
+                // Événement(s) organisé(s) sur le lieu
+
+                // Fermetures exceptionnelles
+                {
+                    // Accès interdit durant une période 
+                    id: "acces_interdit_2026_2027",
+                    type: "access-ban",
+                    startDate: "2026-09-26",
+                    endDate: "2027-03-01",
+                    description: "Accès interdit au public du deuxième week-end de septembre jusqu'au mois de mars, conformément à la signalisation sur place.",
+                    source: {
+                        name: "Panneau en bois portant le logo de la Gironde, au début des vignes ‘‘en accord avec le propriétaire, l'accès n'est pas autorisé à partir du 2eme WE de septembre jusqu'à mars‘‘",
+                    },
+                },
+            ],
         },
 
         risks: {
@@ -5353,9 +5384,9 @@ export const places: Place[] = [
             "Situé à 45 km au sud de Bordeaux, le domaine de loisirs d'Hostens en pleine forêt des Landes girondines, offre un espace naturel de 730 hectares comprenant 5 lacs. \n\n Le site accueille également une base nautique et une plage aménagée pour la baignade. Le domaine est ouvert toute l’année. Entrée et parkings gratuits.",
 
         seo: {
-            title: "Forêt des Fontanelles à Cestas – Balade en forêt avec son chien | Girond’ogs",
+            title: "Lac de Lamothe à Hostens – Balade au bord du lac avec son chien | Girond’ogs",
             description:
-                "Découvrez la forêt des Fontanelles à Cestas : chemins forestiers, sous-bois, petits cours d'eau saisonniers et grands espaces au coeur d'un environnement naturel.",
+                "Découvrez le lac de Lamothe à Hostens : forêt de pins, chemins naturels et espaces de pique-nique. Chiens acceptés, hors plages.",
         },
 
         location: {
@@ -5364,10 +5395,23 @@ export const places: Place[] = [
         },
 
         images: {
-            cover: "/images/places/lac_hostens.webp",
+            cover: "/images/places/lac-hostens.webp",
             gallery: [
-                "/images/places/lac_hostens-gallery-01.jpeg",
-
+                "/images/places/lac-hostens-gallery-01.jpg",
+                "/images/places/lac-hostens-gallery-02.jpg",
+                "/images/places/lac-hostens-gallery-03.jpg",
+                "/images/places/lac-hostens-gallery-04.webp",
+                "/images/places/lac-hostens-gallery-05.webp",
+                "/images/places/lac-hostens-gallery-06.jpg",
+                "/images/places/lac-hostens-gallery-07.jpg",
+                "/images/places/lac-hostens-gallery-08.webp",
+                "/images/places/lac-hostens-gallery-09.webp",
+                "/images/places/lac-hostens-gallery-10.webp",
+                "/images/places/lac-hostens-gallery-11.jpg",
+                "/images/places/lac-hostens-gallery-12.webp",
+                "/images/places/lac-hostens-gallery-13.png",
+                "/images/places/lac-hostens-gallery-14.webp",
+                "/images/places/lac-hostens-gallery-15.jpeg",
             ],
         },
 
@@ -5375,6 +5419,262 @@ export const places: Place[] = [
             types: ["forest", "lake"],
             features: {
                 shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking principal",
+                address: "D3, 33125 Hostens",
+                details: "Parking aménagé sous les pins, juste à côté de la plage principale.",
+
+                parking: {
+                    name: "Parking principal",
+                    status: "designated",
+                    address: "D3, 33125 Hostens",
+                    latitude: 44.4973417328427,
+                    longitude: -0.6495581234490589,
+                    details: "Parking aménagé sous les pins, juste à côté de la plage principale.",
+                },
+            },
+            {
+                name: "Parking Petit Lac de Bernadas",
+                address: "D5, 33125 Hostens",
+                details: "Parking donnant sur la forêt entre le Petit Lac de Bernadas et au nord du Lac de Lamothe.",
+
+                parking: {
+                    name: "Parking Petit Lac de Bernadas",
+                    status: "designated",
+                    address: "D5, 33125 Hostens",
+                    latitude: 44.50403985396448,
+                    longitude: -0.6464196479202912,
+                    details: "Parking donnant sur la forêt entre le Petit Lac de Bernadas et au nord du Lac de Lamothe.",
+                },
+            },
+            {
+                name: "Parking Forêt",
+                address: "D651, 33125 Hostens",
+                details: "Parking aménagé en pleine forêt de pins. ⚠️ Hauteur de 2m10.",
+
+                parking: {
+                    name: "Stationnement forêt",
+                    status: "designated",
+                    address: "D651, 33125 Hostens",
+                    latitude: 44.50077706887983,
+                    longitude: -0.6371519005456314,
+                    details: "Parking aménagé en pleine forêt de pins. ⚠️ Hauteur de 2m10.",
+                },
+            }
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+
+            temporaryConditions: [
+
+                // Événement(s) organisé(s) sur le lieu
+                {
+                    // Triathlon du 03/10/2027
+                    id: "triathlon-2027",
+                    type: "event",
+                    name: "Triathlon",
+                    startDate: "2027-10-03",
+                    description: "Événement sportif organisé par SAGC Triathlon sur le site.",
+                    source: {
+                        name: "Site de la FFTRI",
+                        url: "https://fftri.t2area.com/calendrier/gironde-team-challenge.html",
+                    },
+                },
+
+                // Fermetures exceptionnelles
+                {
+                    // Fermeture au public pour "réguler la population des sangliers"
+                    id: "regulation-sangliers-2026-2027",
+                    type: "scheduled-closure",
+                    dates: [
+                        {
+                            date: "2026-12-01",
+                            startTime: "08:00",
+                            endTime: "16:00",
+                        },
+                        {
+                            date: "2027-01-05",
+                            startTime: "08:00",
+                            endTime: "16:00",
+                        },
+                        {
+                            date: "2027-02-09",
+                            startTime: "08:00",
+                            endTime: "16:00",
+                        },
+                    ],
+                    reason: "Fermeture exceptionnelle du domaine départemental d'Hostens et des Lagunes du Gat Mort pour réguler la population des sangliers.",
+                    source: {
+                        name: "Site du Département de la Gironde",
+                        url: "https://gironde.fr/la-transition-ecologique/domaine-nature-et-de-loisirs-dhostens?utm_source=chatgpt.com"
+                    },
+                },
+            ],
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-18",
+    },
+
+    // Bois des Sources du Peugue, Pessac
+    {
+        id: "bois-du-peugue-pessac",
+        name: "Bois des Sources du Peugue",
+        commune: "Pessac",
+        postalCode: "33600",
+        description:
+            "Le Bois des Sources du Peugue est un vaste espace naturel composé de forêts de pins et de feuillus, et de plusieurs points d'eau. \n\nDe nombreux chemins traversent le bois, notamment une boucle balisée d'environ 3 km. On y trouve également un étang avec une passerelle en bois, des aires de pique-nique et des espaces de jeux.",
+
+        seo: {
+            title: "Bois des Sources du Peugue à Pessac – Balade en forêt avec son chien | Girond’ogs",
+            description:
+                "Découvrez le Bois des Sources du Peugue à Pessac : 113 hectares de forêt, étang, chemins ombragés et espaces naturels.",
+        },
+
+        location: {
+            latitude: 44.78598899827431,
+            longitude: -0.7046934613072072,
+        },
+
+        images: {
+            cover: "/images/places/bois-du-peugue-pessac.jpeg",
+            gallery: [
+                "/images/places/bois-du-peugue-pessac-gallery-01.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-02.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-03.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-04.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-05.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-06.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-07.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-08.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-09.jpeg",
+                "/images/places/bois-du-peugue-pessac-gallery-10.jpg",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "pond"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking du Bois des Sources du Peugue",
+                address: "58 Av. du Port Aérien, 33600 Pessac",
+                details: "Petit parking qui peut être plein le week-end.",
+
+                parking: {
+                    name: "Parking du Bois des Sources du Peugue",
+                    status: "designated",
+                    address: "58 Av. du Port Aérien, 33600 Pessac",
+                    latitude: 44.78597518217459,
+                    longitude: -0.7023358473376569,
+                    details: "Petit parking qui peut être plein le week-end.",
+                },
+            },
+            {
+                name: "Entrée Bois de la Princesse",
+                address: "Av. du Temps Passe, 33600 Pessac",
+                details: "Stationnement le long de l'avenue du Temps passé, l'entrée se trouve au niveau de la barrière.",
+
+                parking: {
+                    name: "Entrée Bois de la Princesse",
+                    status: "not_designated",
+                    address: "Av. du Temps Passe, 33600 Pessac",
+                    latitude: 44.777878598399596,
+                    longitude: -0.7069127999613813,
+                    details: "Stationnement le long de l'avenue du Temps passé, l'entrée se trouve au niveau de la barrière.",
+                },
+            }
+        ],
+
+        practicalInformation: {
+
+            hasOpeningHours: false,
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-21",
+    },
+
+    // Forêt des Fontanelles, Cestas
+    {
+        id: "foret-des-fontanelles-cestas",
+        name: "Forêt des Fontanelles",
+        commune: "Cestas",
+        postalCode: "33610",
+        description:
+            "La Forêt des Fontanelles est un espace boisé situé à Cestas, parcouru de longues lignes droites donnant une bonne visibilité au cœur d'un environnement naturel. \n\n Le secteur est peu fréquenté, et présente une végétation forestière, des sous-bois et des petits cours d'eau en fonction de la saison.",
+
+        seo: {
+            title: "Forêt des Fontanelles à Cestas – Balade en forêt avec son chien | Girond’ogs",
+            description:
+                "Découvrez la forêt des Fontanelles à Cestas : chemins forestiers, sous-bois, petits cours d'eau saisonniers et grands espaces au coeur d'un environnement naturel.",
+        },
+
+        location: {
+            latitude: 44.750846775055024,
+            longitude: -0.7133853772598298,
+        },
+
+        images: {
+            cover: "/images/places/foret-des-fontanelles-cestas.webp",
+            gallery: [
+                "/images/places/foret-des-fontanelles-cestas-gallery-01.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-02.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-03.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-04.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-05.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-06.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-07.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-08.jpeg",
+                "/images/places/foret-des-fontanelles-cestas-gallery-09.jpeg",
+            ],
+        },
+
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: false,
                 water: true,
                 pineTrees: true,
             },
@@ -5398,54 +5698,13 @@ export const places: Place[] = [
         ],
 
         practicalInformation: {
+
             hasOpeningHours: false,
 
             regulations: {
                 dogsOnLeash: false,
                 dogsProhibited: false,
             },
-
-            temporaryConditions: [
-
-                // 2. Événement organisé sur le lieu
-                {
-                    id: "triathlon-2027",
-                    type: "event",
-                    name: "Triathlon",
-                    startDate: "2027-06-15",
-                    description: "Événement sportif organisé sur le site.",
-                },
-
-                // 3. Fermetures exceptionnelles pour régulation des sangliers
-                // 3. Fermetures exceptionnelles pour régulation des sangliers
-                {
-                    id: "regulation-sangliers-2026-2027",
-                    type: "scheduled-closure",
-                    dates: [
-                        {
-                            date: "2026-12-01",
-                            startTime: "08:00",
-                            endTime: "16:00",
-                        },
-                        {
-                            date: "2027-01-05",
-                            startTime: "08:00",
-                            endTime: "16:00",
-                        },
-                        {
-                            date: "2027-02-09",
-                            startTime: "08:00",
-                            endTime: "16:00",
-                        },
-                    ],
-                    reason: "Fermeture exceptionnelle du site pour réguler la population des sangliers.",
-                    source: {
-                        name: "Source officielle",
-                        // Remplacer par le lien de l'avis officiel
-                    },
-                },
-
-            ],
         },
 
         risks: {
@@ -5459,4 +5718,783 @@ export const places: Place[] = [
 
         lastVerifiedAt: "2026-12-16",
     },
+
+    // Lac bleu, Léognan
+    {
+        id: "lac-bleu-leognan",
+        name: "Lac bleu",
+        commune: "Léognan",
+        postalCode: "33850",
+        description:
+            "Le Parc forestier du Lac Bleu est un espace naturel aménagé autour d'une ancienne gravière reconvertie en plan d'eau. Entouré de bois et de végétation, il dispose de plusieurs sentiers de promenade, de boucles de randonnée et d'espaces de pique-nique sous les arbres. Le site accueille également des pêcheurs. \n\n⚠️ Vigilance cyanobactéries \n\nLe Lac Bleu a déjà connu des épisodes de prolifération de cyanobactéries, notamment en 2019 et 2023. Par précaution, évitez de laisser votre chien boire l'eau du lac ou s'y baigner. Le risque peut être particulièrement important en période chaude.",
+
+        seo: {
+            title: "Lac Bleu à Léognan – Parc forestier et balade avec son chien | Girond’ogs",
+            description:
+                "Découvrez le Lac Bleu de Léognan : un parc forestier avec sentiers de promenade, plan d'eau et espaces ombragés pour profiter de la nature.",
+        },
+
+        location: {
+            latitude: 44.72401251819086,
+            longitude: -0.6242013822130689,
+        },
+
+        images: {
+            cover: "/images/places/lac-bleu-leognan.webp",
+            gallery: [
+                "/images/places/lac-bleu-leognan-gallery-01.webp",
+                "/images/places/lac-bleu-leognan-gallery-02.jpg",
+                "/images/places/lac-bleu-leognan-gallery-03.webp",
+                "/images/places/lac-bleu-leognan-gallery-04.webp",
+                "/images/places/lac-bleu-leognan-gallery-05.webp",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "lake"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking du Lac Bleu",
+                address: "Chemin des Terres Rousses, 33850 Léognan",
+                details: "Parking pricinipal du Lac Bleu donnant directement sur le lac.⚠️ Hauteur de 2m10.",
+
+                parking: {
+                    name: "Parking du Lac Bleu",
+                    status: "designated",
+                    address: "Chemin des Terres Rousses, 33850 Léognan",
+                    latitude: 44.724161484839414,
+                    longitude: -0.6213030904525024,
+                    details: "Parking pricinipal du Lac Bleu donnant directement sur le lac.⚠️ Hauteur de 2m10.",
+                },
+            },
+            {
+                name: "Stationnement entre forêt et vignes",
+                address: "36-42 Chemin de la Bayche, 33850 Léognan",
+                details: "Stationnement au carrefour de sentiers entre forêt et vignes.",
+
+                parking: {
+                    name: "Stationnement entre forêt et vignes",
+                    status: "not_designated",
+                    address: "36-42 Chemin de la Bayche, 33850 Léognan",
+                    latitude: 44.72522374159284,
+                    longitude: -0.6310280005627554,
+                    details: "Stationnement au carrefour de sentiers entre forêt et vignes.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-18",
+    },
+
+    // Le Bois de Thouars, Talence
+    {
+        id: "bois-thouars-talence",
+        name: "Le Bois de Thouars",
+        commune: "Talence",
+        postalCode: "33400",
+        description:
+            "Le Bois de Thouars est un vaste espace naturel de 60 hectares composé de boisements, de prairies et d'une mare centrale. \n\nDominé majoritairement par des chênes, le bois dispose de plusieurs allées forestières. Des espaces de promenade et de pique-nique sont également aménagés à proximité du château de Thouars.",
+
+        seo: {
+            title: "Bois de Thouars à Talence – Balade en forêt avec son chien | Girond’ogs",
+            description:
+                "Découvrez le Bois de Thouars à Talence : 60 hectares de nature, sentiers forestiers, mare et parcours botanique au cœur d'un espace boisé.",
+        },
+
+        location: {
+            latitude: 44.79075165840147,
+            longitude: -0.5944144117971681,
+        },
+
+        images: {
+            cover: "/images/places/bois-thouars-talence.jpg",
+            gallery: [
+                "/images/places/bois-thouars-talence-gallery-01.jpg",
+                "/images/places/bois-thouars-talence-gallery-02.webp",
+                "/images/places/bois-thouars-talence-gallery-03.png",
+                "/images/places/bois-thouars-talence-gallery-04.webp",
+                "/images/places/bois-thouars-talence-gallery-05.jpeg",
+                "/images/places/bois-thouars-talence-gallery-06.jpg",
+                "/images/places/bois-thouars-talence-gallery-07.webp",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "pond", "prairie", "urban"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking ouest",
+                address: "Rue Bir Hakeim, 33400 Talence",
+                details: "Parking proche d'une résidence. ⚠️ Hauteur de 2m.",
+
+                parking: {
+                    name: "Parking ouest",
+                    status: "designated",
+                    address: "Rue Bir Hakeim, 33400 Talence",
+                    latitude: 44.791519861953994,
+                    longitude: -0.6015383186741489,
+                    details: "Parking proche d'une résidence. ⚠️ Hauteur de 2m.",
+                },
+            },
+            {
+                name: "Parking forêt",
+                address: "Av. de Thouars, 33400 Talence",
+                details: "Parking de ‘‘sable‘‘ proche de la forêt.",
+
+                parking: {
+                    name: "Parking forêt",
+                    status: "designated",
+                    address: "Av. de Thouars, 33400 Talence",
+                    latitude: 44.79186509914925,
+                    longitude: -0.5929904043567004,
+                    details: "Parking de ‘‘sable‘‘ proche de la forêt.",
+                },
+            },
+            {
+                name: "Parking Château de Thouars",
+                address: "Allée des Petits Rois, 33400 Talence",
+                details: "Parking tout en long du Bois de Thouars à proximité du Château de Thouars et d'une aire de jeux.",
+
+                parking: {
+                    name: "Parking Château de Thouars",
+                    status: "designated",
+                    address: "Allée des Petits Rois, 33400 Talence",
+                    latitude: 44.78925000118408,
+                    longitude: -0.5926844342752876,
+                    details: "Parking tout en long du Bois de Thouars à proximité du Château de Thouars et d'une aire de jeux.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-18",
+    },
+
+    // Le Bois de Cotor, Gradignan
+    {
+        id: "bois-cotor-gradignan",
+        name: "Parc de Cotor-Laburthe",
+        commune: "Gradignan",
+        postalCode: "33170",
+        description:
+            "Le Bois de Cotor est un vaste espace naturel de 45 hectares composé de pins maritimes et de chênes. \n\nPlusieurs chemins traversent le bois et permettent de profiter d'un environnement calme et ombragé.",
+
+        seo: {
+            title: "Bois de Cotor à Gradignan – Balade en forêt avec son chien | Girond’ogs",
+            description:
+                "Découvrez le Bois de Cotor à Gradignan : 45 hectares de forêt, chemins ombragés, pins, chênes et mares au cœur d'un espace naturel.",
+        },
+
+        location: {
+            latitude: 44.78607873887741,
+            longitude: -0.6164824346137282,
+        },
+
+        images: {
+            cover: "/images/places/bois-cotor-gradignan.jpg",
+            gallery: [
+                "/images/places/bois-cotor-gradignan-gallery-01.webp",
+                "/images/places/bois-cotor-gradignan-gallery-02.webp",
+                "/images/places/bois-cotor-gradignan-gallery-03.webp",
+                "/images/places/bois-cotor-gradignan-gallery-04.jpeg",
+                "/images/places/bois-cotor-gradignan-gallery-05.jpeg",
+                "/images/places/bois-cotor-gradignan-gallery-06.jpg",
+                "/images/places/bois-cotor-gradignan-gallery-07.jpeg",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: false,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking Parc",
+                address: "Chemin de la Crabette, 33170 Gradignan",
+                details: "Parking principal donnant sur le bois. ⚠️ Hauteur de 1m90.",
+
+                parking: {
+                    name: "Parking Parc",
+                    status: "designated",
+                    address: "Chemin de la Crabette, 33170 Gradignan",
+                    latitude: 44.78470056016313,
+                    longitude: -0.6248442931558704,
+                    details: "Parking principal donnant sur le bois. ⚠️ Hauteur de 1m90.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-20",
+    },
+
+    // Lac de la Croix d'Hins, Marcheprime
+    {
+        id: "lac-croix-dhins-marcheprime",
+        name: "Lac de Croix d'Hins",
+        commune: "Marcheprime",
+        postalCode: "33380",
+        description:
+            "Le Lac de la Croix d'Hins est un petit plan d'eau niché au cœur d'une forêt de pins. \n\nFacilement accessible, il offre un cadre paisible pour profiter de la nature, avec une zone ombragée.",
+
+        seo: {
+            title: "Lac de la Croix d'Hins à Marcheprime – Balade nature avec son chien | Girond’ogs",
+            description:
+                "Découvrez le lac de la Croix d'Hins à Marcheprime : petit lac au cœur des pins, espace ombragé et aire de pique-nique dans un cadre naturel.",
+        },
+
+        location: {
+            latitude: 44.70667997116521,
+            longitude: -0.8179457813987218,
+        },
+
+        images: {
+            cover: "/images/places/lac-croix-dhins-marcheprime.webp",
+            gallery: [
+                "/images/places/lac-croix-dhins-marcheprime-gallery-01.jpg",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-02.jpg",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-03.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-04.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-05.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-06.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-07.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-08.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-09.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-10.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-11.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-12.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-13.webp",
+                "/images/places/lac-croix-dhins-marcheprime-gallery-14.webp",
+
+            ],
+        },
+
+        environment: {
+            types: ["forest", "lake"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement Croix d'Hins",
+                address: "Rue de la Station, 33380 Marcheprime",
+                details: "Sous les pins au début d'un sentier menant au lac.",
+
+                parking: {
+                    name: "Stationnement Croix d'Hins",
+                    status: "not_designated",
+                    address: "Rue de la Station, 33380 Marcheprime",
+                    latitude: 44.707640021565666,
+                    longitude: -0.8165618730828209,
+                    details: "Sous les pins au début d'un sentier menant au lac.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-20",
+    },
+
+    // Parc Birabeille, Mios
+    {
+        id: "parc-birabeille-mios",
+        name: "Parc Birabeille",
+        commune: "Mios",
+        postalCode: "33380",
+        description:
+            "Le Parc Birabeille est un espace de loisirs et de promenade situé en bordure de la Leyre. Il se compose de prairies arborées et de zones boisées, avec plusieurs espaces aménagés (tables de pique-nique, boulodrome, skatepark, pumptrack et aires de jeux). \n\nUn chemin permet également de profiter des abords de la rivière dans un cadre verdoyant. \n\nCertaines zones sont particulièrement animées en période estivale, notamment autour de la guinguette.",
+
+        seo: {
+            title: "Parc Birabeille à Mios – Balade au bord de la Leyre avec son chien | Girond’ogs",
+            description:
+                "Découvrez le Parc Birabeille à Mios : espaces boisés, prairie, promenade au bord de la Leyre et aire de pique-nique. Chiens autorisés en laisse.",
+        },
+
+        location: {
+            latitude: 44.60459463072989, 
+            longitude: -0.9475744596999678,
+        },
+
+        images: {
+            cover: "/images/places/parc-birabeille-mios.jpg",
+            gallery: [
+                "/images/places/parc-birabeille-mios-gallery-01.jpg",
+                "/images/places/parc-birabeille-mios-gallery-02.jpg",
+                "/images/places/parc-birabeille-mios-gallery-03.webp",
+                "/images/places/parc-birabeille-mios-gallery-04.jpg",
+                "/images/places/parc-birabeille-mios-gallery-05.webp",
+                "/images/places/parc-birabeille-mios-gallery-06.webp",
+                "/images/places/parc-birabeille-mios-gallery-07.webp",
+                "/images/places/parc-birabeille-mios-gallery-08.webp",
+                "/images/places/parc-birabeille-mios-gallery-09.webp",
+                "/images/places/parc-birabeille-mios-gallery-10.jpg",
+                "/images/places/parc-birabeille-mios-gallery-11.jpeg",
+                "/images/places/parc-birabeille-mios-gallery-12.jpeg",
+                "/images/places/parc-birabeille-mios-gallery-13.jpeg",
+                "/images/places/parc-birabeille-mios-gallery-14.jpeg",
+                "/images/places/parc-birabeille-mios-gallery-15.jpeg",
+                "/images/places/parc-birabeille-mios-gallery-16.jpeg",
+                "/images/places/parc-birabeille-mios-gallery-17.jpeg",
+                "/images/places/parc-birabeille-mios-gallery-18.jpeg",
+            ],
+        },
+
+        environment: {
+            types: ["forest", "park", "prairie"],
+            features: {
+                shadedAreas: true,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Parking Birabeille",
+                address: "2 Allée de la Plage, 33380 Mios",
+                details: "Parking principal à côté du camping.",
+
+                parking: {
+                    name: "Parking Birabeille",
+                    status: "designated",
+                    address: "2 Allée de la Plage, 33380 Mios",
+                    latitude: 44.605143791607546,
+                    longitude: -0.9422426387232726,
+                    details: "Parking principal à côté du camping.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: true,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-20",
+    },
+
+    // Vignes du Château de la Garde, Saint-Médard-d'Eyrans
+    {
+        id: "vignes-saint-medard-eyrans",
+        name: "Vignes du Château de la Garde",
+        commune: "Saint-Médard-d'Eyrans",
+        postalCode: "33650",
+        description:
+            "Les environs du Château La Garde offrent un paysage viticole caractéristique du vignoble des Graves et de Pessac-Léognan. Les parcelles de vignes alternent avec des chemins et des petites routes de campagne, au cœur d'un environnement rural ouvert. \n\nLa forêt qui borde les vignes est composée en partie de pins.",
+
+        seo: {
+            title: "Vignobles du Château La Garde à Saint-Médard-d'Eyrans avec son chien | Girond’ogs",
+            description:
+                "Découvrez les paysages viticoles autour du Château La Garde à Saint-Médard-d'Eyrans, au cœur du vignoble de Pessac-Léognan et des Graves.",
+        },
+
+        location: {
+            latitude: 44.704634572570676,
+            longitude:  -0.526899970355243,
+        },
+
+        images: {
+            cover: "/images/places/vignes-chateau-la-garde-st-medard-eyrans.jpeg",
+            gallery: [
+                "/images/places/vignes-chateau-la-garde-st-medard-eyrans-gallery-01.jpeg",
+                "/images/places/vignes-chateau-la-garde-st-medard-eyrans-gallery-02.jpeg",
+                "/images/places/vignes-chateau-la-garde-st-medard-eyrans-gallery-03.jpeg",
+            ],
+        },
+
+        environment: {
+            types: ["vineyard", "prairie"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement vignes",
+                address: "8-6 Route de Larchey, 33650 Saint-Médard-d'Eyrans",
+                details: "Stationnement en bord de route.",
+
+                parking: {
+                    name: "Stationnement vignes",
+                    status: "not_designated",
+                    address: "8-6 Route de Larchey, 33650 Saint-Médard-d'Eyrans",
+                    latitude: 44.705112461435945,
+                    longitude: -0.5223222596962865,
+                    details: "Stationnement en bord de route.",
+                },
+            },
+            {
+                name: "Vignes Château La Garde",
+                address: "Chemin la Tour, 33650 Martillac",
+                details: "Parking du côté du Château La Garde.",
+
+                parking: {
+                    name: "Vignes Château La Garde",
+                    status: "not_designated",
+                    address: "Chemin la Tour, 33650 Martillac",
+                    latitude: 44.605143791607546,
+                    longitude: -0.9422426387232726,
+                    details: "Parking du côté du Château La Garde.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-20",
+    },
+
+    // Bois de Guillambeau, Léognan
+    {
+        id: "bois-guillambeau-leognan",
+        name: "Bois de Guillambeau",
+        commune: "Léognan",
+        postalCode: "33850",
+        description:
+            "Le Bois de Guillambeau est un espace boisé offrant un environnement naturel. \n\nSes chemins et ses zones végétalisées permettent de découvrir un petit secteur de verdure à proximité du centre de la commune.",
+
+        seo: {
+            title: "Bois de Guillambeau à Léognan – Espace naturel à explorer avec son chien | Girond’ogs",
+            description:
+                "Découvrez le Bois de Guillambeau à Léognan : un petit espace boisé pour profiter d'un environnement naturel et verdoyant en Gironde.",
+        },
+
+        location: {
+            latitude: 44.75461715777653,
+            longitude:  -0.6037912892896438,
+        },
+
+        images: {
+            cover: "/images/places/bois-guillambeau-leognan.webp",
+            gallery: [
+                "/images/places/bois-guillambeau-leognan-gallery-01.webp",
+                "/images/places/bois-guillambeau-leognan-gallery-02.webp",
+                "/images/places/bois-guillambeau-leognan-gallery-03.webp",
+            ],
+        },
+
+        environment: {
+            types: ["forest"],
+            features: {
+                shadedAreas: false,
+                water: false,
+                pineTrees: true,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Stationnement côté Gradignan",
+                address: "6 Chemin de l'Œil de Caillou, 33170 Gradignan",
+                details: "Stationnement en bord de route menant à 2 sentiers pour rejoindre le bois.",
+
+                parking: {
+                    name: "Stationnement côté Gradignan",
+                    status: "not_designated",
+                    address: "6 Chemin de l'Œil de Caillou, 33170 Gradignan",
+                    latitude: 44.74944697083253,
+                    longitude: -0.6157319228914147,
+                    details: "Stationnement en bord de route menant à 2 sentiers pour rejoindre le bois.",
+                },
+            },
+            {
+                name: "Barrière sud entrée du bois",
+                address: "Chemin du Treytin, 33850 Léognan",
+                details: "Stationnement donnant sur la piste du bois.",
+
+                parking: {
+                    name: "Barrière sud entrée du bois",
+                    status: "not_designated",
+                    address: "Chemin du Treytin, 33850 Léognan",
+                    latitude: 44.74391158952177,
+                    longitude: -0.6024201117658087,
+                    details: "Stationnement donnant sur la piste du bois.",
+                },
+            },
+            {
+                name: "Sentier Chemin des Bois",
+                address: "Chemin des Bois, 33850 Léognan",
+                details: "À l'intersection des sentiers du bois de Guillambeau.",
+
+                parking: {
+                    name: "Sentier Chemin des Bois",
+                    status: "not_designated",
+                    address: "Chemin des Bois, 33850 Léognan",
+                    latitude: 44.7537259026728,
+                    longitude: -0.6040304560020073,
+                    details: "À l'intersection des sentiers du bois de Guillambeau.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: true,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-20",
+    },
+
+    // Château La Louvière, Léognan
+    {
+        id: "la-louviere-leognan",
+        name: "Château La Louvière",
+        commune: "Léognan",
+        postalCode: "33850",
+        description:
+            "Les vignes du Château La Louvière se trouvent au cœur de l'appellation Pessac-Léognan, dans un paysage viticole composé de grandes parcelles de vignes et de chemins de campagne.\n\nUn itinéraire pédestre au départ de Léognan permet de traverser certaines parcelles et de longer le domaine viticole. L'Eau Blanche se trouve sur certaines parties du domaine.",
+
+        seo: {
+            title: "Vignes du Château La Louvière à Léognan – Pessac-Léognan et découverte avec son chien | Girond’ogs",
+            description:
+                "Découvrez les vignes du Château La Louvière à Léognan : paysages viticoles, chemins de campagne et patrimoine au cœur du vignoble de Pessac-Léognan.",
+        },
+
+        location: {
+            latitude: 44.73763424997918,
+            longitude: -0.5800929764376604,
+        },
+
+        images: {
+            cover: "/images/places/la-louviere-leognan.webp",
+            gallery: [
+                "/images/places/la-louviere-leognan-gallery-01.jpeg",
+                "/images/places/la-louviere-leognan-gallery-02.jpeg",
+                "/images/places/la-louviere-leognan-gallery-03.jpeg",
+                "/images/places/la-louviere-leognan-gallery-04.webp",
+                "/images/places/la-louviere-leognan-gallery-05.jpeg",
+                "/images/places/la-louviere-leognan-gallery-06.jpeg",
+                "/images/places/la-louviere-leognan-gallery-07.jpeg",
+                "/images/places/la-louviere-leognan-gallery-08.webp",
+            ],
+        },
+
+        environment: {
+            types: ["vineyard"],
+            features: {
+                shadedAreas: false,
+                water: true,
+                pineTrees: false,
+            },
+        },
+
+        accesses: [
+            {
+                name: "Vignes proche de l'Eau Blanche",
+                address: "Chemin de Jacquin, 33850 Léognan",
+                details: "Stationnement en bord de route, permettant d'accéder par un petit passage aux parcelles de vignes le long de l'Eau Blanche.",
+
+                parking: {
+                    name: "Vignes proche de l'Eau Blanche",
+                    status: "not_designated",
+                    address: "Chemin de Jacquin, 33850 Léognan",
+                    latitude: 44.724161484839414,
+                    longitude: -0.6213030904525024,
+                    details: "Stationnement en bord de route, permettant d'accéder par un petit passage aux parcelles de vignes le long de l'Eau Blanche.",
+                },
+            },
+            {
+                name: "Sud de La Louvière",
+                address: "Rue de la Liberté, 33850 Léognan",
+                details: "Stationnement dans le virage à proximité du stade de rugby de Léognan donnant sur les parcelles des Châteaux Larrivet Haut-Brion et Haut-Bailly.",
+
+                parking: {
+                    name: "Sud de La Louvière",
+                    status: "not_designated",
+                    address: "Rue de la Liberté, 33850 Léognan",
+                    latitude: 44.73368484867986,
+                    longitude: -0.5883001696049233,
+                    details: "Stationnement dans le virage à proximité du stade de rugby de Léognan donnant sur les parcelles des Châteaux Larrivet Haut-Brion et Haut-Bailly.",
+                },
+            },
+            {
+                name: "Château de La Louvière",
+                address: "Avenue de Cadaujac, 33850 Léognan",
+                details: "Stationnement du Château de La Louvière.",
+
+                parking: {
+                    name: "Château de La Louvière",
+                    status: "designated",
+                    address: "Avenue de Cadaujac, 33850 Léognan",
+                    latitude: 44.73807492850539,
+                    longitude: -0.5774002960112558,
+                    details: "Stationnement du Château de La Louvière.",
+                },
+            },
+        ],
+
+        practicalInformation: {
+            hasOpeningHours: false,
+
+
+            regulations: {
+                dogsOnLeash: false,
+                dogsProhibited: false,
+            },
+
+        },
+
+        risks: {
+            processionaryCaterpillars: false,
+            farmAnimals: false,
+            cyanobacteria: false,
+        },
+
+
+        sources: [],
+
+        lastVerifiedAt: "2026-12-20",
+    },
+
 ];
