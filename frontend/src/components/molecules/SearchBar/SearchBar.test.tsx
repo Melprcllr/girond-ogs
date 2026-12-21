@@ -224,4 +224,58 @@ describe("SearchBar", () => {
             screen.getByLabelText("Commune ou code postal")
         ).toBeDisabled();
     });
+
+
+    it("selects the next suggestion with ArrowDown", () => {
+        const { onSelect } = renderSearchBar();
+
+        const input = screen.getByLabelText("Commune ou code postal");
+
+        fireEvent.change(input, { target: { value: "33610" } });
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+        fireEvent.keyDown(input, { key: "Enter" });
+
+        expect(onSelect).toHaveBeenCalledWith(towns[0]);
+    });
+
+    it("selects the previous suggestion with ArrowUp", () => {
+        const { onSelect } = renderSearchBar();
+
+        const input = screen.getByLabelText("Commune ou code postal");
+
+        fireEvent.change(input, { target: { value: "33610" } });
+        fireEvent.keyDown(input, { key: "ArrowUp" });
+        fireEvent.keyDown(input, { key: "Enter" });
+
+        expect(onSelect).toHaveBeenCalledWith(towns[3]);
+    });
+
+    it("highlights the active suggestion", () => {
+        renderSearchBar();
+
+        const input = screen.getByLabelText("Commune ou code postal");
+
+        fireEvent.change(input, { target: { value: "33610" } });
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+
+        expect(
+            screen.getByRole("option", { name: /Canéjan/ })
+        ).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("wraps to the first suggestion after the last one", () => {
+        const { onSelect } = renderSearchBar();
+
+        const input = screen.getByLabelText("Commune ou code postal");
+
+        fireEvent.change(input, { target: { value: "33610" } });
+
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+
+        fireEvent.keyDown(input, { key: "Enter" });
+
+        expect(onSelect).toHaveBeenCalledWith(towns[0]);
+    });
 });

@@ -38,6 +38,7 @@ function SearchBar({
     className = "",
 }: SearchBarProps) {
     const [query, setQuery] = useState("");
+    const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1);
 
     const suggestions = useMemo(() => {
         const normalizedQuery = normalizeText(query);
@@ -58,19 +59,62 @@ function SearchBar({
         });
     }, [towns, query]);
 
+    const handleQueryChange = (value: string) => {
+        setQuery(value);
+        setActiveSuggestionIndex(-1);
+    };
+
     const handleSelect = (town: Town) => {
         onSelect(town);
         setQuery("");
+        setActiveSuggestionIndex(-1);
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
         if (event.key === "Escape") {
+            event.preventDefault();
             setQuery("");
+            setActiveSuggestionIndex(-1);
+            return;
         }
 
-        if (event.key === "Enter" && suggestions.length > 0) {
+        if (suggestions.length === 0) {
+            return;
+        }
+
+        if (event.key === "ArrowDown") {
             event.preventDefault();
-            handleSelect(suggestions[0]);
+
+            setActiveSuggestionIndex((currentIndex) =>
+                currentIndex >= suggestions.length - 1
+                    ? 0
+                    : currentIndex + 1
+            );
+
+            return;
+        }
+
+        if (event.key === "ArrowUp") {
+            event.preventDefault();
+
+            setActiveSuggestionIndex((currentIndex) =>
+                currentIndex <= 0
+                    ? suggestions.length - 1
+                    : currentIndex - 1
+            );
+
+            return;
+        }
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+
+            const selectedIndex =
+                activeSuggestionIndex >= 0
+                    ? activeSuggestionIndex
+                    : 0;
+
+            handleSelect(suggestions[selectedIndex]);
         }
     };
 
@@ -85,20 +129,25 @@ function SearchBar({
                     label="Commune ou code postal"
                     placeholder={placeholder}
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onChange={(event) => handleQueryChange(event.target.value)}
                     onKeyDown={handleKeyDown}
                     disabled={disabled}
                     autoComplete="off"
                     aria-autocomplete="list"
                     aria-expanded={query.trim().length > 0}
                     aria-controls="town-suggestions"
+                    aria-activedescendant={
+                        activeSuggestionIndex >= 0
+                            ? `town-suggestion-${suggestions[activeSuggestionIndex]?.id}`
+                            : undefined
+                    }
                 />
 
                 {query && (
                     <Button
                         variant="tertiary"
                         size="small"
-                        onClick={() => setQuery("")}
+                        onClick={() => handleQueryChange("")}
                         disabled={disabled}
                         aria-label="Effacer la recherche"
                     >
@@ -115,17 +164,24 @@ function SearchBar({
                     aria-label="Communes proposées"
                 >
                     {suggestions.length > 0 ? (
-                        suggestions.map((town) => (
+                        suggestions.map((town, index) => (
                             <li key={town.id} role="none">
                                 <Button
                                     variant="tertiary"
                                     fullWidth
+                                    id={`town-suggestion-${town.id}`}
                                     role="option"
-                                    aria-selected={false}
+                                    aria-selected={activeSuggestionIndex === index}
                                     onClick={() => handleSelect(town)}
                                     disabled={disabled}
                                 >
-                                    <span className="search-bar__suggestion">
+                                    <span
+                                        className={`search-bar__suggestion ${
+                                            activeSuggestionIndex === index
+                                                ? "search-bar__suggestion--active"
+                                                : ""
+                                        }`}
+                                    >
                                         <span>{town.name}</span>
                                         <span className="search-bar__postal-code">
                                             {town.postalCodes.join(", ")}

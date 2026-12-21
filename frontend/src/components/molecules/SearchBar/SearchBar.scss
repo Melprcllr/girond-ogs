@@ -1,3 +1,4 @@
+
 .search-bar {
     position: relative;
     display: flex;
@@ -31,6 +32,22 @@
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         box-shadow: var(--shadow-md);
+
+        li button {
+            width: 100%;
+            border-radius: var(--radius-md);
+
+            // Supprime le fond appliqué par le composant Button
+            background: transparent !important;
+            box-shadow: none !important;
+
+            &:hover,
+            &:focus,
+            &:active {
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+        }
     }
 
     &__suggestion {
@@ -39,13 +56,36 @@
         align-items: center;
         gap: var(--spacing-3);
         width: 100%;
+        padding: 10px 12px;
         text-align: left;
+        border-radius: var(--radius-md);
+
+        background-color: transparent;
+        color: var(--color-text);
+
+        transition:
+            background-color 0.18s ease,
+            color 0.18s ease;
+
+        // Exactement le même rendu au survol et au clavier
+        &:hover,
+        &--active {
+            background-color: rgba(76, 145, 92, 0.14);
+            color: #285D36;
+            font-weight: 600;
+        }
     }
 
     &__postal-code {
         color: var(--color-text-secondary);
         font-size: 0.8125rem;
         white-space: nowrap;
+        transition: color 0.18s ease;
+    }
+
+    &__suggestion:hover &__postal-code,
+    &__suggestion--active &__postal-code {
+        color: #4B7655;
     }
 
     &__empty {
