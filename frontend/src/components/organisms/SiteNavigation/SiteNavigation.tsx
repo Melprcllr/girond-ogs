@@ -23,8 +23,8 @@ function SiteNavigation() {
     const location = useLocation();
 
     const isHomePage =
-    location.pathname === "/" ||
-    location.pathname.startsWith("/lieux/");
+        location.pathname === "/" ||
+        location.pathname.startsWith("/lieux/");
     const showCompactHeader = !isHomePage && isScrolled;
 
     // Affichage du bandeau après 100 px de défilement
@@ -251,8 +251,52 @@ function SiteNavigation() {
 
                         </div>
 
+                        <a
+                            href="https://www.instagram.com/girond_ogs/"
+                            className="site-navigation__instagram"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Suivez l'actualité de Girond'ogs sur Instagram"
+                        >
+                            <span className="site-navigation__instagram-icon">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="21"
+                                    height="21"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
+                                </svg>
+                            </span>
+
+                            <span className="site-navigation__instagram-label">
+                                Suivez l'actualité
+                            </span>
+
+                            <span className="site-navigation__instagram-arrow" aria-hidden="true">
+                                🐾
+                            </span>
+                        </a>
+
                         <p className="site-navigation__menu-signature">
-                            Imaginé et développé par Mel-webdev ♡
+                            Imaginé et développé par{" "}
+                            <a
+                                href="https://www.instagram.com/mel_webdev/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Découvrir Mel-webdev sur Instagram"
+                            >
+                                Mel-webdev
+                            </a>{" "}
+                            ♡
                         </p>
                     </div>
                 </nav>
